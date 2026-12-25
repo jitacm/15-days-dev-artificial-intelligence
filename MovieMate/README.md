@@ -1,33 +1,31 @@
-# MovieMate
+MovieMate 🎬
 
-MovieMate is a beginner-friendly, content-based movie recommendation project built in Python for the **JIT ACM 15 Days Dev Challenge** (`jitacm/15-days-dev-artificial-intelligence`).
+MovieMate is a simple Python-based movie recommendation project created for the JIT ACM 15 Days Dev Challenge.
 
-It uses a synthetic catalogue of **540 fictional movies** (`data/movies.csv`) and recommends similar titles using **TF-IDF vectorization** and **cosine similarity** — with no paid APIs or external services required.
+It helps users search for movies and discover similar movies based on their genres, story, cast, and other details.
 
-## Features
+Features
 
-- Display the first 20 movies from the catalogue.
-- Search movies by title with case-insensitive, partial matching.
-- Treat punctuation (such as `Dr.`, `A.I.`, `C++`, `(2021)`, `2:15`, and `?`) as literal text instead of regex patterns.
-- Strip leading and trailing spaces from search queries.
-- Return no results for empty or whitespace-only searches.
-- Recommend similar movies for any valid `movie_id` while excluding the selected movie itself.
-- List all unique movie genres in alphabetical order.
-- Simple menu-driven console interface (`main.py`) with clear error handling and a quit option.
-- Lightweight local visual web interface (`web_app.py`) with movie cards, genre filtering, literal search, and recommendations using Python's built-in `http.server` (no extra framework dependencies needed).
-- Automated unit tests built with Python's standard `unittest` module.
+- View the first 20 movies.
+- Search movies by title.
+- Search without worrying about uppercase or lowercase letters.
+- Find similar movies using a movie ID.
+- View all available movie genres.
+- Use a simple console-based menu.
+- Browse movies through a basic web interface.
+- Run automated tests to check the search functionality.
 
-## Technologies Used
+Technologies Used
 
-- **Python 3.10+**
-- **Pandas** — CSV loading, filtering, and DataFrame manipulation
-- **Scikit-learn** — `TfidfVectorizer` and `cosine_similarity`
-- **NumPy** — similarity matrix storage and indexing
-- **Unittest** — built-in automated testing framework
+- Python
+- Pandas
+- Scikit-learn
+- NumPy
+- HTML and CSS
+- Python Unittest
 
-## Project Folder Structure
+Project Structure
 
-```text
 MovieMate/
 ├── data/
 │   └── movies.csv
@@ -38,133 +36,43 @@ MovieMate/
 ├── web_app.py
 ├── requirements.txt
 └── README.md
-```
 
-## Installation Instructions
+How to Run
 
-1. **Clone the repository** (or navigate to the `MovieMate/` folder inside your fork of `jitacm/15-days-dev-artificial-intelligence`):
+1. Install the required libraries:
 
-   ```bash
-   git clone https://github.com/jitacm/15-days-dev-artificial-intelligence.git
-   cd 15-days-dev-artificial-intelligence/MovieMate
-   ```
+pip install -r requirements.txt
 
-2. **Create and activate a virtual environment** (recommended):
+2. Run the console application:
 
-   ```bash
-   python3 -m venv .venv
-   # macOS / Linux
-   source .venv/bin/activate
-   # Windows (PowerShell)
-   .venv\Scripts\Activate.ps1
-   ```
+python main.py
 
-3. **Install dependencies**:
+3. Run the web application:
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+python web_app.py
 
-## How to Run the Application
+Then open "http://localhost:8000" in your browser.
 
-### Option A: Visual Web Interface (Recommended)
+How to Run Tests
 
-Start the local browser app (uses Python's built-in `http.server`, no extra packages required):
+python -m unittest discover -s tests -v
 
-```bash
-python3 web_app.py
-```
+How Does It Recommend Movies?
 
-Open `http://localhost:8000` in your browser to browse movie cards, filter by genre, search titles, and discover similar movies.
+MovieMate uses two techniques:
 
-### Option B: Console Interface
+- TF-IDF: Converts movie information into numerical data.
+- Cosine Similarity: Compares movies and finds titles with similar information.
 
-Run the menu-driven console interface from inside the `MovieMate/` directory:
+This helps MovieMate suggest movies that are similar to the one selected.
 
-```bash
-python3 main.py
-```
+Future Improvements
 
-### Menu Options
+- Add movie ratings.
+- Add a favourite movies option.
+- Improve movie search.
+- Add more movie filters.
 
-```text
-=== MovieMate Console ===
-1. Show first 20 movies
-2. Search movies by title
-3. Recommend similar movies by movie ID
-4. Display available genres
-5. Quit
-```
+---
 
-## How to Run Automated Tests
-
-Run the `unittest` suite from inside the `MovieMate/` directory:
-
-```bash
-python3 -m unittest discover -s tests -v
-```
-
-All tests in `tests/test_recommender.py` use small, self-contained sample DataFrames so they do not depend on `data/movies.csv`.
-
-## Example Usage
-
-Using `recommender.py` directly in Python:
-
-```python
-from recommender import (
-    load_movies,
-    search_movie,
-    get_available_genres,
-    recommend_movies,
-)
-
-movies = load_movies()
-
-# Literal, case-insensitive partial search
-matches = search_movie(movies, "  Dr.  ")
-print(matches[["movie_id", "title", "genres"]])
-
-# Empty search returns an empty DataFrame
-empty = search_movie(movies, "   ")
-print(empty.empty)  # True
-
-# List genres
-print(get_available_genres(movies))
-
-# Recommend 5 movies similar to movie_id 1
-recs = recommend_movies(movies, movie_id=1, top_n=5)
-print(recs[["movie_id", "title", "genres", "similarity_score"]])
-```
-
-## How TF-IDF and Cosine Similarity Work
-
-1. **Combining Movie Text Features**: For each movie, MovieMate combines its genres, title, director, cast, and overview into a single text description.
-2. **TF-IDF (Term Frequency – Inverse Document Frequency)**: `TfidfVectorizer` converts each movie description into a numerical vector. Words that appear often in one movie but rarely across the rest of the catalogue (like `chronologist`, `lighthouse`, or `smuggling`) receive higher weights than common filler words.
-3. **Cosine Similarity**: `cosine_similarity` measures the angle between two movie vectors. A score close to `1.0` means the two movies share very similar weighted keywords and genres, while a score close to `0.0` means they share little overlap.
-4. **Ranking & Self-Exclusion**: MovieMate sorts all other movies by descending similarity score, removes the selected movie itself, and returns the top `N` matches.
-
-## GitHub Contribution Notes (`jitacm/15-days-dev-artificial-intelligence`)
-
-When contributing this folder to `jitacm/15-days-dev-artificial-intelligence`:
-
-- Only add or update files inside `MovieMate/` — do not modify unrelated project folders.
-- Do not commit `.venv/`, `__pycache__/`, `.pyc` files, or secrets.
-- Keep existing repository guidelines and useful files intact.
-
-**Files added / updated inside `MovieMate/`:**
-
-- `MovieMate/data/movies.csv` — 540 fictional movies with genres, years, directors, cast, and overviews
-- `MovieMate/recommender.py` — data loader, `search_movie`, TF-IDF vectorization, cosine similarity, and genre helper
-- `MovieMate/main.py` — menu-driven console interface
-- `MovieMate/web_app.py` — lightweight local visual web app (movie cards, genre filtering, search, recommendations)
-- `MovieMate/tests/test_recommender.py` — `unittest` suite using isolated sample DataFrames
-- `MovieMate/requirements.txt` — Python package dependencies (`pandas`, `scikit-learn`, `numpy`)
-- `MovieMate/README.md` — project documentation
-
-## Future Improvement Ideas
-
-- Add filtering by release year range or multiple genres simultaneously.
-- Save a user's favorite movies and compute blended group recommendations.
-- Support optional synopsis keyword highlighting in console search output.
-- Export recommendation lists to JSON or CSV.
-- Add fuzzy typo-tolerant matching as an optional mode alongside literal title search.
+Made for the JIT ACM 15 Days Dev Challenge.
