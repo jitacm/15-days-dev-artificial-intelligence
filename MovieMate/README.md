@@ -146,6 +146,15 @@ Explore richer search filters, a local watchlist, explanations of shared keyword
 | Intermediate | Explain a recommendation using shared terms. | Check that highlighted words occur in both records. |
 | Advanced | Evaluate precision at five using human relevance labels. | Publish the labelled examples and a repeatable baseline. |
 | Advanced | Compare ranking diversity across genres. | Measure genre coverage and relevance on the same selections. |
+## Quick Testing Checklist
+
+Before submitting a pull request for MovieMate, verify these basics:
+
+- **Case-insensitive title search:** Choose option `2` and test mixed-case queries (such as `paper cl`), punctuation, and empty input to confirm matches behave as expected.
+- **Known ID recommendation:** Choose option `3` with a known ID (such as `1` for *Paper Clock* or `10`) and confirm up to five distinct recommendations are shown without repeating the selected title.
+- **Blank metadata handling:** Check that rows with missing ratings, directors, or durations still load cleanly and display a dash (`-`) for missing ratings.
+- **Genre listing:** Choose option `4` and confirm unique genres and their counts display properly.
+- **Original CSV preserved:** Ensure `data/movies.csv` remains unchanged when making code or documentation updates.
 
 ## Contribution Guidelines
 
