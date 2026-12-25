@@ -1,155 +1,170 @@
-# MovieMate – Movie Recommendation System
+# MovieMate
 
-**JIT ACM 15 Days Dev Challenge 2026 · Artificial Intelligence**
+MovieMate is a beginner-friendly, content-based movie recommendation project built in Python for the **JIT ACM 15 Days Dev Challenge** (`jitacm/15-days-dev-artificial-intelligence`).
 
-## Project Overview
+It uses a synthetic catalogue of **540 fictional movies** (`data/movies.csv`) and recommends similar titles using **TF-IDF vectorization** and **cosine similarity** — with no paid APIs or external services required.
 
-MovieMate is a Python console application for exploring a fictional movie catalogue. Pick a film and see which other stories share its themes. The application runs offline once its dependencies are installed.
+## Features
 
-## Problem Statement
+- Display the first 20 movies from the catalogue.
+- Search movies by title with case-insensitive, partial matching.
+- Treat punctuation (such as `Dr.`, `A.I.`, `C++`, `(2021)`, `2:15`, and `?`) as literal text instead of regex patterns.
+- Strip leading and trailing spaces from search queries.
+- Return no results for empty or whitespace-only searches.
+- Recommend similar movies for any valid `movie_id` while excluding the selected movie itself.
+- List all unique movie genres in alphabetical order.
+- Simple menu-driven console interface (`main.py`) with clear error handling and a quit option.
+- Lightweight local visual web interface (`web_app.py`) with movie cards, genre filtering, literal search, and recommendations using Python's built-in `http.server` (no extra framework dependencies needed).
+- Automated unit tests built with Python's standard `unittest` module.
 
-A viewer who enjoyed a story about a clockmaker and a stranger ageing backwards might want another time-travel story. A list of popular films gives little guidance. How can a program use a short description and genre labels to find similar stories?
+## Technologies Used
 
-## Project Objectives
+- **Python 3.10+**
+- **Pandas** — CSV loading, filtering, and DataFrame manipulation
+- **Scikit-learn** — `TfidfVectorizer` and `cosine_similarity`
+- **NumPy** — similarity matrix storage and indexing
+- **Unittest** — built-in automated testing framework
 
-- Make movies easy to find even when the viewer remembers only part of a title.
-- Turn descriptions and genres into comparable numerical features.
-- Give contributors a small, reproducible example of recommendation ranking.
-
-## Existing Features
-
-| Choice | Action |
-| --- | --- |
-| 1 | Browse the first 20 records with IDs, years, genres and ratings. |
-| 2 | Find literal title fragments regardless of case and choose a matching ID. |
-| 3 | Enter a known ID to request up to five similar movies. |
-| 4 | See the unique genres and their count. |
-| 5 | Close the application. |
-
-## Technology Stack
-
-Python 3.10+, pandas for CSV tables and scikit-learn for TF-IDF and cosine similarity.
-
-## Artificial Intelligence Concepts Covered
-
-| Concept | What it means in MovieMate |
-| --- | --- |
-| Content-based filtering | Compare a film's own attributes with those of other films. |
-| Natural language processing (NLP) | Use a computer to identify useful patterns in written descriptions. |
-| Text preprocessing | Lowercase words and replace punctuation and genre separators with spaces. |
-| TF-IDF vectorization | Give each movie a row of word weights. A word that appears often in one film but rarely across the catalogue can receive a high weight. |
-| Cosine similarity | Compare the directions of two rows of weights. For these nonnegative features, zero means no shared weighted words and one means identical direction. |
-| Recommendation ranking | Place the strongest matches first and keep up to five distinct titles. |
-
-## Dataset Description
-
-The CSV contains **540 fictional movies**, each with two genres and an English synopsis. The 15 genres span Action through Thriller. The nine film languages are English, Hindi, Japanese, Kannada, Korean, Malayalam, Marathi, Tamil and Telugu.
-
-Some records have missing directors, shorter cast lists, blank ratings or vote counts, extra spaces, mixed genre capitalization or duration units. A dash marks a missing rating on screen. The original CSV stays unchanged.
-
-## Dataset Source and Licensing
-
-The catalogue is original synthetic data created for MovieMate. Titles, credits, descriptions, release details and audience figures are fictional. Any resemblance to real films or people is coincidental. No third-party movie database was used.
-
-The synthetic dataset in `data/movies.csv` is offered under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). This dedication covers the dataset only.
-
-## Dataset Column Explanation
-
-| Column | Purpose |
-| --- | --- |
-| `movie_id` | Unique identifier used for selection, read as text. |
-| `title` | Display name searched by the viewer. |
-| `release_year` | Fictional year of release. |
-| `genres` | Genre labels separated by a vertical bar. |
-| `director` | Director name, sometimes blank. |
-| `cast` | Actor names separated by vertical bars. |
-| `language` | Primary spoken language. |
-| `duration` | Running time in minutes. |
-| `rating` | Fictional audience rating out of 10, when available. |
-| `vote_count` | Number of simulated votes, when available. |
-| `description` | Short English plot summary used for matching. |
-| `country` | Fictional production country. |
-
-## How the Recommendation System Works
-
-1. Combine each film's genres and synopsis. Clean punctuation and case in memory.
-2. On the first valid selection, build a TF-IDF matrix using scikit-learn's English stop words. Reuse the matrix during the session.
-3. Compare the selected row with every row using cosine similarity.
-4. Sort by decreasing score. Ties keep CSV order. Skip the selected title, repeated titles and zero scores.
-5. Display up to five matches. If none qualify, show a message.
-
-## Project Structure
+## Project Folder Structure
 
 ```text
 MovieMate/
-├── main.py            # Console and navigation
-├── recommender.py     # Search, genres and similarity
-├── data_loader.py     # CSV loading and validation
 ├── data/
 │   └── movies.csv
+├── tests/
+│   └── test_recommender.py
+├── recommender.py
+├── main.py
+├── web_app.py
 ├── requirements.txt
 └── README.md
 ```
 
 ## Installation Instructions
 
-You need Python 3.10 or above and pip. Open a terminal in the MovieMate directory and install both dependencies.
+1. **Clone the repository** (or navigate to the `MovieMate/` folder inside your fork of `jitacm/15-days-dev-artificial-intelligence`):
 
-```bash
-pip install -r requirements.txt
-```
+   ```bash
+   git clone https://github.com/jitacm/15-days-dev-artificial-intelligence.git
+   cd 15-days-dev-artificial-intelligence/MovieMate
+   ```
+
+2. **Create and activate a virtual environment** (recommended):
+
+   ```bash
+   python3 -m venv .venv
+   # macOS / Linux
+   source .venv/bin/activate
+   # Windows (PowerShell)
+   .venv\Scripts\Activate.ps1
+   ```
+
+3. **Install dependencies**:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
 
 ## How to Run the Application
 
+### Option A: Visual Web Interface (Recommended)
+
+Start the local browser app (uses Python's built-in `http.server`, no extra packages required):
+
 ```bash
-python main.py
+python3 web_app.py
 ```
 
-On Linux or macOS, use the following command if your interpreter is named `python3`.
+Open `http://localhost:8000` in your browser to browse movie cards, filter by genre, search titles, and discover similar movies.
+
+### Option B: Console Interface
+
+Run the menu-driven console interface from inside the `MovieMate/` directory:
 
 ```bash
 python3 main.py
 ```
 
-## Application Workflow
-
-Choose **2**, type `paper cl` and select ID **1**. To return without selecting a movie, press Enter at the ID prompt. Use **3** to try another known ID, such as **18**, or **5** to quit.
-
-## Sample Console Output
-
-The following excerpt shows the result for ID 1 with the supplied CSV.
+### Menu Options
 
 ```text
-Selected movie: Paper Clock
-1. Wild Passage
-2. Forgotten Passage
-3. Distant Garden
-4. Paper Passage
-5. Forgotten Door
+=== MovieMate Console ===
+1. Show first 20 movies
+2. Search movies by title
+3. Recommend similar movies by movie ID
+4. Display available genres
+5. Quit
 ```
 
-## Current Limitations
+## How to Run Automated Tests
 
-Films with similar wording can outrank films with related ideas expressed through synonyms. Repeated plot patterns in the synthetic data can make results look very similar. Everyone selecting the same film gets the same ranking. Ratings, viewing history and language preferences have no influence. The sample catalogue cannot establish how well the approach works for real viewers.
+Run the `unittest` suite from inside the `MovieMate/` directory:
 
-## Future Enhancements
+```bash
+python3 -m unittest discover -s tests -v
+```
 
-Explore richer search filters, a local watchlist, explanations of shared keywords and a more diverse mix of suggestions. Evaluate proposed ranking changes against examples reviewed by people.
+All tests in `tests/test_recommender.py` use small, self-contained sample DataFrames so they do not depend on `data/movies.csv`.
 
-## Contribution Opportunities
+## Example Usage
 
-| Level | Suggested issue | How to check the change |
-| --- | --- | --- |
-| Beginner | Add tests for title searches in `recommender.py`. | Cover mixed case, punctuation and empty input. |
-| Beginner | Report missing metadata in `data_loader.py`. | Compare counts against a small CSV with known blanks. |
-| Intermediate | Add a language filter to the search flow. | Confirm every displayed ID belongs to the selected language. |
-| Intermediate | Explain a recommendation using shared terms. | Check that highlighted words occur in both records. |
-| Advanced | Evaluate precision at five using human relevance labels. | Publish the labelled examples and a repeatable baseline. |
-| Advanced | Compare ranking diversity across genres. | Measure genre coverage and relevance on the same selections. |
+Using `recommender.py` directly in Python:
 
-## Contribution Guidelines
+```python
+from recommender import (
+    load_movies,
+    search_movie,
+    get_available_genres,
+    recommend_movies,
+)
 
-1. Check existing issues and describe one change with an example of the expected behaviour.
-2. Work on a focused branch. Keep console input separate from data and ranking logic.
-3. Test a normal case and an edge case. Confirm the original menu still works.
-4. Open a pull request linking the issue. Include the commands you ran and a short before-and-after example. Document the source and redistribution terms of any new data.
+movies = load_movies()
+
+# Literal, case-insensitive partial search
+matches = search_movie(movies, "  Dr.  ")
+print(matches[["movie_id", "title", "genres"]])
+
+# Empty search returns an empty DataFrame
+empty = search_movie(movies, "   ")
+print(empty.empty)  # True
+
+# List genres
+print(get_available_genres(movies))
+
+# Recommend 5 movies similar to movie_id 1
+recs = recommend_movies(movies, movie_id=1, top_n=5)
+print(recs[["movie_id", "title", "genres", "similarity_score"]])
+```
+
+## How TF-IDF and Cosine Similarity Work
+
+1. **Combining Movie Text Features**: For each movie, MovieMate combines its genres, title, director, cast, and overview into a single text description.
+2. **TF-IDF (Term Frequency – Inverse Document Frequency)**: `TfidfVectorizer` converts each movie description into a numerical vector. Words that appear often in one movie but rarely across the rest of the catalogue (like `chronologist`, `lighthouse`, or `smuggling`) receive higher weights than common filler words.
+3. **Cosine Similarity**: `cosine_similarity` measures the angle between two movie vectors. A score close to `1.0` means the two movies share very similar weighted keywords and genres, while a score close to `0.0` means they share little overlap.
+4. **Ranking & Self-Exclusion**: MovieMate sorts all other movies by descending similarity score, removes the selected movie itself, and returns the top `N` matches.
+
+## GitHub Contribution Notes (`jitacm/15-days-dev-artificial-intelligence`)
+
+When contributing this folder to `jitacm/15-days-dev-artificial-intelligence`:
+
+- Only add or update files inside `MovieMate/` — do not modify unrelated project folders.
+- Do not commit `.venv/`, `__pycache__/`, `.pyc` files, or secrets.
+- Keep existing repository guidelines and useful files intact.
+
+**Files added / updated inside `MovieMate/`:**
+
+- `MovieMate/data/movies.csv` — 540 fictional movies with genres, years, directors, cast, and overviews
+- `MovieMate/recommender.py` — data loader, `search_movie`, TF-IDF vectorization, cosine similarity, and genre helper
+- `MovieMate/main.py` — menu-driven console interface
+- `MovieMate/web_app.py` — lightweight local visual web app (movie cards, genre filtering, search, recommendations)
+- `MovieMate/tests/test_recommender.py` — `unittest` suite using isolated sample DataFrames
+- `MovieMate/requirements.txt` — Python package dependencies (`pandas`, `scikit-learn`, `numpy`)
+- `MovieMate/README.md` — project documentation
+
+## Future Improvement Ideas
+
+- Add filtering by release year range or multiple genres simultaneously.
+- Save a user's favorite movies and compute blended group recommendations.
+- Support optional synopsis keyword highlighting in console search output.
+- Export recommendation lists to JSON or CSV.
+- Add fuzzy typo-tolerant matching as an optional mode alongside literal title search.
