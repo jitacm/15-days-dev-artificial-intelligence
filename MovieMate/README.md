@@ -1,78 +1,71 @@
 MovieMate 🎬
 
-MovieMate is a simple Python-based movie recommendation project created for the JIT ACM 15 Days Dev Challenge.
+MovieMate is a beginner-friendly Python project that helps users search for movies and discover similar movies using TF-IDF and Cosine Similarity.
 
-It helps users search for movies and discover similar movies based on their genres, story, cast, and other details.
+It uses a collection of 540 fictional movies.
 
 Features
 
-- View the first 20 movies.
+- Browse movies.
 - Search movies by title.
-- Search without worrying about uppercase or lowercase letters.
-- Find similar movies using a movie ID.
-- View all available movie genres.
-- Use a simple console-based menu.
-- Browse movies through a basic web interface.
-- Run automated tests to check the search functionality.
+- Find similar movies.
+- Explore available genres.
+- Use a console interface or a simple web interface.
+- Automated unit tests.
 
 Technologies Used
 
 - Python
 - Pandas
-- Scikit-learn
 - NumPy
+- Scikit-learn
 - HTML and CSS
-- Python Unittest
+- Unittest
 
-Project Structure
+How to Run the Project
 
-MovieMate/
-├── data/
-│   └── movies.csv
-├── tests/
-│   └── test_recommender.py
-├── recommender.py
-├── main.py
-├── web_app.py
-├── requirements.txt
-└── README.md
+1. Clone the repository
 
-How to Run
+git clone https://github.com/jitacm/15-days-dev-artificial-intelligence.git
 
-1. Install the required libraries:
+2. Open the MovieMate folder
+
+cd 15-days-dev-artificial-intelligence/MovieMate
+
+3. Install dependencies
 
 pip install -r requirements.txt
 
-2. Run the console application:
+4. Run MovieMate
+
+Console application:
 
 python main.py
 
-3. Run the web application:
+Web application:
 
 python web_app.py
 
-Then open "http://localhost:8000" in your browser.
+Open "http://localhost:8000" in your browser to use the web interface.
 
-How to Run Tests
+Run Automated Tests
 
 python -m unittest discover -s tests -v
 
-How Does It Recommend Movies?
+How It Works
 
-MovieMate uses two techniques:
+MovieMate uses:
 
-- TF-IDF: Converts movie information into numerical data.
-- Cosine Similarity: Compares movies and finds titles with similar information.
-
-This helps MovieMate suggest movies that are similar to the one selected.
+- TF-IDF to convert movie information into numerical data.
+- Cosine Similarity to compare movies and recommend similar titles.
 
 Future Improvements
 
 - Add movie ratings.
-- Add a favourite movies option.
+- Add a favourites feature.
 - Improve movie search.
-- Add more movie filters.
+- Add more filtering options.
 
 ---
 
-Made for the JIT ACM 15 Days Dev Challenge.
+Created for the JIT ACM 15 Days Dev Challenge.
