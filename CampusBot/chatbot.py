@@ -36,11 +36,28 @@ def find_best_match(question, entries):
     return best
 
 
+def find_tied_entries(question, entries, best):
+    """Return every entry that matches the question as strongly as the best."""
+    cleaned = preprocess_text(question)
+    if cleaned == preprocess_text(best["question"]):
+        return [best]
+    tokens = cleaned.split()
+    top_score = match_keywords(tokens, best["keywords"])
+    return [entry for entry in entries
+            if match_keywords(tokens, entry["keywords"]) == top_score]
+
+
 def get_response(question, entries):
     if not preprocess_text(question):
         return "Please enter a question or type menu to return."
     entry = find_best_match(question, entries)
-    return entry["response"] if entry else FALLBACK
+    if not entry:
+        return FALLBACK
+    tied = find_tied_entries(question, entries, entry)
+    if len(tied) > 1:
+        options = " or ".join(f'"{item["question"]}"' for item in tied[:3])
+        return f"Did you mean {options}? Please type the full question."
+    return entry["response"]
 
 
 def categories(entries):
