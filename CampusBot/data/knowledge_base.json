@@ -1808,6 +1808,42 @@
         "later"
       ],
       "response": "See you later! Type menu to return or quit to close CampusBot."
-    }
+    },
+{
+  "id": 152,
+  "category": "Library Information",
+  "question": "Can I renew a library book?",
+  "keywords": [
+    "renew",
+    "book",
+    "library",
+    "extension"
+  ],
+  "response": "Book renewal policies depend on library rules. Please contact the library staff to check whether your book can be renewed."
+},
+{
+  "id": 153,
+  "category": "Library Information",
+  "question": "How can I return a library book?",
+  "keywords": [
+    "return",
+    "book",
+    "library",
+    "submit"
+  ],
+  "response": "You can return borrowed books at the library circulation desk during library working hours."
+},
+{
+  "id": 154,
+  "category": "Library Information",
+  "question": "Can I study in the library?",
+  "keywords": [
+    "study",
+    "library",
+    "reading",
+    "quiet"
+  ],
+  "response": "Yes! You can use the library as a study space. Please follow the library's rules and maintain silence."
+}
   ]
 }
