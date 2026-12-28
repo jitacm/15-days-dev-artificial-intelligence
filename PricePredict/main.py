@@ -21,6 +21,8 @@ def read_values():
         value = float(input(prompt + ": "))
         if not math.isfinite(value):
             raise ValueError("Please use finite numbers.")
+            if value <= 0:
+         raise ValueError("Measurement must be greater than zero.")
         values.append(value)
     return values
 
