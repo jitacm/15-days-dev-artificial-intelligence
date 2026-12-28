@@ -1,6 +1,7 @@
 """Reproducible linear regression baseline."""
+from math import sqrt
 from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_absolute_error
+from sklearn.metrics import mean_absolute_error, mean_squared_error
 from sklearn.model_selection import train_test_split
 
 
@@ -19,3 +20,8 @@ def make_model():
 def evaluate(model, features, target):
     """Measure mean absolute error on unseen rows."""
     return mean_absolute_error(target, model.predict(features))
+
+
+def evaluate_rmse(model, features, target):
+    """Measure root mean squared error on unseen rows."""
+    return sqrt(mean_squared_error(target, model.predict(features)))
