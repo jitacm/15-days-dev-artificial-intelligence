@@ -17,10 +17,20 @@ PROMPTS = [
 def read_values():
     """Collect finite numeric values in feature order."""
     values = []
-    for prompt in PROMPTS:
-        value = float(input(prompt + ": "))
-        if not math.isfinite(value):
-            raise ValueError("Please use finite numbers.")
+    for index, prompt in enumerate(PROMPTS):
+        while True:
+            try:
+                value = float(input(prompt + ": "))
+            except ValueError:
+                value = math.nan
+            if index == 0:
+                valid, hint = value > 0, "a number above 0"
+            else:
+                valid = value >= 0 and value.is_integer()
+                hint = "a whole number, 0 or more"
+            if valid and math.isfinite(value):
+                break
+            print(f"Please enter {hint}.")
         values.append(value)
     return values
 
