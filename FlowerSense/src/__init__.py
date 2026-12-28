@@ -1,1 +1,1 @@
-"""Local training and prediction helpers for FlowerSense."""
+"""FlowerSense source package."""

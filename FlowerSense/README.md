@@ -13,12 +13,12 @@ A ruler gives four measurements for an iris specimen. Find which labelled flower
 - [Project Overview](#project-overview) · [Problem Statement](#problem-statement) · [Project Objectives](#project-objectives)
 - [Real-World Applications](#real-world-applications) · [Learning Outcomes](#learning-outcomes) · [Technology Stack](#technology-stack)
 - [Machine Learning Algorithm](#machine-learning-algorithm) · [System Workflow](#system-workflow) · [Dataset Description](#dataset-description)
-- [Project Folder Structure](#project-folder-structure) · [File Guide](#file-guide) · [Existing Features](#existing-features)
-- [Installation Guide](#installation-guide) · [How to Run](#how-to-run) · [Example Input and Output](#example-input-and-output)
-- [Model Evaluation](#model-evaluation) · [Code Architecture](#code-architecture) · [Contribution Opportunities](#contribution-opportunities)
-- [Future Enhancements](#future-enhancements) · [Known Limitations](#known-limitations) · [Testing Instructions](#testing-instructions)
-- [Troubleshooting](#troubleshooting) · [Frequently Asked Questions](#frequently-asked-questions) · [Contributing](#contributing)
-- [Learning Resources](#learning-resources) · [Acknowledgements](#acknowledgements)
+- [Measuring Guide](#measuring-guide) · [Project Folder Structure](#project-folder-structure) · [File Guide](#file-guide)
+- [Existing Features](#existing-features) · [Installation Guide](#installation-guide) · [How to Run](#how-to-run)
+- [Example Input and Output](#example-input-and-output) · [Model Evaluation](#model-evaluation) · [Code Architecture](#code-architecture)
+- [Contribution Opportunities](#contribution-opportunities) · [Future Enhancements](#future-enhancements) · [Known Limitations](#known-limitations)
+- [Testing Instructions](#testing-instructions) · [Troubleshooting](#troubleshooting) · [Frequently Asked Questions](#frequently-asked-questions)
+- [Contributing](#contributing) · [Learning Resources](#learning-resources) · [Acknowledgements](#acknowledgements)
 
 ## Project Overview
 
@@ -48,8 +48,8 @@ Connect the distances in four dimensions with the two dimensions visible in the 
 |---|---|---|
 | Python 3.10+ | Application logic | Terminal workflow and relative file paths |
 | Pandas | Tabular data | Load 150 rows and select predictors |
-| Scikit-learn | Model and metric | K-nearest neighbors and accuracy |
-| Matplotlib | Visual exploration | Petal length versus width |
+| Scikit-learn | Model and metric | K-nearest neighbors, scalers, CV tuning, tree & logistic comparisons |
+| Matplotlib | Visual exploration | Species counts, pairwise grid, confusion matrix, interactive point plot |
 | Jupyter Notebook | Interactive study | Run each step and inspect intermediate values |
 
 ## Machine Learning Algorithm
@@ -61,11 +61,11 @@ Connect the distances in four dimensions with the two dimensions visible in the 
 ```mermaid
 flowchart TD
     A["Iris"] --> B["Read local CSV"]
-    B --> C["Four measurements in cm"]
+    B --> C["Audit & four measurements in cm"]
     C --> D["Reserve 30 test rows"]
     D --> E["Fit K-nearest neighbors"]
-    E --> F["Measure accuracy"]
-    F --> G["Predicted species"]
+    E --> F["Measure accuracy & per-class metrics"]
+    F --> G["Predicted species, vote share & species card"]
 ```
 
 ## Dataset Description
@@ -92,7 +92,7 @@ Each row records one flower. All 150 rows come from sklearn.datasets.load_iris, 
 | species | text | Iris species name, target |
 
 
-No blank cells. One repeated row is retained from the original data. See the [dataset guide](data/DATASET.md) and [raw table](data/raw/dataset.csv).
+No blank cells. One repeated row is retained from the original data (`5.8, 2.7, 5.1, 1.9, Iris Virginica`, appearing twice). See the [dataset guide](data/DATASET.md) and [raw table](data/raw/dataset.csv).
 
 ### First two observations
 
@@ -102,11 +102,36 @@ No blank cells. One repeated row is retained from the original data. See the [da
           4.9          3.0           1.4          0.2 Iris Setosa
 ```
 
+## Measuring Guide
+
+Iris flowers look like they have six petals, arranged in two distinct whorls of three:
+
+- **Sepals (outer whorl, called *falls*)** — the three outer segments that typically spread horizontally or arch downward to act as a landing platform for pollinators. In *Iris* species, sepals are generally larger than the inner petals and often carry a contrasting colour patch (signal) near the base.
+- **Petals (inner whorl, called *standards*)** — the three true inner petals that sit between the sepals and usually stand more upright or curve inward toward the centre of the flower. In *Iris setosa*, the inner petals are strongly reduced (about 1–2 cm long and 0.3–0.4 cm wide) compared with the large outer sepals.
+
+Measure length from the base of the segment to its furthest tip, and width across the widest span perpendicular to the length, using a centimetre ruler (cm). Do not confuse the three flattened **style branches** arching over the sepals with petals.
+
+*Botanical morphology reference: Flora of North America (eFloras.org) — [Iris setosa](http://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=200028212), [Iris versicolor](http://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=200028227), and [Iris virginica](http://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=242101722).*
+
+### Labelled example mapping four readings to four prompts
+
+Using the first observation from `data/raw/dataset.csv` (`Iris Setosa`):
+
+| Order | Reading (cm) | Floral part | Terminal prompt | Feature column |
+|---|---|---|---|---|
+| 1 | `5.1` | Outer sepal (fall), base to tip | `Sepal length (cm)` | `sepal_length` |
+| 2 | `3.5` | Outer sepal (fall), widest span | `Sepal width (cm)` | `sepal_width` |
+| 3 | `1.4` | Inner petal (standard), base to tip | `Petal length (cm)` | `petal_length` |
+| 4 | `0.2` | Inner petal (standard), widest span | `Petal width (cm)` | `petal_width` |
+
+Always supply measurements in this exact order: sepal length, sepal width, petal length, petal width. When importing a CSV file with `--csv`, columns are matched by header name instead of column position.
+
 ## Project Folder Structure
 
 ```text
 FlowerSense/
   .gitignore
+  CONTRIBUTING.md
   README.md
   assets/badges.svg
   assets/banner.svg
@@ -122,18 +147,20 @@ FlowerSense/
   src/load_data.py
   src/predict.py
   src/train.py
+  tests/test_flowersense.py
 ```
 
 ## File Guide
 
 | Path | Responsibility |
 |---|---|
-| `main.py` | Train, evaluate and display the predicted species |
+| `main.py` | Terminal workflow, schema-driven cm prompts, in-place recovery, species cards, CSV import, session prediction log, comparisons, and interactive Matplotlib plot |
 | `src/__init__.py` | Mark the local source package |
-| `src/load_data.py` | Read the table and select four measurements in cm |
-| `src/train.py` | Split rows, construct K-nearest neighbors and measure accuracy |
-| `src/predict.py` | Format one model input and return its output |
-| `notebooks/FlowerSense.ipynb` | Inspect the data, plot petal length versus width and try a held-out record |
+| `src/load_data.py` | Read the table, select predictors, audit missing/nonpositive measurements, compute species ranges, and list repeated flowers |
+| `src/train.py` | Split rows, construct KNN, standard/min-max scaling pipelines, petal ratio & sepal footprint features, class metrics, neighbour votes, lookup benchmark, stratified CV tuning, decision tree & logistic baselines |
+| `src/predict.py` | Format one model input with predictor column names and return its output |
+| `notebooks/FlowerSense.ipynb` | EDA (counts, petal ranges, repeated rows), pairwise grid, confusion matrix, baseline evaluation, and model comparisons |
+| `tests/test_flowersense.py` | Standard-library `unittest` suite covering schema, recovery, dataset integrity, species cards, CSV import, records, distance fixtures, scaling, tuning, and comparisons |
 | `data/raw/dataset.csv`, `data/DATASET.md` | Source values, dictionary, rights and provenance |
 | `assets/banner.svg` | Local vector illustration and accompanying `assets/badges.svg` technology strip |
 | `requirements.txt`, `.gitignore` | Installation dependencies and local file exclusions |
@@ -142,8 +169,9 @@ FlowerSense/
 
 ## Existing Features
 
-- **Terminal** — load the CSV, show its shape, train the estimator, report the test metric and display a single prediction.
-- **Notebook** — preview records, inspect column types, missing counts and descriptive statistics, plot petal length versus width and compare a prediction with the recorded value.
+- **Terminal** — load the CSV, show its shape, audit measurements, train the baseline estimator, report accuracy, prompt in centimetres with in-place recovery, and display the predicted species, neighbour vote share, and a sourced species card.
+- **Optional CLI modes** — `--audit` prints the measurement audit, `--compare` prints scaling/normalisation/feature/metric/benchmark/CV-tuning/tree/logistic comparisons, `--csv <path>` imports specimens by column name regardless of column order, `--save-records <path>` exports logged predictions with units, and `--interactive` opens a Matplotlib plot where dragging/clicking updates coordinates and predicted species.
+- **Notebook** — preview records, inspect column types and measurement audit, plot species counts, compute petal length ranges, list repeated rows without dropping them, draw a consistent-colour pairwise grid and holdout confusion matrix, and run the shared evaluation/comparison helpers.
 - **Inputs** — Supply sepal length, sepal width, petal length and petal width in centimetres, in that order.
 
 ## Installation Guide
@@ -175,27 +203,43 @@ Run the following commands separately from the project folder.
 python main.py
 ```
 
+Optional flags:
+
+```bash
+python main.py --audit
+python main.py --compare
+python main.py --csv path/to/specimens.csv --save-records data/processed/predictions.csv
+python main.py --interactive
+```
+
 Each launch trains a fresh model in memory. Supply sepal length, sepal width, petal length and petal width in centimetres, in that order.
 
 ```bash
 python -m notebook notebooks/FlowerSense.ipynb
 ```
 
-Select the environment's Python kernel, restart and run all cells in order. The chart appears in the notebook. Use a fresh kernel when switching projects because each has its own `src` package.
+Select the environment's Python kernel, restart and run all cells in order. All charts appear in the notebook. Use a fresh kernel when switching projects because each has its own `src` package.
 
 ## Example Input and Output
 
 After the dataset preview and evaluation, the terminal session looks like this.
 
 ```text
+Accuracy: 100.00%
+Enter the four iris measurements in centimetres (cm), in the order shown below:
 Sepal length (cm): 5.1
 Sepal width (cm): 3.5
 Petal length (cm): 1.4
 Petal width (cm): 0.2
 Predicted species: Iris Setosa
+Neighbour vote: 100% vote share (5/5 neighbours)
+Species card — Iris Setosa (Beach-head iris)
+  Scientific name: Iris setosa Pallas ex Link
+  Description: Dark blue-violet to red-purple flowers with large outer sepals (about 4-6 cm long, 3-5 cm wide) and strongly reduced, narrow inner petals (about 1-2 cm long, 0.3-0.4 cm wide) tipped with a short bristle. Native to northern wet meadows, ponds, and coastal habitats in Alaska, eastern Canada, and parts of Asia.
+  Source: Flora of North America (eFloras.org) — http://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=200028212
 ```
 
-The five nearest training measurements favour Setosa.
+If a blank or nonnumeric entry is typed at any prompt, FlowerSense reports the problem and re-prompts for that exact measurement so you can correct it in place.
 
 ## Model Evaluation
 
@@ -203,39 +247,34 @@ The five nearest training measurements favour Setosa.
 
 Stratification keeps the proportions of each class similar on both sides. Accuracy is the number of correct predictions divided by the number tested. All 30 held-out flowers were labelled correctly on this split. A different sample might contain more borderline flowers.
 
-Measured with Python 3.12, pandas 2.2.3 and scikit-learn 1.8.0. Different versions can change ties and rounding. Keep the holdout separate when developing improvements.
+Measured with Python 3.12, pandas 2.2.3 and scikit-learn 1.8.0. Different versions can change ties and rounding. Keep the holdout separate when developing improvements. All scalers (`StandardScaler`, `MinMaxScaler`), cross-validation neighbour tuning, and the scaled multiclass logistic regression pipeline fit preprocessing strictly inside training partitions/folds.
 
 ## Code Architecture
 
-`load_data()` resolves the CSV relative to its module. `select_data()` returns inputs and target. `split_data()` reserves the test set before `make_model()` creates an unfitted estimator. Only the training partition enters `fit()`. Then `evaluate()` scores the held-out rows and `predict()` handles a single example. Keep species names out of distances and preserve the measurement order.
+`load_data()` resolves the CSV relative to its module. `select_data()` returns inputs and target. `audit_measurements()` flags missing or nonpositive values without altering raw data. `split_data()` reserves the test set before `make_model()` creates an unfitted estimator. Only the training partition enters `fit()` (and `Pipeline` wraps every scaler inside training folds). `evaluate()`, `class_metrics_report()`, `benchmark_neighbor_lookup()`, `tune_neighbors()`, `compare_knn_and_tree()`, and `evaluate_logistic_baseline()` provide reproducible evaluation and comparisons. `predict()` and `predict_with_votes()` handle single examples with consistent column order. `main.py` keeps schema-driven prompts, sourced species cards, CSV import by header name, independent session prediction records, and the interactive Matplotlib plot separate from model fitting.
 
 ## Contribution Opportunities
 
-- **Data preprocessing** — Flag missing or nonpositive petal and sepal dimensions.
-- **Exploratory data analysis** — Compare minimum and maximum petal length per species.
-- **Feature engineering** — Add a length-to-width feature with a zero guard.
-- **Machine learning** — Report precision and recall for each species.
-- **Data visualization** — Draw a labelled count chart for the dataset.
-- **User interface** — Explain the expected units and recover from invalid entries.
-- **Testing** — Check the species names returned for known fixtures.
-- **Documentation** — Describe how to distinguish petal from sepal dimensions.
-- **Performance** — Compare brute force and tree lookup times.
-- **Code quality** — Generate flower prompts from the measurement names.
+All 25 proposals listed in [CONTRIBUTING.md](CONTRIBUTING.md) (8 Beginner, 13 Intermediate, 4 Advanced) are implemented across `src/load_data.py`, `src/train.py`, `main.py`, `notebooks/FlowerSense.ipynb`, `tests/test_flowersense.py`, and `README.md`.
 
 ## Future Enhancements
 
-Verify measurements and fit any future scaler on training rows only. Additional proposals include neighbour tuning, decision boundaries, logistic baseline, interactive measurement plot. See the contribution guide for expected behaviour and checks.
+Explore additional external validation sets (preserving attribution and licensing), confidence calibration, and packaging a clean CLI entry point while keeping CPU execution fast and beginner-friendly.
 
 ## Known Limitations
 
-The table has a repeated measurement row and three equally represented classes. A single small test split can look perfect even when unusual specimens are hard to classify. Unknown species still receive a known label. 
+The table has a repeated measurement row and three equally represented classes. A single small test split can look perfect even when unusual specimens are hard to classify. Unknown species still receive a known label. Interactive Matplotlib dragging requires a GUI-capable Matplotlib backend.
 
 ## Testing Instructions
 
-1. Run the terminal example above and compare its metric and prediction.
-2. Enter a nonnumeric width. The terminal should report the conversion problem.
-3. Restart the notebook and run every cell. Check for 150 rows, 30 held-out examples, a plot of petal length versus width and the same evaluation result.
-4. Confirm that the run leaves the raw file unchanged with `git diff -- data/raw/dataset.csv`.
+1. Run the standard-library unit tests:
+   ```bash
+   python -m unittest discover -s tests
+   ```
+2. Run the terminal example above and compare its metric, vote share, species card, and prediction.
+3. Enter a blank or nonnumeric width. The terminal reports the problem and lets you correct that prompt in place.
+4. Restart the notebook kernel and run every cell. Check for 150 rows, 50 observations per species, 30 held-out examples, pairwise plots, confusion matrix summing to 30, and consistent evaluation results.
+5. Confirm that the run leaves the raw file unchanged with `git diff -- data/raw/dataset.csv`.
 
 ## Troubleshooting
 
@@ -251,7 +290,7 @@ The table has a repeated measurement row and three equally represented classes. 
 
 **Why five neighbours?**
 
-Five provides a simple fixed baseline. It has not been tuned to this split.
+Five provides a simple fixed baseline. It has not been tuned to this split. Use `python main.py --compare` or `tune_neighbors()` to inspect stratified CV scores across candidate values of `k`.
 
 **Can I submit a photograph?**
 
@@ -267,4 +306,4 @@ The [contribution guide](CONTRIBUTING.md) lists 25 proposals and review criteria
 
 ## Acknowledgements
 
-[Iris](https://archive.ics.uci.edu/dataset/53/iris) · R. A. Fisher, UCI Machine Learning Repository, via scikit-learn · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Thanks to the maintainers of Python, pandas, scikit-learn, Matplotlib and Jupyter, and to the JIT ACM Student Chapter for hosting the 15 Days Dev Challenge 2026.
+[Iris](https://archive.ics.uci.edu/dataset/53/iris) · R. A. Fisher, UCI Machine Learning Repository, via scikit-learn · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Botanical species descriptions and floral morphology references from [Flora of North America (eFloras.org)](http://www.efloras.org/flora_page.aspx?flora_id=1): [Iris setosa](http://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=200028212), [Iris versicolor](http://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=200028227), and [Iris virginica](http://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=242101722). Thanks to the maintainers of Python, pandas, scikit-learn, Matplotlib and Jupyter, and to the JIT ACM Student Chapter for hosting the 15 Days Dev Challenge 2026.

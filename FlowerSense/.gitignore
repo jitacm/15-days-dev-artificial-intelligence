@@ -1,12 +1,25 @@
+# Python caches and virtual environments
 .venv/
-.env
 __pycache__/
 *.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
 .ipynb_checkpoints/
-models/*
-!models/.gitkeep
+
+# Derived data, trained models, and generated figures
 data/processed/*
 !data/processed/.gitkeep
+models/*
+!models/.gitkeep
 reports/figures/*
 !reports/figures/.gitkeep
+
+# Operating system files
 .DS_Store
+Thumbs.db
+
+.env
+
+.env
