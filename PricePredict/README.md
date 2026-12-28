@@ -127,9 +127,11 @@ PricePredict/
   reports/figures/.gitkeep
   requirements.txt
   src/__init__.py
+  src/batch.py
   src/load_data.py
   src/predict.py
   src/train.py
+  tests/test_batch.py
 ```
 
 ## File Guide
@@ -141,6 +143,8 @@ PricePredict/
 | `src/load_data.py` | Read the table and select five property counts and measurements |
 | `src/train.py` | Split rows, construct Linear regression and measure mean absolute error |
 | `src/predict.py` | Format one model input and return its output |
+| `src/batch.py` | Read a CSV of listings, flag unusable rows and estimate the rest |
+| `tests/test_batch.py` | Batch prediction tests |
 | `notebooks/PricePredict.ipynb` | Inspect the data, plot area versus price and try a held-out record |
 | `data/raw/dataset.csv`, `data/DATASET.md` | Source values, dictionary, rights and provenance |
 | `assets/banner.svg` | Local vector illustration and accompanying `assets/badges.svg` technology strip |
@@ -151,6 +155,7 @@ PricePredict/
 ## Existing Features
 
 - **Terminal** — load the CSV, show its shape, train the estimator, report the test metric and display a single prediction.
+- **Batch** — estimate every listing in a local CSV and explain any skipped rows.
 - **Notebook** — preview records, inspect column types, missing counts and descriptive statistics, plot area versus price and compare a prediction with the recorded value.
 - **Inputs** — Type five values in prompt order. Use the same units as the source table.
 
@@ -184,6 +189,21 @@ python main.py
 ```
 
 Each launch trains a fresh model in memory. Type five values in prompt order. Use the same units as the source table.
+
+To estimate several listings, pass a CSV whose header includes `area`, `bedrooms`, `bathrooms`, `stories` and `parking`. Column order does not matter and other columns are ignored.
+
+```bash
+python main.py --batch listings.csv
+```
+
+Rows are numbered from 1 without the header and keep their input order. A row with a missing, non-numeric or negative value, or an area of zero, is reported and skipped. For example
+
+```text
+Estimated prices (source units):
+Row 1: 6,058,267.45
+Row 2: skipped (area is missing)
+Estimated 1 of 2 listings.
+```
 
 ```bash
 python -m notebook notebooks/PricePredict.ipynb

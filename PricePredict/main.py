@@ -1,6 +1,8 @@
 """Run PricePredict from a terminal."""
+import argparse
 import math
 
+from src.batch import predict_listings, read_listings, show_listings
 from src.load_data import load_data, select_data
 from src.predict import predict
 from src.train import evaluate, make_model, split_data
@@ -25,7 +27,18 @@ def read_values():
     return values
 
 
+def parse_args():
+    """Read the optional path to a CSV of listings."""
+    parser = argparse.ArgumentParser(description="House price prediction")
+    parser.add_argument(
+        "--batch", metavar="CSV", help="estimate every listing in a local CSV"
+    )
+    return parser.parse_args()
+
+
 def main():
+    args = parse_args()
+    listings = read_listings(args.batch) if args.batch else None
     print("PricePredict | House price prediction")
     frame = load_data()
     print("Dataset shape:", frame.shape)
@@ -37,6 +50,10 @@ def main():
     score = evaluate(model, X_test, y_test)
     print(f"Mean absolute error: {score:,.2f}")
     print("A model estimate in source units, not a property valuation.")
+    if listings is not None:
+        print("Estimated prices (source units):")
+        show_listings(predict_listings(model, listings))
+        return
     answer = predict(model, read_values())
     print(f"Estimated price (source units): {answer:,.2f}")
 
