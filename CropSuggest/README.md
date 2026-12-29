@@ -123,9 +123,11 @@ CropSuggest/
   reports/figures/.gitkeep
   requirements.txt
   src/__init__.py
+  src/batch.py
   src/load_data.py
   src/predict.py
   src/train.py
+  tests/test_batch.py
 ```
 
 ## File Guide
@@ -137,6 +139,8 @@ CropSuggest/
 | `src/load_data.py` | Read the table and select seven field measurements |
 | `src/train.py` | Split rows, construct Decision tree and measure accuracy |
 | `src/predict.py` | Format one model input and return its output |
+| `src/batch.py` | Check a CSV of readings and predict each valid row |
+| `tests/test_batch.py` | Check file input |
 | `notebooks/CropSuggest.ipynb` | Inspect the data, plot record counts by crop and try a held-out record |
 | `data/raw/dataset.csv`, `data/DATASET.md` | Source values, dictionary and provenance. See `data/Apache-2.0.txt` for the licence |
 | `assets/banner.svg` | Local vector illustration and accompanying `assets/badges.svg` technology strip |
@@ -147,6 +151,7 @@ CropSuggest/
 ## Existing Features
 
 - **Terminal** — load the CSV, show its shape, train the estimator, report the test metric and display a single prediction.
+- **File input** — predict every row of a CSV file with one training run.
 - **Notebook** — preview records, inspect column types, missing counts and descriptive statistics, plot record counts by crop and compare a prediction with the recorded value.
 - **Inputs** — Enter the seven readings in the order shown. N, P and K follow the source scale.
 
@@ -180,6 +185,20 @@ python main.py
 ```
 
 Each launch trains a fresh model in memory. Enter the seven readings in the order shown. N, P and K follow the source scale.
+
+To predict many readings at once, pass a CSV file.
+
+```bash
+python main.py --input readings.csv
+```
+
+The file needs a header with `N`, `P`, `K`, `temperature`, `humidity`, `ph` and `rainfall`. Columns can be in any order and extra columns are ignored. Rows with blank or nonnumeric values, negative N, P, K or rainfall, humidity outside 0 to 100 or pH outside 0 to 14 are skipped with a reason. The other rows are still predicted.
+
+```text
+Line 2: rice
+Line 3: skipped, humidity is above 100
+Predicted 1 of 2 rows.
+```
 
 ```bash
 python -m notebook notebooks/CropSuggest.ipynb
@@ -242,7 +261,8 @@ The records are augmented and balanced by crop. A random row split does not test
 1. Run the terminal example above and compare its metric and prediction.
 2. Enter a nonnumeric pH. The process should stop without printing a crop label.
 3. Restart the notebook and run every cell. Check for 2,200 rows, 440 held-out examples, a plot of record counts by crop and the same evaluation result.
-4. Confirm that the run leaves the raw file unchanged with `git diff -- data/raw/dataset.csv`.
+4. Run `python -m unittest discover -s tests` to check file input.
+5. Confirm that the run leaves the raw file unchanged with `git diff -- data/raw/dataset.csv`.
 
 ## Troubleshooting
 
