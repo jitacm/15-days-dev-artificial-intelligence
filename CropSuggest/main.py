@@ -1,3 +1,4 @@
+
 """Run CropSuggest from a terminal."""
 import math
 
@@ -19,11 +20,25 @@ PROMPTS = [
 def read_values():
     """Collect finite numeric values in feature order."""
     values = []
+
     for prompt in PROMPTS:
-        value = float(input(prompt + ": "))
-        if not math.isfinite(value):
-            raise ValueError("Please use finite numbers.")
-        values.append(value)
+        while True:
+            try:
+                value = float(input(prompt + ": "))
+
+                if not math.isfinite(value):
+                    raise ValueError("Please use finite numbers.")
+
+                if prompt == "Relative humidity (%)" and not 0 <= value <= 100:
+                    print("Humidity must be between 0 and 100%. Please try again.")
+                    continue
+
+                values.append(value)
+                break
+
+            except ValueError as error:
+                print(f"Invalid input: {error}")
+
     return values
 
 
