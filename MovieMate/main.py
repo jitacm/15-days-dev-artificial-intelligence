@@ -1,7 +1,7 @@
 """MovieMate console interface."""
 from data_loader import load_movies
 from recommender import (
-    available_genres, create_feature_matrix, recommend_movies, search_movie,
+    available_genres, create_feature_matrix, recommend_movies, search_movie,shared_terms
 )
 
 LINE = "=" * 76
@@ -86,8 +86,10 @@ def main():
             print("Selected movie:", selected.iloc[0].strip())
             if picks.empty:
                 print("No similar movies found.")
-            for rank, title in enumerate(picks["title"], 1):
+            reasons = shared_terms(movies, movie_id, picks["movie_id"])
+            for rank, (title, words) in enumerate(zip(picks["title"], reasons), 1):
                 print(f"{rank}. {title.strip()}")
+                print(f"   Shared words: {', '.join(words)}")
         else:
             print("Invalid choice. Enter a number from 1 to 5.")
 
