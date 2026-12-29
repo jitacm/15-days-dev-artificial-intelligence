@@ -20,10 +20,25 @@ def read_values():
     """Collect finite numeric values in feature order."""
     values = []
     for prompt in PROMPTS:
-        value = float(input(prompt + ": "))
-        if not math.isfinite(value):
-            raise ValueError("Please use finite numbers.")
-        values.append(value)
+        while True:
+            raw_value = input(prompt + ": ")
+            try:
+                value = float(raw_value)
+            except ValueError:
+                print("Please enter a numeric value.")
+                continue
+
+            if not math.isfinite(value):
+                print("Please enter a finite number.")
+                continue
+
+            if prompt == "Relative humidity (%)" and not 0 <= value <= 100:
+                print("Relative humidity must be between 0 and 100%. Please try again.")
+                continue
+
+            values.append(value)
+            break
+
     return values
 
 
