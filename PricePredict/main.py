@@ -17,11 +17,27 @@ PROMPTS = [
 def read_values():
     """Collect finite numeric values in feature order."""
     values = []
+
     for prompt in PROMPTS:
-        value = float(input(prompt + ": "))
-        if not math.isfinite(value):
-            raise ValueError("Please use finite numbers.")
-        values.append(value)
+        while True:
+            try:
+                value = float(input(prompt + ": "))
+
+                if not math.isfinite(value):
+                    raise ValueError("Please use finite numbers.")
+
+                if prompt == "Bedrooms" and (
+                    value < 0 or not value.is_integer()
+                ):
+                    print("Please enter a non-negative whole number.")
+                    continue
+
+                values.append(value)
+                break
+
+            except ValueError:
+                print("Please enter a valid number.")
+
     return values
 
 
