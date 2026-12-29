@@ -2,7 +2,9 @@
 import math
 
 from src.load_data import load_data, select_data
-from src.predict import predict
+from src.predict import predict 
+from src.predict import export_prediction_to_csv, predict
+
 from src.train import evaluate, make_model, split_data
 
 PROMPTS = [
@@ -35,14 +37,17 @@ def main():
     model = make_model()
     model.fit(X_train, y_train)
     score = evaluate(model, X_test, y_test)
-    print(f"Mean absolute error: {score:,.2f}")
-    print("A model estimate in source units, not a property valuation.")
-    answer = predict(model, read_values())
+    values = read_values()
+    answer = predict(model, values)
     print(f"Estimated price (source units): {answer:,.2f}")
-
+    save_path = input("Enter CSV path to save prediction (press Enter to skip): ").strip()
+    if save_path:
+        saved = export_prediction_to_csv(values, answer, save_path)
+        print(f"Prediction saved to: {saved}")
 
 if __name__ == "__main__":
     try:
         main()
     except (OSError, ValueError, EOFError, KeyboardInterrupt) as error:
         raise SystemExit(f"Cannot continue: {error or 'input cancelled'}")
+
