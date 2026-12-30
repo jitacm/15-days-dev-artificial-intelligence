@@ -1,6 +1,7 @@
 """Run PricePredict from a terminal."""
 import math
 
+from sklearn.metrics import mean_squared_error
 from src.load_data import load_data, select_data
 from src.predict import predict
 from src.train import evaluate, make_model, split_data
@@ -36,6 +37,8 @@ def main():
     model.fit(X_train, y_train)
     score = evaluate(model, X_test, y_test)
     print(f"Mean absolute error: {score:,.2f}")
+    rmse = math.sqrt(mean_squared_error(y_test, model.predict(X_test)))
+    print(f"Root mean squared error: {rmse:,.2f}")
     print("A model estimate in source units, not a property valuation.")
     answer = predict(model, read_values())
     print(f"Estimated price (source units): {answer:,.2f}")
