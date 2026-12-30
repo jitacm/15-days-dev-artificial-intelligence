@@ -23,6 +23,8 @@ def read_values():
         value = float(input(prompt + ": "))
         if not math.isfinite(value):
             raise ValueError("Please use finite numbers.")
+        if prompt == "Relative humidity (%)" and not 0 <= value <= 100:
+    raise ValueError("Humidity must be between 0 and 100.")
         values.append(value)
     return values
 
