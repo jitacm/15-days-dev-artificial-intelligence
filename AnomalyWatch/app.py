@@ -95,16 +95,20 @@ try:
             ]
             submitted = st.form_submit_button("Inspect reading")
         if submitted:
-            result = inspect(model, values)
-            st.dataframe(result)
-            st.write(
-                "Review unusual reading"
-                if result.flag.iloc[0]
-                else "Within the fitted range"
-            )
-            st.caption(
-                "Positive scores cross the alert cutoff. Magnitude is a margin, not a failure probability."
-            )
+            try:
+                result = inspect(model, values)
+            except ValueError as exc:
+                st.error(f"Invalid sensor readings: {exc}")
+            else:
+                st.dataframe(result)
+                st.write(
+                    "Review unusual reading"
+                    if result.flag.iloc[0]
+                    else "Within the fitted range"
+                )
+                st.caption(
+                    "Positive scores cross the alert cutoff. Magnitude is a margin, not a failure probability."
+                )
         else:
             art(True)
     else:
