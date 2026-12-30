@@ -8,4 +8,11 @@ from src.evaluation import evaluate
 
 if __name__ == "__main__":
     train, test = split(load())
-    print(evaluate(score(fit(train), test)))
+    scores, matrix = evaluate(score(fit(train), test))
+    for name, value in scores.items():
+        print(f"{name}: {value:.3f}")
+    normal, false_alarms, missed, caught = matrix.ravel()
+    print(f"Failures caught: {caught}")
+    print(f"Failures missed: {missed}")
+    print(f"False alarms: {false_alarms}")
+    print(f"Normal readings not flagged: {normal}")
