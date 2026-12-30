@@ -118,7 +118,7 @@ All paths are relative to AnomalyWatch/. The table lists the shipped files.
 |src/preprocessing.py|Hold back the last fifth of the original sequence.|
 |src/visualization.py|Render workspace controls, result summaries and contextual guidance.|
 |tests/test_data_loader.py|Checks schema, numeric, labels, holdout|
-|tests/test_model.py|Checks impute, model, shape, value, input|
+|tests/test_model.py|Checks impute, model, shape, value, input, failure modes|
 
 ## Inputs
 
@@ -159,6 +159,16 @@ Precision = TP / (TP + FP), recall = TP / (TP + FN), F1 = 2PR / (P + R). Zero de
 
 The default holdout produced 29 alerts, 4 true positives and 35 missed failures across 2,000 readings. F1 was 0.118. Average precision was 0.157 and sums precision weighted by the change in recall as the threshold varies.
 
+Model Evaluation also lists recall for each failure mode. A mode with no held-out failures shows None, because recall is undefined there. One failure can have several modes or none, so the rows need not add up to 39.
+
+|Mode|Failures|Alerted|Missed|Recall|
+|---|---|---|---|---|
+|TWF|10|1|9|0.100|
+|HDF|0|0|0|None|
+|PWF|10|1|9|0.100|
+|OSF|21|2|19|0.095|
+|RNF|0|0|0|None|
+
 ## Notebook
 
 Run `python -m jupyter notebook` in the activated environment. Open [the experiment](notebooks/AnomalyWatch.ipynb), select the environment's Python kernel, restart and run the cells in order. The first cell resolves imports from the project root or notebooks folder. Figures are calculated at runtime.
@@ -183,6 +193,7 @@ Run `python -m pytest` from AnomalyWatch/. These automated checks use local inpu
 |T10|Validate|Negative wear|Error|
 |T11|Evaluate|Default|2000 comparisons|
 |T12|Check|Zero Kelvin|Validation error|
+|T13|Evaluate|0.04, failure modes|HDF and RNF recall show None|
 
 ## Troubleshooting
 

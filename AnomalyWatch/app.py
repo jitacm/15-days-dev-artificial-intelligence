@@ -8,7 +8,7 @@ from src.data_loader import load, FEATURES
 from src.preprocessing import split
 from src.anomaly_detector import fit
 from src.prediction import score, inspect
-from src.evaluation import evaluate
+from src.evaluation import evaluate, failure_modes
 
 
 @st.cache_resource
@@ -121,6 +121,14 @@ try:
                 y=["No failure", "Failure"],
                 labels=dict(x="Detector", y="Recorded"),
             )
+        )
+        st.subheader("Recall by failure mode")
+        st.dataframe(
+            failure_modes(out),
+            column_config={"Recall": st.column_config.NumberColumn(format="%.3f")},
+        )
+        st.caption(
+            "None means the held-out rows contain no failure of that mode. One failure can have several modes or none, so the rows need not add up to the total."
         )
 except Exception as exc:
     st.error(f"Check the local data, dependencies and model setup in README.md. {exc}")
