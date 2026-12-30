@@ -9,6 +9,7 @@ from src.preprocessing import split
 from src.anomaly_detector import fit
 from src.prediction import score, inspect
 from src.evaluation import evaluate, failure_modes
+from src.review import queue, queue_modes, reference, workload
 
 
 @st.cache_resource
@@ -88,6 +89,25 @@ try:
         if len(flags):
             with st.expander("Inspect alert"):
                 st.write(flags.set_index("UDI").loc[[st.selectbox("UDI", flags.UDI)]])
+        st.subheader("Review queue")
+        checks = st.number_input("Readings you can check", 1, len(out), 50, 10)
+        waiting = queue(out, reference(train), checks)
+        st.dataframe(
+            waiting,
+            column_config={
+                "Score": st.column_config.NumberColumn(format="%.3f"),
+                "Deviation": st.column_config.NumberColumn(format="%+.1f"),
+            },
+        )
+        st.caption(
+            "The most unusual readings come first, including some below the alert cutoff. Deviation compares one sensor with its training median, in robust standard deviations. It is a starting point for a check, not the reason for the score."
+        )
+        st.download_button(
+            "Download queue",
+            waiting.to_csv().encode("utf-8"),
+            f"review-queue-{checks}.csv",
+            "text/csv",
+        )
     elif page == 3:
         with st.form("reading"):
             values = [
@@ -129,6 +149,21 @@ try:
         )
         st.caption(
             "None means the held-out rows contain no failure of that mode. One failure can have several modes or none, so the rows need not add up to the total."
+        )
+        st.subheader("Failures found by queue length")
+        checks = st.slider("Readings checked", 10, 500, 100, 10)
+        rates = {
+            name: st.column_config.NumberColumn(format="%.3f")
+            for name in ("Precision", "Recall", "Lift")
+        }
+        st.dataframe(
+            workload(out, [int(out.flag.sum()) or 1, 50, 100, 200, 400, checks]),
+            column_config=rates,
+        )
+        st.write(f"Failure modes in the first {checks} readings")
+        st.dataframe(queue_modes(out, checks), column_config=rates)
+        st.caption(
+            "Lift compares precision with checking rows at random, which gives 1. These figures use the held-out labels, so they describe this holdout and are not a tuned setting. Contamination moves the alert cutoff but not the order of the queue."
         )
 except Exception as exc:
     st.error(f"Check the local data, dependencies and model setup in README.md. {exc}")

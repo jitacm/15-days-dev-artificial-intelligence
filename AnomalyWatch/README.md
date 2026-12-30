@@ -53,6 +53,8 @@ python -m streamlit run app.py
 
 Inspect Torque in Sensor Explorer and compare its histogram with the correlation matrix. In Anomaly Detection set 0.04, train, and expand an alert by UDI. In Machine Inspection submit 300 K, 310 K, 1500 rpm, 40 Nm and 60 min. Compare the margin with zero and inspect Model Evaluation.
 
+The Review queue in Anomaly Detection lists the most unusual held-out readings first. Enter how many you can check and download the list as CSV. It names the sensor furthest from its training median and leaves out the failure labels.
+
 ## Algorithm
 
 Isolation Forest isolates sparse points in fewer random splits. The original anomaly score is $2^{-E(h)/c(n)}$ where c normalizes expected path length. A ratio of one yields 0.5. We negate scikit-learn’s decision function so positive values cross its fitted threshold.
@@ -116,9 +118,11 @@ All paths are relative to AnomalyWatch/. The table lists the shipped files.
 |src/evaluation.py|Compare outliers with a separate failure proxy.|
 |src/prediction.py|Positive signed scores indicate observations beyond the fitted cutoff.|
 |src/preprocessing.py|Hold back the last fifth of the original sequence.|
+|src/review.py|Rank readings for manual checks and compare queue lengths with failures.|
 |src/visualization.py|Render workspace controls, result summaries and contextual guidance.|
 |tests/test_data_loader.py|Checks schema, numeric, labels, holdout|
 |tests/test_model.py|Checks impute, model, shape, value, input, failure modes|
+|tests/test_review.py|Checks deviations, queue order, hidden labels, invalid input, queue lengths|
 
 ## Inputs
 
@@ -169,6 +173,22 @@ Model Evaluation also lists recall for each failure mode. A mode with no held-ou
 |OSF|21|2|19|0.095|
 |RNF|0|0|0|None|
 
+### Queue length
+
+An alert count of 29 is one place to stop in a ranked list. Model Evaluation compares other lengths. Lift is precision divided by the share of failures in all held-out rows, so 1 matches checking at random.
+
+|Checks|Failures found|Failures missed|Precision|Recall|Lift|
+|---|---|---|---|---|---|
+|29|4|35|0.138|0.103|7.07|
+|50|10|29|0.200|0.256|10.26|
+|100|17|22|0.170|0.436|8.72|
+|200|27|12|0.135|0.692|6.92|
+|400|35|4|0.087|0.897|4.49|
+
+The first 100 readings include 8 of 10 power failures but 3 of 10 tool wear failures. Contamination moves the cutoff and not the order, so these rows stay the same at any setting. They use the held-out labels, so treat them as a description of this holdout. Choosing a length from them and reporting the same rows as a result would leak the evaluation data.
+
+Deviation = (reading − training median) / (training interquartile range / 1.349). It looks at one sensor at a time. The forest uses combinations, so a high score can have small deviations.
+
 ## Notebook
 
 Run `python -m jupyter notebook` in the activated environment. Open [the experiment](notebooks/AnomalyWatch.ipynb), select the environment's Python kernel, restart and run the cells in order. The first cell resolves imports from the project root or notebooks folder. Figures are calculated at runtime.
@@ -194,6 +214,8 @@ Run `python -m pytest` from AnomalyWatch/. These automated checks use local inpu
 |T11|Evaluate|Default|2000 comparisons|
 |T12|Check|Zero Kelvin|Validation error|
 |T13|Evaluate|0.04, failure modes|HDF and RNF recall show None|
+|T14|Queue|50 checks|50 ranked rows without failure labels|
+|T15|Evaluate|100 checks|17 failures found, 22 missed|
 
 ## Troubleshooting
 
