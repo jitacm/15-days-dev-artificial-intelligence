@@ -1,0 +1,2 @@
+# Optional model comparison only
+xgboost>=2.0

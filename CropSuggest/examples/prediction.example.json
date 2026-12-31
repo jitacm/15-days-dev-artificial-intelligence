@@ -1,0 +1,663 @@
+{
+  "schema_version": "3.0",
+  "status": "ok",
+  "crop_prediction": {
+    "status": "ok",
+    "model": "random_forest",
+    "model_version": "3.0.0",
+    "measurements": {
+      "N": 85.0,
+      "P": 45.0,
+      "K": 40.0,
+      "temperature": 24.0,
+      "humidity": 80.0,
+      "ph": 6.5,
+      "rainfall": 205.0
+    },
+    "ranked_dataset_labels": [
+      {
+        "rank": 1,
+        "crop": "rice",
+        "label_probability": 0.9194321018883918
+      },
+      {
+        "rank": 2,
+        "crop": "jute",
+        "label_probability": 0.02150050957389009
+      },
+      {
+        "rank": 3,
+        "crop": "maize",
+        "label_probability": 0.0032226779120666446
+      }
+    ],
+    "recommended_dataset_label": "rice",
+    "uncertainty": {
+      "low_probability": false,
+      "threshold": 0.6,
+      "out_of_distribution": {
+        "flagged": false,
+        "outside_training_range": [],
+        "nearest_training_distance": 0.32630050641347974,
+        "threshold": 0.727878702511837
+      }
+    },
+    "interpretation": "Probabilities describe supplied dataset labels, not field suitability.",
+    "explanation": {
+      "method": "exact interventional Shapley, original features",
+      "crop": "rice",
+      "background_size": 24,
+      "background_probability": 0.0055308401223948395,
+      "prediction_probability": 0.9194321018883919,
+      "attributions": [
+        {
+          "feature": "rainfall",
+          "input": 205.0,
+          "shap_probability_delta": 0.3208833743598749
+        },
+        {
+          "feature": "N",
+          "input": 85.0,
+          "shap_probability_delta": 0.18545626684568625
+        },
+        {
+          "feature": "K",
+          "input": 40.0,
+          "shap_probability_delta": 0.14996513424658398
+        },
+        {
+          "feature": "humidity",
+          "input": 80.0,
+          "shap_probability_delta": 0.14707507339155224
+        },
+        {
+          "feature": "P",
+          "input": 45.0,
+          "shap_probability_delta": 0.12116285292317229
+        },
+        {
+          "feature": "ph",
+          "input": 6.5,
+          "shap_probability_delta": -0.005960544160283228
+        },
+        {
+          "feature": "temperature",
+          "input": 24.0,
+          "shap_probability_delta": -0.004680895840589406
+        }
+      ],
+      "additivity_residual": 0.0
+    }
+  },
+  "regional_history": {
+    "status": "historical_context",
+    "state": "Maharashtra",
+    "district": "Nagpur",
+    "observed_years": [
+      2015,
+      2017
+    ],
+    "area_rankings": [
+      {
+        "source_crop": "SOYABEAN",
+        "mean_area_ha": 174400.0,
+        "model_label": null
+      },
+      {
+        "source_crop": "COTTON",
+        "mean_area_ha": 136023.33333333334,
+        "model_label": "cotton"
+      },
+      {
+        "source_crop": "RICE",
+        "mean_area_ha": 91226.66666666667,
+        "model_label": "rice"
+      },
+      {
+        "source_crop": "PIGEONPEA",
+        "mean_area_ha": 66473.33333333334,
+        "model_label": "pigeonpeas"
+      },
+      {
+        "source_crop": "CHICKPEA",
+        "mean_area_ha": 65066.66666666668,
+        "model_label": "chickpea"
+      },
+      {
+        "source_crop": "KHARIF SORGHUM",
+        "mean_area_ha": 2833.3333333333335,
+        "model_label": null
+      },
+      {
+        "source_crop": "RABI SORGHUM",
+        "mean_area_ha": 500.0,
+        "model_label": null
+      },
+      {
+        "source_crop": "MAIZE",
+        "mean_area_ha": 256.66666666666663,
+        "model_label": "maize"
+      }
+    ],
+    "model_labels_with_separate_evidence": [
+      {
+        "rank": 1,
+        "crop": "rice",
+        "label_probability": 0.9194321018883918,
+        "historical_mean_area_ha": 91226.66666666667
+      },
+      {
+        "rank": 2,
+        "crop": "jute",
+        "label_probability": 0.02150050957389009,
+        "historical_mean_area_ha": null
+      },
+      {
+        "rank": 3,
+        "crop": "maize",
+        "label_probability": 0.0032226779120666446,
+        "historical_mean_area_ha": 256.66666666666663
+      }
+    ],
+    "season": null,
+    "source": "https://huggingface.co/datasets/therajasekhar/india-public-agriculture",
+    "note": "Historical annual area for selected crops only; not a current crop suitability or market share measure."
+  },
+  "seasonal_context": {
+    "status": "state_calendar_context",
+    "state": "Maharashtra",
+    "season": "kharif",
+    "period": "June–October",
+    "matching_model_labels": [
+      "rice",
+      "cotton",
+      "pigeonpeas",
+      "maize"
+    ],
+    "source": "https://mahaagx.maharashtra.gov.in/stories/crop/",
+    "rankings_with_separate_season_evidence": [
+      {
+        "rank": 1,
+        "crop": "rice",
+        "label_probability": 0.9194321018883918,
+        "listed_for_season": true
+      },
+      {
+        "rank": 2,
+        "crop": "jute",
+        "label_probability": 0.02150050957389009,
+        "listed_for_season": false
+      },
+      {
+        "rank": 3,
+        "crop": "maize",
+        "label_probability": 0.0032226779120666446,
+        "listed_for_season": true
+      }
+    ],
+    "note": "State calendar lists typical crops; not an exhaustive suitability list or district-specific area measurement. Probabilities are not changed.",
+    "district_season_csv_source": "https://data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997"
+  },
+  "national_yield": {
+    "status": "historical_experiment",
+    "frequency": "annual",
+    "unit": "kg/ha",
+    "observations": 64,
+    "first_observation": "1961",
+    "last_observation": "2024",
+    "last_actual": 3544.8003,
+    "chosen": "ridge_lags",
+    "validation_MAE": {
+      "persistence": 186.85835,
+      "ridge_lags": 160.03848455785953
+    },
+    "chronological_test": {
+      "rows": 13,
+      "MAE": 80.79131339328124,
+      "RMSE": 92.58848565901107,
+      "persistence_MAE": 104.2230076923077
+    },
+    "next_observed_period_estimate": 3562.028361793351,
+    "note": "Retrospective one-step estimate from historical snapshot. Not an up-to-date quote or a farm-level forecast.",
+    "country": "India",
+    "crop": "maize",
+    "source": "https://ourworldindata.org/grapher/maize-yields",
+    "commodity_definition": "Maize yield",
+    "forecast_period": 2025
+  },
+  "district_yield": {
+    "status": "historical_experiment",
+    "district": "Nagpur",
+    "crop": "maize",
+    "last_observed_year": 2017,
+    "estimated_year": 2018,
+    "yield_kg_per_ha": 1103.9560253571428,
+    "note": "Historical back-of-series estimate, not for a future farm."
+  },
+  "district_model_evaluation": {
+    "status": "historical_experiment",
+    "holdout_year": 2017,
+    "train_rows": 540,
+    "test_rows": 88,
+    "MAE_kg_per_ha": 392.5594211441841,
+    "persistence_MAE_kg_per_ha": 384.04272727272723,
+    "source": "https://huggingface.co/datasets/therajasekhar/india-public-agriculture",
+    "note": "District-level reported annual averages, not farm yields. Refit on all observations after reporting."
+  },
+  "historical_mandi_price": {
+    "status": "historical_experiment",
+    "frequency": "observed-week median",
+    "unit": "source modal price units (denominator unverified)",
+    "observations": 31,
+    "first_observation": "2025-01-27/2025-02-02",
+    "last_observation": "2025-10-27/2025-11-02",
+    "last_actual": 1600.0,
+    "chosen": "persistence",
+    "validation_MAE": {
+      "persistence": 48.166666666666664,
+      "ridge_lags": 85.25197329668083
+    },
+    "chronological_test": {
+      "rows": 6,
+      "MAE": 65.16666666666667,
+      "RMSE": 87.79996203491966,
+      "persistence_MAE": 65.16666666666667
+    },
+    "next_observed_period_estimate": 1600.0,
+    "note": "Retrospective one-step estimate from historical snapshot. Not an up-to-date quote or a farm-level forecast.",
+    "series": {
+      "State": "Maharashtra",
+      "District": "Nagpur",
+      "Market": "Savner",
+      "Commodity": "Maize",
+      "Variety": "Other",
+      "Grade": "Non-FAQ"
+    },
+    "daily_records": 71,
+    "distinct_weeks": 31,
+    "latest_record_date": "2025-10-29",
+    "source": "https://huggingface.co/datasets/DHIVAKARNAIDUSUNKARI/mandi-india-daily-prices-2001-2026",
+    "price_usable_for_profit": false,
+    "forecast_date": null
+  },
+  "plant_disease": {
+    "evaluation": {
+      "status": "trained_experimental",
+      "train_images": 96,
+      "test_images": 40,
+      "labels": [
+        "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "Corn_(maize)___Common_rust_",
+        "Corn_(maize)___Northern_Leaf_Blight",
+        "Corn_(maize)___healthy"
+      ],
+      "class_counts_train": {
+        "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 24,
+        "Corn_(maize)___Common_rust_": 24,
+        "Corn_(maize)___Northern_Leaf_Blight": 24,
+        "Corn_(maize)___healthy": 24
+      },
+      "class_counts_test": {
+        "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 10,
+        "Corn_(maize)___Common_rust_": 10,
+        "Corn_(maize)___Northern_Leaf_Blight": 10,
+        "Corn_(maize)___healthy": 10
+      },
+      "accuracy": 0.725,
+      "macro_f1": 0.715,
+      "confusion_matrix": [
+        [
+          7,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          9
+        ]
+      ],
+      "source": {
+        "publisher": "PlantVillage/Mohanty et al. (2016)",
+        "original": "https://github.com/spMohanty/PlantVillage-Dataset",
+        "split_source": "https://huggingface.co/datasets/mohanty/PlantVillage",
+        "licence": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); selected feature vectors derived from real images under the same licence.",
+        "scope": "136 maize images, 24 train + 10 test per class; sampled published leaf-group train/test lists."
+      },
+      "note": "Controlled images; no independent field test. Not a disease diagnosis."
+    },
+    "example": {
+      "status": "experimental_review_required",
+      "supported_scope": "maize only",
+      "candidates": [
+        {
+          "label": "Corn_(maize)___Northern_Leaf_Blight",
+          "uncalibrated_score": 0.445
+        },
+        {
+          "label": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          "uncalibrated_score": 0.42
+        },
+        {
+          "label": "Corn_(maize)___healthy",
+          "uncalibrated_score": 0.085
+        }
+      ],
+      "note": "Model has no validated out-of-domain or field-disease detection; consult a crop specialist.",
+      "source_path": "raw/color/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/1b3e0f15-bbfb-4629-840f-310c7bf2a17c___RS_GLSp 9335.JPG",
+      "recorded_label": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "demonstration": "published test feature vector"
+    },
+    "your_image": {
+      "status": "not_requested"
+    },
+    "custom_training": {
+      "status": "requires_data",
+      "message": "Provide annotated plant disease images and manifest with image_path,label,plant_id."
+    },
+    "custom_prediction": {
+      "status": "requires_data",
+      "message": "Supply optional annotated image manifest and image path."
+    }
+  },
+  "weather": {
+    "mode": "recorded_demo_snapshot",
+    "retrieved_utc": "2026-12-29T10:39:32.596515+00:00",
+    "data": {
+      "status": "ok",
+      "source": "Open-Meteo",
+      "timezone": "Asia/Kolkata",
+      "current": {
+        "time": "2026-12-29T16:00",
+        "temperature_c": 29.8,
+        "humidity_percent": 38
+      },
+      "previous_7_complete_days": [
+        {
+          "date": "2026-12-22",
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-12-23",
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-12-24",
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-12-25",
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-12-26",
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-12-27",
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-12-28",
+          "rainfall_mm": 2.6
+        }
+      ],
+      "previous_7_day_rainfall_mm": 2.6,
+      "today_and_next_6_days": [
+        {
+          "date": "2026-12-29",
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-12-30",
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-12-31",
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2027-01-01",
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2027-01-02",
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2027-01-03",
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2027-01-04",
+          "rainfall_mm": 0.0
+        }
+      ],
+      "forecast_7_day_rainfall_mm": 0.0,
+      "auto_applied_to_model": false,
+      "note": "Verify measurement aggregation, units and rainfall period before using model inputs."
+    }
+  },
+  "weather_and_irrigation": {
+    "status": "scenario_estimate",
+    "weather_retrieved_utc": "2026-12-29T10:39:32.596515+00:00",
+    "scenario": {
+      "crop": "maize",
+      "stage": "mid",
+      "area_hectares": 1.0,
+      "application_efficiency": 0.8,
+      "effective_rain_fraction": 0.5
+    },
+    "Kc": 1.15,
+    "source": "https://www.fao.org/4/s2022e/s2022e07.htm",
+    "weather_source": "https://open-meteo.com/en/docs",
+    "days": [
+      {
+        "date": "2026-12-29",
+        "ET0_mm": 3.29,
+        "rain_mm": 0.0,
+        "crop_ET_mm": 3.7834999999999996,
+        "net_deficit_mm": 3.7834999999999996,
+        "gross_water_litres": 47293.74999999999
+      },
+      {
+        "date": "2026-12-30",
+        "ET0_mm": 3.56,
+        "rain_mm": 0.0,
+        "crop_ET_mm": 4.093999999999999,
+        "net_deficit_mm": 4.093999999999999,
+        "gross_water_litres": 51174.999999999985
+      },
+      {
+        "date": "2026-12-31",
+        "ET0_mm": 3.54,
+        "rain_mm": 0.0,
+        "crop_ET_mm": 4.071,
+        "net_deficit_mm": 4.071,
+        "gross_water_litres": 50887.49999999999
+      },
+      {
+        "date": "2027-01-01",
+        "ET0_mm": 3.69,
+        "rain_mm": 0.0,
+        "crop_ET_mm": 4.2435,
+        "net_deficit_mm": 4.2435,
+        "gross_water_litres": 53043.74999999999
+      },
+      {
+        "date": "2027-01-02",
+        "ET0_mm": 3.99,
+        "rain_mm": 0.0,
+        "crop_ET_mm": 4.5885,
+        "net_deficit_mm": 4.5885,
+        "gross_water_litres": 57356.25
+      },
+      {
+        "date": "2027-01-03",
+        "ET0_mm": 3.89,
+        "rain_mm": 0.0,
+        "crop_ET_mm": 4.4735,
+        "net_deficit_mm": 4.4735,
+        "gross_water_litres": 55918.74999999999
+      },
+      {
+        "date": "2027-01-04",
+        "ET0_mm": 3.77,
+        "rain_mm": 0.0,
+        "crop_ET_mm": 4.3355,
+        "net_deficit_mm": 4.3355,
+        "gross_water_litres": 54193.74999999999
+      }
+    ],
+    "gross_total_litres": 369868.74999999994,
+    "note": "Historical snapshot if refresh_weather is false; validate local weather, soil water and irrigation assumptions."
+  },
+  "manual_irrigation": {
+    "status": "requires_data",
+    "message": "Provide daily ET0_mm, crop coefficient Kc and effective_rainfall_mm, application_efficiency (0–1), and area_hectares.",
+    "units": {
+      "ET0_mm": "mm/day",
+      "effective_rainfall_mm": "mm/day",
+      "area_hectares": "ha"
+    }
+  },
+  "soil_health_card": {
+    "status": "requires_data",
+    "message": "Supply actual Soil Health Card JSON, including lab source, crop, measurements and advisory."
+  },
+  "soil_guideline_comparison": {
+    "status": "requires_data",
+    "message": "Provide lab soil_test with unit,N,P,K,ph; crop, region and sourced soil guidelines."
+  },
+  "region_rotation_guidelines": {
+    "status": "requires_data",
+    "message": "Provide trusted region/season/rotation guidelines; dataset contains no such fields."
+  },
+  "rotation": {
+    "status": "general_context",
+    "previous_crop": "maize",
+    "candidates": [
+      {
+        "crop": "rice",
+        "rotation_flag": "needs_local_review"
+      },
+      {
+        "crop": "jute",
+        "rotation_flag": "needs_local_review"
+      },
+      {
+        "crop": "maize",
+        "rotation_flag": "same_crop_review"
+      }
+    ],
+    "source": "https://www.fao.org/conservation-agriculture/in-practice/species-diversification/en/",
+    "note": "Diversification can help soil and pest management; rotations depend on crop-specific hosts, season and local conditions. Not a prescribed sequence."
+  },
+  "profitability": {
+    "status": "requires_data",
+    "message": "Supply area_hectares, cost_inr_total, and explicit low/base/high yield kg/ha and price INR/kg scenarios."
+  },
+  "assistant": {
+    "status": "retrieved",
+    "language": "en",
+    "answer": "A Soil Health Card reports laboratory soil readings and crop-specific fertilizer and amendment advice. Use the verified card for your field; the model nutrient ratios do not replace it.",
+    "source": "https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf",
+    "method": "source-grounded multilingual retrieval"
+  },
+  "optional_farm_models": {
+    "regional_training": {
+      "status": "requires_data",
+      "message": "Provide sourced regional CSV with farm_id, season, region, label and the 7 predictors."
+    },
+    "regional_prediction": {
+      "status": "requires_data",
+      "message": "Regional model has not been trained on measured farm records."
+    },
+    "yield_training": {
+      "status": "requires_data",
+      "message": "Provide sourced measured yields in kg/ha, farm_id, region, season, crop and predictors."
+    },
+    "yield_prediction": {
+      "status": "requires_data",
+      "message": "Train measured-yield model and supply measurements, region, season, crop."
+    },
+    "market_prediction": {
+      "status": "requires_data",
+      "message": "Provide market price CSV and market/crop request (price INR/kg, dated observations)."
+    }
+  },
+  "model_scope": "Experimental decision support. Historical observations, label scores and scenarios are independent; not current farm prescriptions.",
+  "sources": {
+    "national_yield": {
+      "publisher": "FAO; OWID processing (maize metadata also credits USDA NASS)",
+      "links": [
+        "https://ourworldindata.org/grapher/banana-yields",
+        "https://ourworldindata.org/grapher/cotton-yield",
+        "https://ourworldindata.org/grapher/maize-yields",
+        "https://ourworldindata.org/grapher/rice-yields"
+      ],
+      "licence": "OWID CC BY; original FAO data subject to FAO terms. Original units t/ha; converted to kg/ha."
+    },
+    "district": {
+      "publisher": "Directorate of Economics & Statistics, Ministry of Agriculture & Farmers Welfare; therajasekhar normalized redistribution",
+      "url": "https://huggingface.co/datasets/therajasekhar/india-public-agriculture",
+      "source_repository": "https://github.com/nileshely/Crop-Datasets-for-All-Indian-States",
+      "licence": "NDSAP public-sector data, as documented by redistribution. 2010–2017 historical snapshot, not seasonal."
+    },
+    "mandi": {
+      "publisher": "AGMARKNET, Ministry of Agriculture & Farmers Welfare; compilation Manas Khandelwal; HF redistribution DHIVAKARNAIDUSUNKARI",
+      "url": "https://huggingface.co/datasets/DHIVAKARNAIDUSUNKARI/mandi-india-daily-prices-2001-2026",
+      "original": "https://data.gov.in/resource/variety-wise-daily-market-prices-data-commodity",
+      "licence": "Government Open Data License – India, per dataset card. Source price denominator not encoded in downloaded file; do not convert without verification.",
+      "snapshot": "2025 annual parquet, Nagpur district, selected crops. Historical, not today."
+    },
+    "plantvillage": {
+      "publisher": "PlantVillage/Mohanty et al. (2016)",
+      "original": "https://github.com/spMohanty/PlantVillage-Dataset",
+      "split_source": "https://huggingface.co/datasets/mohanty/PlantVillage",
+      "licence": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); selected feature vectors derived from real images under the same licence.",
+      "scope": "136 maize images, 24 train + 10 test per class; sampled published leaf-group train/test lists."
+    },
+    "weather": {
+      "publisher": "Open-Meteo",
+      "url": "https://open-meteo.com/en/docs",
+      "retrieved_utc": "2026-12-29T10:39:32.596515+00:00"
+    },
+    "water": {
+      "publisher": "FAO Irrigation Water Management: Irrigation Water Needs, chapter 3, Table 8",
+      "url": "https://www.fao.org/4/s2022e/s2022e07.htm"
+    },
+    "rotation": {
+      "publisher": "FAO Conservation Agriculture: species diversification",
+      "url": "https://www.fao.org/conservation-agriculture/in-practice/species-diversification/en/"
+    },
+    "soil": {
+      "publisher": "Government of India Soil Health Card FAQs",
+      "url": "https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf"
+    },
+    "seasonal_apy": {
+      "publisher": "Directorate of Economics and Statistics, Ministry of Agriculture & Farmers Welfare",
+      "url": "https://data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997",
+      "alternative": "https://www.data.desagri.gov.in/website/apy-query-report-web"
+    },
+    "state_season_calendar": {
+      "publisher": "Maharashtra Government crop data story",
+      "url": "https://mahaagx.maharashtra.gov.in/stories/crop/",
+      "scope": "Selected typical crops by season. Not an exhaustive district-specific suitability list."
+    }
+  }
+}

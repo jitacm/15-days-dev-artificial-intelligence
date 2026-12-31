@@ -10,3 +10,7 @@ data/processed/*
 reports/figures/*
 !reports/figures/.gitkeep
 .DS_Store
+
+# Advanced outputs
+reports/advanced_metrics.json
+reports/prediction*.json

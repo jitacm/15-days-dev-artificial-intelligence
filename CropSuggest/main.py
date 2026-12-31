@@ -1,50 +1,43 @@
-"""Run CropSuggest from a terminal."""
-import math
+"""CropSuggest JSON-only prediction entry point. No user interface or interactive prompts."""
+import argparse
+from pathlib import Path
+from src.advanced.service import DEFAULT_ARTIFACT, DEFAULT_REQUEST, run_prediction, train_all
+from src.advanced.crop_model import load_bundle, save_bundle
+from src.advanced.utils import read_object, write_json, emit
 
-from src.load_data import load_data, select_data
-from src.predict import predict
-from src.train import evaluate, make_model, split_data
-
-PROMPTS = [
-    "N ratio",
-    "P ratio",
-    "K ratio",
-    "Temperature (C)",
-    "Relative humidity (%)",
-    "Soil pH",
-    "Rainfall (mm)",
-]
-
-
-def read_values():
-    """Collect finite numeric values in feature order."""
-    values = []
-    for prompt in PROMPTS:
-        value = float(input(prompt + ": "))
-        if not math.isfinite(value):
-            raise ValueError("Please use finite numbers.")
-        values.append(value)
-    return values
-
-
-def main():
-    print("CropSuggest | Crop recommendation")
-    frame = load_data()
-    print("Dataset shape:", frame.shape)
-    print(frame.head().to_string(index=False, max_colwidth=45))
-    features, target = select_data(frame)
-    X_train, X_test, y_train, y_test = split_data(features, target)
-    model = make_model()
-    model.fit(X_train, y_train)
-    score = evaluate(model, X_test, y_test)
-    print(f"Accuracy: {score:.2%}")
-    print("Educational prediction only. Consult a local agricultural expert before farming decisions.")
-    answer = predict(model, read_values())
-    print(f"Predicted crop: {answer}")
-
-
-if __name__ == "__main__":
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input",default=str(DEFAULT_REQUEST),help="JSON request path")
+    parser.add_argument("--artifact",default=str(DEFAULT_ARTIFACT),help="trusted local trained joblib bundle")
+    parser.add_argument("--output",help="optional JSON output path; stdout always contains JSON")
+    parser.add_argument("--train-if-missing",action="store_true",help="train quick model once if artifact does not exist")
+    args=parser.parse_args(argv)
     try:
-        main()
-    except (OSError, ValueError, EOFError, KeyboardInterrupt) as error:
-        raise SystemExit(f"Cannot continue: {error or 'input cancelled'}")
+        path=Path(args.input).resolve()
+        request=read_object(path)
+        artifact=Path(args.artifact)
+        if not artifact.is_file():
+            if not args.train_if_missing:
+                result={"status":"model_missing","message":"Run python train_advanced.py first, or add --train-if-missing."}
+                if args.output:write_json(args.output,result)
+                emit(result)
+                return 2
+            bundle,_=train_all()
+            save_bundle(bundle,artifact)
+        else:
+            bundle=load_bundle(artifact)
+        result=run_prediction(bundle,request,path.parent)
+        if args.output:write_json(args.output,result)
+        emit(result)
+        return 2 if result.get("status")=="invalid_input" else 0
+    except (ValueError,KeyError,TypeError,OSError,EOFError) as exc:
+        result={"status":"error","message":str(exc)}
+        # Stdout remains JSON even when the requested output cannot be written.
+        if args.output:
+            try:write_json(args.output,result)
+            except OSError:pass
+        emit(result)
+        return 2
+
+if __name__=="__main__":
+    raise SystemExit(main())

@@ -1,0 +1,19 @@
+{
+  "original_dataset_sha256": "54a5a6e5408668e668667efc50de2fc867c1b875e0431b4f54dd331b0a109a4e",
+  "public_snapshot_sha256": "4779a6c7d4089f0a4a5bffe1e953fb257da0c859ce7b6c016f08959a1f01c56b",
+  "public_files": {
+    "disease.json": "3220fc81285bd085590102a5c440744c63f25e7762c55cad5cddc06801aff7b2",
+    "district.json": "85014d1d70748df42e4b1083bfb2a2b83e918a08f954546b1b68e044e639f809",
+    "markets.json": "8281c653c307722699b38dac34fb1809ed96e5369e6f6819402dc7119ad284e8",
+    "national_yield.json": "e702de3a0a57f65ea394ddbabe43032564bc2b65c2be9c3b3293f4a9ef08a880",
+    "sources.json": "ec18c27664c3a3019156aed48f873b3e509205185fe465880d2fc3a363e93b8c",
+    "weather.json": "4cbc762ccc7346303ab4f80fc5eadf7c423115b8e0c378b1d2ef10bd7a0a1aa5"
+  },
+  "record_counts": {
+    "national_yield": 256,
+    "district": 1632,
+    "markets": 1244,
+    "disease": 136,
+    "weather": null
+  }
+}

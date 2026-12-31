@@ -1,0 +1,59 @@
+{
+  "national_yield": {
+    "publisher": "FAO; OWID processing (maize metadata also credits USDA NASS)",
+    "links": [
+      "https://ourworldindata.org/grapher/banana-yields",
+      "https://ourworldindata.org/grapher/cotton-yield",
+      "https://ourworldindata.org/grapher/maize-yields",
+      "https://ourworldindata.org/grapher/rice-yields"
+    ],
+    "licence": "OWID CC BY; original FAO data subject to FAO terms. Original units t/ha; converted to kg/ha."
+  },
+  "district": {
+    "publisher": "Directorate of Economics & Statistics, Ministry of Agriculture & Farmers Welfare; therajasekhar normalized redistribution",
+    "url": "https://huggingface.co/datasets/therajasekhar/india-public-agriculture",
+    "source_repository": "https://github.com/nileshely/Crop-Datasets-for-All-Indian-States",
+    "licence": "NDSAP public-sector data, as documented by redistribution. 2010–2017 historical snapshot, not seasonal."
+  },
+  "mandi": {
+    "publisher": "AGMARKNET, Ministry of Agriculture & Farmers Welfare; compilation Manas Khandelwal; HF redistribution DHIVAKARNAIDUSUNKARI",
+    "url": "https://huggingface.co/datasets/DHIVAKARNAIDUSUNKARI/mandi-india-daily-prices-2001-2026",
+    "original": "https://data.gov.in/resource/variety-wise-daily-market-prices-data-commodity",
+    "licence": "Government Open Data License – India, per dataset card. Source price denominator not encoded in downloaded file; do not convert without verification.",
+    "snapshot": "2025 annual parquet, Nagpur district, selected crops. Historical, not today."
+  },
+  "plantvillage": {
+    "publisher": "PlantVillage/Mohanty et al. (2016)",
+    "original": "https://github.com/spMohanty/PlantVillage-Dataset",
+    "split_source": "https://huggingface.co/datasets/mohanty/PlantVillage",
+    "licence": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); selected feature vectors derived from real images under the same licence.",
+    "scope": "136 maize images, 24 train + 10 test per class; sampled published leaf-group train/test lists."
+  },
+  "weather": {
+    "publisher": "Open-Meteo",
+    "url": "https://open-meteo.com/en/docs",
+    "retrieved_utc": "2026-12-29T10:39:32.596515+00:00"
+  },
+  "water": {
+    "publisher": "FAO Irrigation Water Management: Irrigation Water Needs, chapter 3, Table 8",
+    "url": "https://www.fao.org/4/s2022e/s2022e07.htm"
+  },
+  "rotation": {
+    "publisher": "FAO Conservation Agriculture: species diversification",
+    "url": "https://www.fao.org/conservation-agriculture/in-practice/species-diversification/en/"
+  },
+  "soil": {
+    "publisher": "Government of India Soil Health Card FAQs",
+    "url": "https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf"
+  },
+  "seasonal_apy": {
+    "publisher": "Directorate of Economics and Statistics, Ministry of Agriculture & Farmers Welfare",
+    "url": "https://data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997",
+    "alternative": "https://www.data.desagri.gov.in/website/apy-query-report-web"
+  },
+  "state_season_calendar": {
+    "publisher": "Maharashtra Government crop data story",
+    "url": "https://mahaagx.maharashtra.gov.in/stories/crop/",
+    "scope": "Selected typical crops by season. Not an exhaustive district-specific suitability list."
+  }
+}

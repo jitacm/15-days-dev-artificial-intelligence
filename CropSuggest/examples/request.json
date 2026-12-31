@@ -1,0 +1,63 @@
+{
+  "region": {
+    "state": "Maharashtra",
+    "district": "Nagpur",
+    "season": "Kharif"
+  },
+  "yield_crop": "maize",
+  "mandi": {
+    "State": "Maharashtra",
+    "District": "Nagpur",
+    "Market": "Savner",
+    "Commodity": "Maize",
+    "Variety": "Other",
+    "Grade": "Non-FAQ"
+  },
+  "price_unit": null,
+  "seasonal_apy_csv": null,
+  "seasonal_apy_source": null,
+  "refresh_weather": false,
+  "coords": {
+    "latitude": 21.1458,
+    "longitude": 79.0882
+  },
+  "irrigation_scenario": {
+    "crop": "maize",
+    "stage": "mid",
+    "area_hectares": 1.0,
+    "application_efficiency": 0.8,
+    "effective_rain_fraction": 0.5
+  },
+  "previous_crop": "maize",
+  "soil_health_card": null,
+  "image_path": null,
+  "cost_scenarios": null,
+  "faq": {
+    "language": "en",
+    "question": "How is soil health assessed?"
+  },
+  "measurements": {
+    "N": 85,
+    "P": 45,
+    "K": 40,
+    "temperature": 24,
+    "humidity": 80,
+    "ph": 6.5,
+    "rainfall": 205
+  },
+  "top_k": 3,
+  "explain": true,
+  "soil_test": null,
+  "manual_irrigation": null,
+  "farm_yield_request": null,
+  "farm_market_request": null,
+  "data": {
+    "guidelines_json": null,
+    "regional_csv": null,
+    "yield_csv": null,
+    "market_csv": null,
+    "disease_manifest_csv": null,
+    "knowledge_json": null
+  },
+  "image_crop": null
+}
