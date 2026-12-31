@@ -46,7 +46,18 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
+Quick Start Checklist
 
+Before launching AnomalyWatch, make sure you have completed these steps:
+
+- [ ] Installed Python 3.11 (64-bit).
+- [ ] Opened a terminal in the AnomalyWatch project directory.
+- [ ] Created and activated a virtual environment.
+- [ ] Installed all dependencies from "requirements.txt".
+- [ ] Started the Streamlit application using the launch command.
+- [ ] Opened the local application URL in a web browser.
+
+Tip: If you are new to Python environments, complete each setup step in order. This helps avoid dependency and installation errors.
 ## Usage
 
 **Workspace** · Overview → Sensor Explorer → Anomaly Detection → Machine Inspection → Model Evaluation → About
