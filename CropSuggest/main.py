@@ -21,6 +21,9 @@ def read_values():
     values = []
     for prompt in PROMPTS:
         value = float(input(prompt + ": "))
+        while prompt == "Relative humidity (%)" and not 0 <= value <= 100:
+            print("Humidity must be between 0 and 100.")
+            value = float(input(prompt + ": "))
         if not math.isfinite(value):
             raise ValueError("Please use finite numbers.")
         values.append(value)
