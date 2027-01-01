@@ -1,0 +1,63 @@
+count,actual,predicted
+106,30 km/h,50 km/h
+43,50 km/h,30 km/h
+39,General caution,Road work
+31,Pedestrians,Road work
+31,20 km/h,30 km/h
+30,60 km/h,50 km/h
+27,60 km/h,30 km/h
+27,30 km/h,80 km/h
+20,50 km/h,60 km/h
+13,No entry,Road work
+13,80 km/h,30 km/h
+10,Road work,50 km/h
+10,60 km/h,80 km/h
+9,30 km/h,60 km/h
+9,30 km/h,20 km/h
+8,50 km/h,80 km/h
+7,General caution,60 km/h
+7,80 km/h,60 km/h
+7,20 km/h,80 km/h
+6,50 km/h,20 km/h
+5,Stop,60 km/h
+5,80 km/h,50 km/h
+5,60 km/h,Road work
+5,30 km/h,Road work
+4,Stop,Keep right
+4,Road work,General caution
+4,No entry,80 km/h
+4,Keep right,30 km/h
+4,General caution,Pedestrians
+4,80 km/h,Keep right
+3,Stop,30 km/h
+3,Road work,Stop
+3,Road work,60 km/h
+3,No entry,50 km/h
+3,Keep right,80 km/h
+3,80 km/h,Yield
+3,80 km/h,Road work
+3,20 km/h,50 km/h
+2,Road work,Yield
+2,Road work,Pedestrians
+2,Road work,30 km/h
+2,Pedestrians,General caution
+2,Keep right,Yield
+2,General caution,Keep right
+2,80 km/h,Stop
+2,60 km/h,Yield
+2,50 km/h,Stop
+1,Yield,No entry
+1,Yield,Keep right
+1,Stop,Road work
+1,Stop,No entry
+1,Stop,50 km/h
+1,Stop,20 km/h
+1,General caution,50 km/h
+1,General caution,30 km/h
+1,80 km/h,General caution
+1,50 km/h,Road work
+1,50 km/h,Keep right
+1,30 km/h,Yield
+1,30 km/h,Keep right
+1,30 km/h,General caution
+1,20 km/h,60 km/h

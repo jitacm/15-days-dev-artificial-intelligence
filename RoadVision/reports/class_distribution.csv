@@ -1,0 +1,13 @@
+class,Train,Validation,Official test
+20 km/h,180,30,60
+30 km/h,1770,450,720
+50 km/h,1800,450,750
+60 km/h,1140,270,450
+80 km/h,1590,390,660
+Yield,1740,420,720
+Stop,630,150,270
+No entry,900,210,360
+General caution,960,240,390
+Road work,1200,300,480
+Pedestrians,180,60,60
+Keep right,1650,420,690

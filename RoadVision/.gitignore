@@ -12,3 +12,5 @@ Thumbs.db
 .cache/
 data/raw/
 data/frames.npz
+
+notebook_run/

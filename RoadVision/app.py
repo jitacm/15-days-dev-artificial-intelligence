@@ -1,127 +1,138 @@
-"""Launch the RoadVision Streamlit interface from the project directory."""
-
-import streamlit as st
+"""RoadVision Streamlit lab: real models, dataset analysis, training and evaluation."""
+import json
+import numpy as np
 import pandas as pd
-import plotly.express as px
+import streamlit as st
 from src.visualization import start, metrics, art
-from src.data_loader import load, MODEL, FILE, NAMES, LABELS
+from src.data_loader import load_full, MODEL, MODELS, FILE, NAMES, IDS, REPORTS, SPLITS
 from src.prediction import restore, scores
 from src.preprocessing import read, resize
-from src.evaluation import evaluate
 from train import train
-import json
-
 
 @st.cache_resource
-def model(version):
-    return restore()
-
+def model(path, version):
+    return restore(path)
 
 @st.cache_data
 def dataset(version):
-    return load()
+    return load_full()
 
+def read_summary():
+    p=REPORTS/"run_summary.json"
+    return json.loads(p.read_text()) if p.exists() else None
 
-def curves():
-    path = MODEL.with_suffix(".json")
+def show_chart(name, caption=None):
+    path=REPORTS/"charts"/f"{name}.png"
     if path.exists():
-        history = pd.DataFrame(json.loads(path.read_text()))
-        history.index += 1
-        for key in ["accuracy", "loss"]:
-            st.line_chart(history[[key, "val_" + key]], x_label="Epoch")
+        st.image(str(path),caption=caption,width="stretch")
 
+def format_metrics(m):
+    return {label:f"{m[key]:.2%}" for label,key in [("Accuracy","accuracy"),("Macro F1","macro_f1"),("Macro ROC AUC","roc_auc_macro_ovr"),("Macro AP","average_precision_macro")]}
 
-page = start()
-state = st.session_state
+def csv_download(path,label):
+    if path.exists():
+        st.download_button(label,path.read_bytes(),file_name=path.name,mime="text/csv",key=str(path))
+
+page=start()
+summary=read_summary()
+st.caption("Educational cropped-sign classifier • Never use for driving decisions.")
 try:
-    st.caption("Educational classification only • Never use for driving decisions.")
-    if FILE.exists():
-        x, y, s = dataset(FILE.stat().st_mtime_ns)
-    elif page in (2, 3, 4):
-        art(True)
-        st.info("Run python prepare_data.py in RoadVision, then refresh.")
-        st.stop()
-    if page == 0:
+    if page==0:
         art()
-        metrics(
-            {
-                "Classes": len(NAMES),
-                "Input": "32 × 32 RGB",
-                "Frames": len(y) if FILE.exists() else "Run setup",
-                "CNN": "Saved" if MODEL.exists() else "Train first",
-            }
-        )
-        st.write(
-            "Explore cropped German traffic signs and compare a compact CNN’s strongest predictions."
-        )
-    elif page == 1:
-        upload = st.file_uploader(
-            "Drop one tightly cropped sign here", type=["png", "jpg", "jpeg", "ppm"]
-        )
+        metrics({"Classes":len(NAMES),"Image size":"32 × 32 RGB","Models":len(summary["models"]) if summary else "Train first",
+                 "Test images":summary["split_counts"]["Official test"] if summary else "Prepare data"})
+        st.write("Compare real scikit-learn classifiers on the official German Traffic Sign Recognition Benchmark. Models learn shape and spatial color descriptors from training data only.")
+        if summary:
+            best=summary["best_model"]
+            st.subheader(f"Validation-selected model: {best.replace('_',' ').title()}")
+            metrics(format_metrics(summary["models"][best]["test"]))
+            show_chart("test_model_comparison")
+    elif page==1:
+        choices=["best_model"]+[k for k in (summary["models"] if summary else {}) if (MODELS/f"{k}.joblib").exists()]
+        selected=st.selectbox("Classifier",choices,format_func=lambda k:f"Best · {summary['best_model']}" if k=="best_model" and summary else k.replace("_"," ").title())
+        path=MODELS/f"{selected}.joblib"
+        upload=st.file_uploader("Upload one tightly cropped sign",type=["png","jpg","jpeg","ppm"])
         if not upload:
             art(True)
         else:
-            image = read(upload)
-            small = resize(image)
-            a, b = st.columns(2)
-            a.image(image, caption=f"Original • {image.width} × {image.height}")
-            b.image(
-                small, width=160, caption="32 × 32 RGB • scaled to [0, 1] at inference"
-            )
-            if not MODEL.exists():
-                st.warning("Run python train.py after dataset setup.")
-            elif st.button("Predict", type="primary"):
-                with st.spinner("Reading image…"):
-                    prob = scores(model(MODEL.stat().st_mtime_ns), small)
-                best = prob.argsort()[::-1][:3]
-                st.subheader(NAMES[best[0]])
-                for i in best:
-                    st.progress(
-                        float(prob[i]),
-                        text=f"{NAMES[i]} · GTSRB {list(LABELS)[i]} · {prob[i]:.2%} softmax",
-                    )
-                st.caption("A closed set forces a choice even for unfamiliar signs.")
-    elif page == 2:
-        counts = pd.crosstab(pd.Series(y).map(dict(enumerate(NAMES))), s)
-        counts.columns = ["Train", "Validation", "Test"]
-        st.bar_chart(counts)
-        name = st.selectbox("Training class", NAMES)
-        ids = ((y == NAMES.index(name)) & (s == 0)).nonzero()[0]
-        index = st.slider("Example", 1, len(ids))
-        st.image(
-            x[ids[index - 1]],
-            width=224,
-            caption=f"{name} · cache row {ids[index-1]} · RGB bytes",
-        )
-    elif page == 3:
-        st.info(
-            "Adam · seed 42 · A new run replaces the current local model and history."
-        )
-        epochs = st.slider("Epochs", 1, 20, 6)
-        batch = st.selectbox("Batch size", [64, 32, 128])
-        if st.button("Train from scratch", type="primary"):
-            bar = st.progress(0.0)
-            with st.spinner("Training…"):
-                train(epochs, batch, bar.progress)
-            st.success("Saved models/sign.keras")
-        curves()
-    elif MODEL.exists():
-        with st.spinner("Evaluating official test frames…"):
-            report, cm = evaluate(model(MODEL.stat().st_mtime_ns), x, y, s)
-        metrics(report)
-        st.caption(f"{sum(s==2)} test frames · class metrics use macro averaging")
-        st.plotly_chart(
-            px.imshow(
-                cm,
-                x=NAMES,
-                y=NAMES,
-                text_auto=True,
-                labels=dict(x="Predicted", y="Actual"),
-                height=650,
-            )
-        )
-        curves()
-    else:
-        st.warning("Run python train.py to create the classifier.")
+            image=read(upload); small=resize(image)
+            a,b=st.columns(2)
+            a.image(image,caption=f"Original · {image.width} × {image.height}")
+            b.image(small,width=160,caption="Preprocessed · 32 × 32 RGB")
+            if not path.exists():
+                st.info("Prepare data, then train.")
+            elif st.button("Predict",type="primary"):
+                p=scores(model(path,path.stat().st_mtime_ns),small)
+                st.subheader(NAMES[p.argmax()])
+                for i in p.argsort()[::-1][:3]:
+                    st.progress(float(p[i]),text=f"{NAMES[i]} · GTSRB {IDS[i]} · {p[i]:.2%}")
+                st.caption("Closed-set class score; not a guarantee of correctness or calibrated confidence.")
+    elif page==2:
+        if summary:
+            st.subheader("Dataset distributions")
+            show_chart("class_distribution")
+            show_chart("feature_relationships","Train-only associations between image features and true class.")
+            show_chart("training_feature_pca")
+            csv_download(REPORTS/"class_distribution.csv","Class counts CSV")
+        if FILE.exists():
+            x,y,s,g,ids=dataset(FILE.stat().st_mtime_ns)
+            kind=st.selectbox("Split",SPLITS,index=0)
+            name=st.selectbox("Actual class",NAMES)
+            rows=np.flatnonzero((s==SPLITS.index(kind))&(y==NAMES.index(name)))
+            n=st.slider("Example",1,len(rows),1) if len(rows)>1 else 1
+            i=rows[n-1]
+            st.image(x[i],width=224,caption=f"{name} · {ids[i]} · {g[i]}")
+        else:
+            st.info("Run python prepare_data.py to inspect individual images; the shipped aggregate EDA is already available.")
+    elif page==3:
+        st.write("Training uses the fixed track-separated train and validation partitions. The official test is evaluated only after the model and checkpoints are selected.")
+        epochs=st.slider("Epochs for cyclic SGD and MLP",4,48,24,4)
+        trees=st.slider("Extra Trees estimators",25,200,100,25)
+        if not FILE.exists():
+            st.info("Run python prepare_data.py before starting a new experiment.")
+        elif st.button("Train all models",type="primary"):
+            bar=st.progress(0.0)
+            with st.spinner("Fitting classifiers and exporting evaluation…"):
+                train(epochs,trees,progress=lambda fraction:bar.progress(float(fraction)))
+            st.cache_resource.clear()
+            st.success("Trained models, evaluation reports and charts saved.")
+            summary=read_summary()
+        if summary:
+            st.subheader("Training versus validation")
+            show_chart("model_generalization")
+            for k in ("cyclic_sgd","mlp"):
+                show_chart(k+"_learning_curves")
+                p=REPORTS/f"{k}_learning_history.csv"
+                if p.exists():
+                    with st.expander(f"{k.replace('_',' ').title()} epoch history"):
+                        st.dataframe(pd.read_csv(p),hide_index=True)
+    elif page==4:
+        if not summary:
+            st.info("Run python prepare_data.py and python train.py first.")
+        else:
+            st.write(f"Selected by validation macro F1: **{summary['best_model']}**")
+            show_chart("test_model_comparison")
+            table=pd.read_csv(REPORTS/"model_comparison.csv")
+            st.dataframe(table[table.split=="test"].drop(columns="split"),hide_index=True)
+            k=st.selectbox("Inspect classifier",list(summary["models"]),index=list(summary["models"]).index(summary["best_model"]),format_func=lambda x:x.replace("_"," ").title())
+            detail=json.loads((REPORTS/f"{k}_evaluation.json").read_text())
+            metrics(format_metrics(detail["metrics"]))
+            st.caption(f"{detail['metrics']['n']:,} official test images · log loss {detail['metrics']['log_loss']:.4f}")
+            show_chart(k+"_confusion_matrix")
+            show_chart(k+"_confusion_normalized")
+            show_chart(k+"_roc_pr")
+            st.dataframe(pd.DataFrame(detail["per_class"]),hide_index=True)
+            csv_download(REPORTS/f"{k}_classification_report.csv","Per-class metrics CSV")
+            csv_download(REPORTS/f"{k}_test_predictions.csv","Test predictions CSV")
+            p=REPORTS/f"{k}_test_predictions.csv"
+            errors=pd.read_csv(p)
+            errors=errors.loc[~errors.correct].sort_values("confidence",ascending=False)
+            st.subheader("High-score incorrect predictions")
+            st.dataframe(errors[["image_id","actual_class","predicted_class","confidence"]].head(30),hide_index=True)
+            if FILE.exists() and len(errors):
+                x,y,s,g,ids=dataset(FILE.stat().st_mtime_ns)
+                chosen=st.selectbox("Inspect individual error",errors.image_id.head(50))
+                ix=np.flatnonzero(ids==chosen)
+                if len(ix): st.image(x[ix[0]],width=180,caption=chosen)
 except Exception as exc:
-    st.error(f"Check the local data, dependencies and model setup in README.md. {exc}")
+    st.error(f"Check the local setup in README.md: {exc}")

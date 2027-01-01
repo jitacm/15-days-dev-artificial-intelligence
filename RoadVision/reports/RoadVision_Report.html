@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RoadVision experiment</title>
+<style>body{font:16px system-ui;color:#152d49;max-width:1100px;margin:40px auto;padding:0 20px;background:#f5f8fc}h1{font-size:42px}section{background:white;padding:24px;margin:20px 0;border:1px solid #dce4ec;border-radius:12px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px;border-bottom:1px solid #dce4ec;text-align:right}th:first-child,td:first-child{text-align:left}figure{margin:22px 0}img{max-width:100%}figcaption{color:#536780;font-size:14px}code{word-break:break-word}</style>
+<h1>RoadVision · ML experiment</h1><p>GTSRB official benchmark subset · actual measured results · educational use only</p>
+<section><h2>Experimental design</h2><p>12 classes, 22,740 RGB sign crops. Physical training tracks never cross train/validation. Official test held out until model selection. Deterministic 516-dimensional shape &amp; color descriptors; scaling fitted on train only. Validation-selected model: <b>cyclic_sgd</b> (macro F1).</p><p>Train 13,740 · validation 3,390 · official test 5,610</p><code>Data cache SHA-256: 97d6e76c616186886bb20da26b686f4d3ef3850429af0a74689bda121eb1a1b6</code><figure><img src="charts/class_distribution.png" alt="Class imbalance exists; macro scores weight each class equally."><figcaption>Class imbalance exists; macro scores weight each class equally.</figcaption></figure></section>
+<section><h2>Relationship between input and target</h2><figure><img src="charts/feature_relationships.png" alt="Train-only distributions of pixel intensity, contrast and color, grouped by actual target. These are descriptive associations, not causal relationships."><figcaption>Train-only distributions of pixel intensity, contrast and color, grouped by actual target. These are descriptive associations, not causal relationships.</figcaption></figure><figure><img src="charts/training_feature_pca.png" alt="PCA is a visual projection of a stratified training sample; overlap illustrates why shape and color alone may not perfectly separate classes."><figcaption>PCA is a visual projection of a stratified training sample; overlap illustrates why shape and color alone may not perfectly separate classes.</figcaption></figure></section>
+<section><h2>Measured model performance</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Train F1</th>
+      <th>Validation F1</th>
+      <th>Test accuracy</th>
+      <th>Test macro F1</th>
+      <th>Test ROC AUC</th>
+      <th>Test log loss</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>dummy</td>
+      <td>0.0193</td>
+      <td>0.0195</td>
+      <td>0.1337</td>
+      <td>0.0197</td>
+      <td>0.5000</td>
+      <td>2.3236</td>
+    </tr>
+    <tr>
+      <td>logistic_regression</td>
+      <td>0.9993</td>
+      <td>0.9207</td>
+      <td>0.8881</td>
+      <td>0.8274</td>
+      <td>0.9890</td>
+      <td>0.4942</td>
+    </tr>
+    <tr>
+      <td>extra_trees</td>
+      <td>1.0000</td>
+      <td>0.8217</td>
+      <td>0.8437</td>
+      <td>0.7811</td>
+      <td>0.9796</td>
+      <td>0.6304</td>
+    </tr>
+    <tr>
+      <td>cyclic_sgd</td>
+      <td>0.9831</td>
+      <td>0.9331</td>
+      <td>0.9012</td>
+      <td>0.8409</td>
+      <td>0.9860</td>
+      <td>0.3408</td>
+    </tr>
+    <tr>
+      <td>mlp</td>
+      <td>1.0000</td>
+      <td>0.9119</td>
+      <td>0.8791</td>
+      <td>0.8237</td>
+      <td>0.9881</td>
+      <td>0.5705</td>
+    </tr>
+  </tbody>
+</table><figure><img src="charts/model_generalization.png" alt="Compare train and validation scores for generalization; test was not used to choose any model."><figcaption>Compare train and validation scores for generalization; test was not used to choose any model.</figcaption></figure><figure><img src="charts/test_model_comparison.png" alt="Held-out evaluation of the frozen model candidates."><figcaption>Held-out evaluation of the frozen model candidates.</figcaption></figure></section>
+<section><h2>Iterative learning</h2><figure><img src="charts/cyclic_sgd_learning_curves.png" alt="SGD uses a repeating triangular rate. Best epoch is chosen on validation macro F1."><figcaption>SGD uses a repeating triangular rate. Best epoch is chosen on validation macro F1.</figcaption></figure><figure><img src="charts/mlp_learning_curves.png" alt="MLP loss and F1 measured after each partial-fit epoch."><figcaption>MLP loss and F1 measured after each partial-fit epoch.</figcaption></figure></section>
+<section><h2>Selected model: cyclic_sgd</h2><figure><img src="charts/cyclic_sgd_confusion_matrix.png" alt="Counts; rows are actual and columns predicted."><figcaption>Counts; rows are actual and columns predicted.</figcaption></figure><figure><img src="charts/cyclic_sgd_confusion_normalized.png" alt="Per-class recall on the diagonal; rows sum to one."><figcaption>Per-class recall on the diagonal; rows sum to one.</figcaption></figure><figure><img src="charts/cyclic_sgd_roc_pr.png" alt="One-vs-rest curves use probabilities, not hard class predictions."><figcaption>One-vs-rest curves use probabilities, not hard class predictions.</figcaption></figure><figure><img src="charts/best_per_class.png" alt="Rare classes may perform differently; inspect recall and support in the CSV."><figcaption>Rare classes may perform differently; inspect recall and support in the CSV.</figcaption></figure><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Count</th>
+      <th>Actual</th>
+      <th>Predicted</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>106</td>
+      <td>30 km/h</td>
+      <td>50 km/h</td>
+    </tr>
+    <tr>
+      <td>43</td>
+      <td>50 km/h</td>
+      <td>30 km/h</td>
+    </tr>
+    <tr>
+      <td>39</td>
+      <td>General caution</td>
+      <td>Road work</td>
+    </tr>
+    <tr>
+      <td>31</td>
+      <td>Pedestrians</td>
+      <td>Road work</td>
+    </tr>
+    <tr>
+      <td>31</td>
+      <td>20 km/h</td>
+      <td>30 km/h</td>
+    </tr>
+    <tr>
+      <td>30</td>
+      <td>60 km/h</td>
+      <td>50 km/h</td>
+    </tr>
+    <tr>
+      <td>27</td>
+      <td>60 km/h</td>
+      <td>30 km/h</td>
+    </tr>
+    <tr>
+      <td>27</td>
+      <td>30 km/h</td>
+      <td>80 km/h</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>50 km/h</td>
+      <td>60 km/h</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>No entry</td>
+      <td>Road work</td>
+    </tr>
+  </tbody>
+</table><p>High-confidence errors: <a href="best_misclassifications.csv">misclassification CSV</a>. Every prediction and score is saved with its unique image ID.</p></section>
+<section><h2>All models and outputs</h2><h3>dummy</h3><p><a href='dummy_classification_report.csv'>Per-class metrics</a> · <a href='dummy_test_predictions.csv'>Predictions</a></p><figure><img src="charts/dummy_roc_pr.png" alt="Class ROC/precision-recall curves"><figcaption>Class ROC/precision-recall curves</figcaption></figure><figure><img src="charts/dummy_confusion_matrix.png" alt="Official test confusion matrix"><figcaption>Official test confusion matrix</figcaption></figure><h3>logistic_regression</h3><p><a href='logistic_regression_classification_report.csv'>Per-class metrics</a> · <a href='logistic_regression_test_predictions.csv'>Predictions</a></p><figure><img src="charts/logistic_regression_roc_pr.png" alt="Class ROC/precision-recall curves"><figcaption>Class ROC/precision-recall curves</figcaption></figure><figure><img src="charts/logistic_regression_confusion_matrix.png" alt="Official test confusion matrix"><figcaption>Official test confusion matrix</figcaption></figure><h3>extra_trees</h3><p><a href='extra_trees_classification_report.csv'>Per-class metrics</a> · <a href='extra_trees_test_predictions.csv'>Predictions</a></p><figure><img src="charts/extra_trees_roc_pr.png" alt="Class ROC/precision-recall curves"><figcaption>Class ROC/precision-recall curves</figcaption></figure><figure><img src="charts/extra_trees_confusion_matrix.png" alt="Official test confusion matrix"><figcaption>Official test confusion matrix</figcaption></figure><h3>cyclic_sgd</h3><p><a href='cyclic_sgd_classification_report.csv'>Per-class metrics</a> · <a href='cyclic_sgd_test_predictions.csv'>Predictions</a></p><figure><img src="charts/cyclic_sgd_roc_pr.png" alt="Class ROC/precision-recall curves"><figcaption>Class ROC/precision-recall curves</figcaption></figure><figure><img src="charts/cyclic_sgd_confusion_matrix.png" alt="Official test confusion matrix"><figcaption>Official test confusion matrix</figcaption></figure><h3>mlp</h3><p><a href='mlp_classification_report.csv'>Per-class metrics</a> · <a href='mlp_test_predictions.csv'>Predictions</a></p><figure><img src="charts/mlp_roc_pr.png" alt="Class ROC/precision-recall curves"><figcaption>Class ROC/precision-recall curves</figcaption></figure><figure><img src="charts/mlp_confusion_matrix.png" alt="Official test confusion matrix"><figcaption>Official test confusion matrix</figcaption></figure><p><a href='run_summary.json'>Run summary</a> · <a href='model_comparison.csv'>Comparison</a> · <a href='split_manifest.csv'>Split manifest</a></p><p>Closed-set cropped-sign recognition only; probabilities are not guaranteed calibrated. Never use for driving decisions.</p></section></html>

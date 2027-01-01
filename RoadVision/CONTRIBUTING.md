@@ -4,9 +4,9 @@ JIT ACM Student Chapter · 15 Days Dev Challenge 2026
 
 ## Understand the application
 
-Can a compact CNN identify a cropped sign across changes in scale and illumination? Inspect class balance, fit convolution filters and test on unseen signs.
+Compare scikit-learn classifiers for cropped traffic signs using shape and color descriptors, track-aware splits and official test metrics.
 
-Read the [technical guide](README.md) and [input contract](data/README.md). Trace a real example from input to output. The main flow is Official tracks → RGB tensors → CNN fitting → Keras model → Test predictions. Keep presentation separate from decisions in src.
+Read the [technical guide](README.md) and [input contract](data/README.md). Trace a real example from input to output. The main flow is Official tracks → RGB tensors → descriptors → scikit-learn fitting → validation selection → official test predictions. Keep presentation separate from decisions in src.
 
 ## Development environment and fork
 
@@ -31,7 +31,7 @@ python -m venv .venv
 |macOS or Linux|`source .venv/bin/activate`|
 
 
-The following full experiment downloads the images and replaces the bundled model. To keep the bundled model skip python train.py. For image recognition alone you can also skip python prepare_data.py.
+The following full experiment downloads the images and replaces the generated models and reports. To use the shipped run without retraining, skip both python prepare_data.py and python train.py.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -65,7 +65,7 @@ Follow PEP 8 with four-space indentation, snake_case functions and variables, Pa
 
 ## Reproducibility and data handling
 
-Run python prepare_data.py first. Class tracks stay together in validation. Use byte RGB frames scaled by 255. This three-epoch notebook experiment keeps the saved application weights untouched. Compare per-class errors against support.
+Run python prepare_data.py first. Class tracks stay together in validation. Use byte RGB frames scaled by 255. The notebook can train into its own notebook_run directory, keeping the application weights untouched. Compare per-class errors against support.
 
 Preserve original data, attribution, sample order and split boundaries. Keep private records and credentials outside the repository. Record seeds, parameter values, dependency versions and exact commands. Prevent evaluation leakage by keeping ground truth, test statistics and validation-only information outside the learning inputs. Compare results under the same configuration and report unfavorable results as well. Avoid committing local caches or unsolicited model binaries.
 
