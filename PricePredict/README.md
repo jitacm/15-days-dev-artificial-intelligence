@@ -1,279 +1,153 @@
 ![PricePredict — House price prediction](assets/banner.svg)
 
-# PricePredict — House price prediction
+# PricePredict — Real Housing Price ML Experiment
 
-![Python 3.10+, Pandas, Scikit-learn, Jupyter Notebook ](assets/badges.svg)
+A complete, reproducible machine learning project built from the supplied Housing Prices dataset. Predict the continuous recorded price, compare real scikit-learn regressors, inspect input relationships and actual test errors, or explore a separate three-price-band classification task with confusion matrices and probability-based ROC curves.
 
-How much can the size and layout of a home tell us about its recorded price? Enter five property measurements to see a numerical estimate and the typical size of an error on held-out houses.
+**Educational estimates in unspecified source units, not property valuations.**
 
-> **Usage note** — A model estimate in source units, not a property valuation.
+## 1. Run locally
 
-## Table of Contents
+Use 64-bit Python 3.11 or 3.12. Open a terminal in the extracted PricePredict directory.
 
-- [Project Overview](#project-overview) · [Problem Statement](#problem-statement) · [Project Objectives](#project-objectives)
-- [Real-World Applications](#real-world-applications) · [Learning Outcomes](#learning-outcomes) · [Technology Stack](#technology-stack)
-- [Machine Learning Algorithm](#machine-learning-algorithm) · [System Workflow](#system-workflow) · [Dataset Description](#dataset-description)
-- [Project Folder Structure](#project-folder-structure) · [File Guide](#file-guide) · [Existing Features](#existing-features)
-- [Installation Guide](#installation-guide) · [How to Run](#how-to-run) · [Example Input and Output](#example-input-and-output)
-- [Model Evaluation](#model-evaluation) · [Code Architecture](#code-architecture) · [Contribution Opportunities](#contribution-opportunities)
-- [Future Enhancements](#future-enhancements) · [Known Limitations](#known-limitations) · [Testing Instructions](#testing-instructions)
-- [Troubleshooting](#troubleshooting) · [Frequently Asked Questions](#frequently-asked-questions) · [Contributing](#contributing)
-- [Learning Resources](#learning-resources) · [Acknowledgements](#acknowledgements)
-
-## Project Overview
-
-Exploring residential listings and auditing differences between recorded and estimated prices are practical contexts for this exercise. Use the terminal to see a prediction, then follow the [notebook](notebooks/PricePredict.ipynb) to see the data behind it. Both use the bundled CSV and fit locally on a CPU.
-
-## Problem Statement
-
-Two homes with the same area can differ in layout and parking. A simple additive model estimates a continuous value from those differences while leaving neighbourhood and amenity effects open for study.
-
-## Project Objectives
-
-- Identify how five property counts and measurements relate to `price`.
-- Train a reproducible linear regression baseline.
-- Examine area versus price and interpret mean absolute error.
-
-## Real-World Applications
-
-Exploring residential listings and auditing differences between recorded and estimated prices. A high price may reflect location or amenities omitted from the five inputs.
-
-## Learning Outcomes
-
-Relate the fitted price to the area scatter and distinguish a price from an error. Explain the difference between fitting on training rows and measuring performance on the holdout.
-
-## Technology Stack
-
-| Tool | Purpose | Use here |
-|---|---|---|
-| Python 3.10+ | Application logic | Terminal workflow and relative file paths |
-| Pandas | Tabular data | Load 545 rows and select predictors |
-| Scikit-learn | Model and metric | Linear regression and mean absolute error |
-| Matplotlib | Visual exploration | Area versus price |
-| Jupyter Notebook | Interactive study | Run each step and inspect intermediate values |
-
-## Machine Learning Algorithm
-
-**Linear regression** · Ordinary least squares fits an intercept and five slopes. The estimate is **b₀ + b₁ × area + … + b₅ × parking**. Training minimises the sum of squared residuals. Each slope describes a change with other inputs held fixed. This is easy to inspect, but extreme prices and correlated counts can distort the fit.
-
-## System Workflow
-
-```mermaid
-flowchart TD
-    A["Housing Prices Dataset"] --> B["Read local CSV"]
-    B --> C["Five property counts and measurements"]
-    C --> D["Reserve 109 test rows"]
-    D --> E["Fit Linear regression"]
-    E --> F["Measure mean absolute error"]
-    F --> G["Estimated price (source units)"]
-```
-
-## Dataset Description
-
-[Housing Prices Dataset](https://www.kaggle.com/datasets/yasserh/housing-prices-dataset) · M Yasser H, Kaggle · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-
-The file has no age, exact location or property ID. Each row describes a residential property with a recorded price. The included file is the unchanged Housing.csv under a local filename. The publisher does not establish currency, area units, valuation date or geographic scope.
-
-| Property | Value |
-|---|---|
-| Records | 545 |
-| Columns | 13 including target |
-| Baseline inputs | 5 source fields |
-| Predictors | `area`, `bedrooms`, `bathrooms`, `stories`, `parking` |
-| Target | `price` |
-| Labels | Continuous price. No discrete target categories. |
-
-| Field | Type | Meaning and units |
-|---|---|---|
-| price | integer | Recorded price in source units, target |
-| area | integer | Property area in source units |
-| bedrooms | integer | Bedroom count |
-| bathrooms | integer | Bathroom count |
-| stories | integer | Number of storeys |
-| mainroad | text | Main road access, yes/no |
-| guestroom | text | Guest room, yes/no |
-| basement | text | Basement, yes/no |
-| hotwaterheating | text | Hot water heating, yes/no |
-| airconditioning | text | Air conditioning, yes/no |
-| parking | integer | Parking spaces |
-| prefarea | text | Preferred area flag, yes/no |
-| furnishingstatus | text | furnished, semi-furnished or unfurnished |
-
-
-No blank cells. Several amenities are categorical and do not enter the baseline. See the [dataset guide](data/DATASET.md) and [raw table](data/raw/dataset.csv).
-
-### First two observations
-
-```text
-   price  area  bedrooms  bathrooms  stories mainroad guestroom basement hotwaterheating airconditioning  parking prefarea furnishingstatus
-13300000  7420         4          2        3      yes        no       no              no             yes        2      yes        furnished
-12250000  8960         4          4        4      yes        no       no              no             yes        3       no        furnished
-```
-
-## Project Folder Structure
-
-```text
-PricePredict/
-  .gitignore
-  README.md
-  assets/badges.svg
-  assets/banner.svg
-  data/DATASET.md
-  data/processed/.gitkeep
-  data/raw/dataset.csv
-  main.py
-  models/.gitkeep
-  notebooks/PricePredict.ipynb
-  reports/figures/.gitkeep
-  requirements.txt
-  src/__init__.py
-  src/load_data.py
-  src/predict.py
-  src/train.py
-```
-
-## File Guide
-
-| Path | Responsibility |
-|---|---|
-| `main.py` | Train, evaluate and display the estimated price (source units) |
-| `src/__init__.py` | Mark the local source package |
-| `src/load_data.py` | Read the table and select five property counts and measurements |
-| `src/train.py` | Split rows, construct Linear regression and measure mean absolute error |
-| `src/predict.py` | Format one model input and return its output |
-| `notebooks/PricePredict.ipynb` | Inspect the data, plot area versus price and try a held-out record |
-| `data/raw/dataset.csv`, `data/DATASET.md` | Source values, dictionary, rights and provenance |
-| `assets/banner.svg` | Local vector illustration and accompanying `assets/badges.svg` technology strip |
-| `requirements.txt`, `.gitignore` | Installation dependencies and local file exclusions |
-| `README.md`, `CONTRIBUTING.md` | Usage and development guides |
-| `.gitkeep` files | Reserve processed data, model and figure folders without shipping trained models |
-
-## Existing Features
-
-- **Terminal** — load the CSV, show its shape, train the estimator, report the test metric and display a single prediction.
-- **Notebook** — preview records, inspect column types, missing counts and descriptive statistics, plot area versus price and compare a prediction with the recorded value.
-- **Inputs** — Type five values in prompt order. Use the same units as the source table.
-
-## Installation Guide
-
-Use Python 3.10 or newer with pip and Git. From an existing checkout, navigate to `PricePredict/`. For a new checkout run
-
-```bash
-git clone https://github.com/jitacm/15-days-dev-artificial-intelligence.git
-cd 15-days-dev-artificial-intelligence/PricePredict
-```
-
-Create the environment with `python -m venv .venv` (or `python3 -m venv .venv` on Linux or macOS).
-
-| Shell | Activate |
-|---|---|
-| Windows PowerShell | `.\.venv\Scripts\Activate.ps1` |
-| Windows Command Prompt | `.venv\Scripts\activate.bat` |
-| Linux or macOS | `source .venv/bin/activate` |
-
-```bash
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
 
-## How to Run
+On macOS/Linux use `source .venv/bin/activate`.
 
-Run the following commands separately from the project folder.
+The dataset, measured evaluation outputs and trained joblib pipelines are included. Start the app without retraining:
 
-```bash
-python main.py
+```sh
+python -m streamlit run app.py
 ```
 
-Each launch trains a fresh model in memory. Type five values in prompt order. Use the same units as the source table.
+Reproduce the entire experiment:
 
-```bash
+```sh
+python train.py --epochs 96
+python main.py
+python main.py --predict
+python -m pytest -q
 python -m notebook notebooks/PricePredict.ipynb
 ```
 
-Select the environment's Python kernel, restart and run all cells in order. The chart appears in the notebook. Use a fresh kernel when switching projects because each has its own `src` package.
+In the notebook, set `RETRAIN=True` for fresh training in `notebook_run/`, or leave it False to inspect the actual included run. Running the CLI training script replaces the local models and reports. No external dataset download or API key is required. Load only trusted joblib files generated by this project.
 
-## Example Input and Output
+## 2. Dataset and target
 
-After the dataset preview and evaluation, the terminal session looks like this.
+Source: [Housing Prices Dataset](https://www.kaggle.com/datasets/yasserh/housing-prices-dataset), M Yasser H, Kaggle, with CC0 1.0 attribution as documented in the supplied [dataset guide](data/DATASET.md). The original raw CSV is preserved unchanged. It has 545 rows and 13 columns with no missing cells.
 
-```text
-Area (source units): 6000
-Bedrooms: 3
-Bathrooms: 2
-Stories: 2
-Parking spaces: 1
-Estimated price (source units): 6,058,267.45
-```
+- Target: `price`, a continuous numerical amount in source units.
+- Numerical predictors: area, bedrooms, bathrooms, stories, parking.
+- Categorical predictors: mainroad, guestroom, basement, hotwaterheating, airconditioning, prefarea, furnishingstatus.
+- The dataset does not establish the area units, currency, location or transaction date. Do not assume square feet, INR or another unit.
 
-This is the fitted estimate for the entered layout. The difference from a real sale could be large.
+## 3. Split and preprocessing
 
-## Model Evaluation
+| Partition | Rows | Independent exact-predictor groups | Purpose |
+|---|---:|---:|---|
+| Training | 325 | 323 | Fit preprocessing and estimators |
+| Validation | 112 | 108 | Select model and iterative checkpoint |
+| Test | 108 | 108 | Final held-out evaluation |
 
-**Mean absolute error: 1,127,483.35** · 436 training rows · 109 test rows · seed 42.
+Seed 42. GroupShuffleSplit reserves 20% of unique predictor groups for testing, then 25% of the remaining groups for validation. Six repeated feature vectors beyond their first occurrences are kept with their identical predictor group. Since property IDs are unavailable, this guards against exact-vector leakage, not all possible duplicate listings. Preprocessing uses StandardScaler and OneHotEncoder fitted only on training; tree estimators use unscaled numerical features. Target scaling for certain regressors is also fitted only on training.
 
-A random split is used for the continuous target. MAE averages the absolute difference between each estimate and recorded price. Lower is better. The result is an average error in source price units, not an error bound for a particular house.
+The original five-predictor baseline remains in the experiment for comparison; new models use all 12 inputs. Test rows are not used for selecting the model or tuning its checkpoint. All frozen candidates are evaluated once on the same test partition. Processed split CSVs and a row-ID manifest are included.
 
-Measured with Python 3.12, pandas 2.2.3 and scikit-learn 1.8.0. Different versions can change ties and rounding. Keep the holdout separate when developing improvements.
+## 4. Actual regression models
 
-## Code Architecture
-
-`load_data()` resolves the CSV relative to its module. `select_data()` returns inputs and target. `split_data()` reserves the test set before `make_model()` creates an unfitted estimator. Only the training partition enters `fit()`. Then `evaluate()` scores the held-out rows and `predict()` handles a single example. Exclude price from all predictors, including any future derived columns.
-
-## Contribution Opportunities
-
-- **Data preprocessing** — List nonstandard yes/no values by housing column.
-- **Exploratory data analysis** — Report house counts by number of spaces.
-- **Feature engineering** — Include the yes/no area preference without assuming coordinates.
-- **Machine learning** — Report RMSE beside MAE in price units.
-- **Data visualization** — Show the spread of floor areas in labelled bins.
-- **User interface** — Reject fractional and negative bedroom counts.
-- **Testing** — Check how inputs map to named columns.
-- **Documentation** — Explain parking and preferred area fields using a listing.
-- **Performance** — Measure single-row versus vectorised housing prediction.
-- **Code quality** — Keep input text beside the property field it describes.
-
-## Future Enhancements
-
-Check units and investigate unusual area values before encoding amenities. Additional proposals include tree regression, forest baseline, housing validation folds, model reuse. See the contribution guide for expected behaviour and checks.
-
-## Known Limitations
-
-A high price may reflect location or amenities omitted from the five inputs. The model can extrapolate to implausible values and cannot establish the market price of a particular home. A model estimate in source units, not a property valuation.
-
-## Testing Instructions
-
-1. Run the terminal example above and compare its metric and prediction.
-2. Enter text for the area. The process should stop with a conversion message.
-3. Restart the notebook and run every cell. Check for 545 rows, 109 held-out examples, a plot of area versus price and the same evaluation result.
-4. Confirm that the run leaves the raw file unchanged with `git diff -- data/raw/dataset.csv`.
-
-## Troubleshooting
-
-| Symptom | Check |
+| Algorithm | Description |
 |---|---|
-| Missing module | Activate the environment and run `python -m pip install -r requirements.txt`. |
-| Missing dataset | Restore `data/raw/dataset.csv` and preserve the project hierarchy. |
-| Interpreter mismatch | Check `python --version` and recreate the environment with Python 3.10+. |
-| Wrong notebook imports | Restart in this folder with the matching kernel and run the imports cell first. |
-| Unexpected result | Type five values in prompt order. Use the same units as the source table. Compare against the example before editing the data. |
+| Dummy median | Baseline predicts the training median |
+| Linear (5 features) | Original five-variable baseline |
+| Linear (12 features) | Full ordinary least squares model |
+| Ridge | L2 regularization |
+| Elastic Net | Combined L1/L2 regularization |
+| Random Forest | Nonlinear bagged randomized trees |
+| Gradient Boosting | Sequential depth-limited boosted trees |
+| RBF SVR | Nonlinear kernel support-vector regression |
+| MLP | Two-hidden-layer neural network; train-scaled target |
+| Cyclic SGD | Incremental squared-error model, triangular learning rate, validation-selected checkpoint |
 
-## Frequently Asked Questions
+Cyclic SGD uses a repeating triangular learning rate from 0.0005 to 0.008, half-cycle eight epochs. It is trained for 96 epochs, with the minimum validation MAE checkpoint at epoch 27. Learning history records actual training/validation MAE, RMSE and R².
 
-**Can I use an address?**
+## 5. Actual measured results
 
-The table contains a preferred-area flag but no addresses. The baseline uses numeric fields only.
+| Regression model | Validation MAE | Test MAE | Test R² |
+|---|---:|---:|---:|
+| Dummy median | 1,260,122 | 1,410,786 | -0.0101 |
+| Original five-feature linear | 836,080 | 907,052 | 0.5547 |
+| Full linear | 743,060 | 795,915 | 0.6634 |
+| Ridge | 740,993 | 793,995 | 0.6641 |
+| Elastic Net | 739,883 | 792,989 | 0.6616 |
+| **Random Forest** | **724,800** | **755,247** | **0.6769** |
+| Gradient Boosting | 729,293 | 788,915 | 0.6466 |
+| RBF SVR | 793,533 | 866,816 | 0.6199 |
+| MLP | 946,414 | 866,008 | 0.5977 |
+| Cyclic SGD | 729,319 | 791,682 | 0.6608 |
 
-**Why do identical layouts get the same estimate?**
+Random Forest was selected **using validation MAE**. Its held-out RMSE is 1,075,277 source units and MAPE is 17.26%. Its MAE improves on the original five-input linear baseline on this same split, not on the original project's different split. R² measures squared-error reduction against a mean benchmark, not classification accuracy.
 
-The fitted linear rule cannot see any difference outside its five inputs.
+## 6. Separate price-band classification experiment
 
-## Contributing
+Confusion matrices and ROC AUC are not appropriate metrics for continuous regression. A separate classification task is provided using train-price terciles. The boundaries are derived from training data only:
 
-The [contribution guide](CONTRIBUTING.md) lists 25 proposals and review criteria. Contributions across features and projects are welcome. Your pull request is your submission.
+- Lower: price ≤ 3,710,000
+- Middle: 3,710,000 < price ≤ 5,320,000
+- Upper: price > 5,320,000
 
-## Learning Resources
+These are sample-relative classes, not verified market categories.
 
-[Python tutorial](https://docs.python.org/3/tutorial/) · [Pandas guide](https://pandas.pydata.org/docs/user_guide/) · [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) · [Linear regression reference](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html)
+| Classifier | Validation macro F1 | Test accuracy | Test macro ROC AUC |
+|---|---:|---:|---:|
+| Dummy prior | 0.1689 | 35.19% | 0.5000 |
+| Logistic Regression | 0.6880 | 75.93% | 0.8840 |
+| Random Forest | 0.7206 | 70.37% | 0.8661 |
+| **Gradient Boosting (selected)** | **0.7256** | 65.74% | 0.8460 |
 
-## Acknowledgements
+Gradient Boosting was selected using validation macro F1. Logistic Regression performed better on test, but selecting it afterward would misuse the test set. ROC AUC uses actual multiclass probability scores in one-vs-rest comparisons. The separate classifier is not the same model as the continuous price regressor.
 
-[Housing Prices Dataset](https://www.kaggle.com/datasets/yasserh/housing-prices-dataset) · M Yasser H, Kaggle · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Thanks to the maintainers of Python, pandas, scikit-learn, Matplotlib and Jupyter, and to the JIT ACM Student Chapter for hosting the 15 Days Dev Challenge 2026.
+## 7. Analysis and diagnostic artifacts
+
+Open `reports/PricePredict_Report.html` with its figures directory kept beside it. It provides:
+
+- Train-only descriptive statistics, numerical correlations, scatter plots and category-price box plots.
+- Training/validation/test model comparisons with MAE, RMSE, R², MSE, median error, MAPE, explained variance and error bias.
+- Cyclic SGD learning-rate and actual loss curves.
+- Validation permutation importance, actual-vs-predicted price and residual analyses, error by true price band.
+- For each class model: accuracy, macro precision/recall/F1, ROC AUC, average precision, log loss, class reports, confusion counts and normalized matrices, ROC and precision–recall diagrams.
+- Real predictions and probabilities paired with row IDs; the selected regression error CSV joins the full input feature values.
+
+## 8. Files
+
+| Path | Purpose |
+|---|---|
+| data/raw/dataset.csv | Original source data |
+| data/processed/ | Training / validation / test CSVs and split manifest |
+| src/load_data.py | Validation, data contract, group splits |
+| src/preprocessing.py | ColumnTransformer pipelines |
+| src/cyclic_model.py | Real cyclic SGD estimator |
+| src/train.py | Candidate fitting, selection, evaluation, exports |
+| src/evaluation.py | Regression and separate classifier metrics |
+| src/reporting.py | Aggregated diagnostic charts and HTML |
+| src/predict.py | Trusted fitted model inference |
+| train.py | Full experiment command |
+| main.py | Results and optional terminal prediction |
+| app.py | Interactive Streamlit app |
+| models/ | All fitted model pipelines and validation-selected aliases |
+| reports/ | Run summary, data quality, prediction CSVs, charts and report |
+| notebooks/PricePredict.ipynb | Executable interactive experiments and measured results |
+| tests/ | Data, leakage, metrics, reproducibility and artifact tests |
+
+## 9. Limitations
+
+A small single-source dataset and missing essential location/time attributes limit generalization. Exact feature duplicates do not prove or disprove property identity. Error metrics are descriptive for the held-out sample, not guarantees or calibrated prediction intervals. Model estimates can be implausible outside the training range; they must not be treated as property valuations.
+
+No data was fabricated. The numeric source dataset remains unchanged.
+
+## Verification
+
+14 automated tests passed, including exact group separation, training-only scaling, correct band cutoffs, metric calculation and reproduction of exported test predictions/probabilities using every serialized pipeline. All six Streamlit pages and the actual prediction form passed AppTest smoke checks. All 14 notebook code cells executed successfully in-process with IPython on the original dataset; the separately launched Jupyter server/kernel was not tested in this environment.

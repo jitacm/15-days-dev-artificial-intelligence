@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>PricePredict · Measured ML evaluation</title>
+<style>body{font:16px system-ui;color:#182e45;background:#f3f6fa;max-width:1150px;margin:40px auto;padding:0 24px}h1{font-size:44px;line-height:1.1}h2{font-size:25px}section{padding:24px;background:white;border:1px solid #d7e1eb;border-radius:12px;margin:20px 0}.metrics{display:flex;flex-wrap:wrap;gap:16px}.metric{flex:1;min-width:150px;background:#eaf1fa;padding:18px;border-radius:8px}.metric strong{font-size:23px;display:block;color:#315f97}figure{margin:22px 0}img{max-width:100%}figcaption{color:#526a82;font-size:14px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px;border-bottom:1px solid #dce4eb;text-align:right}td:first-child,th:first-child{text-align:left}code{word-break:break-word}.scroll{overflow-x:auto}</style>
+<h1>PricePredict · housing price ML experiment</h1><p>Measured on the supplied Housing Prices dataset · 545 properties · continuous prices in source units</p>
+<section><h2>Results at a glance</h2><p>Regression model selected on minimum validation MAE: <b>random_forest</b>. Separate band classifier selected on validation macro F1: <b>gradient_boosting</b>.</p>
+<div class="metrics"><div class="metric">Test MAE<strong>755,247</strong></div><div class="metric">Test RMSE<strong>1,075,277</strong></div><div class="metric">Test R²<strong>0.677</strong></div><div class="metric">Band ROC AUC<strong>0.846</strong></div></div>
+<p>All error amounts are source units, not a verified currency. Models estimate recorded prices and cannot establish market valuations.</p></section>
+<section><h2>Data and split integrity</h2><p>All 12 numerical and categorical inputs; the original price is the regression target. Identical predictor vectors were grouped to prevent copies crossing splits. No target or test statistics enter preprocessing or estimator fitting.</p><p>Train 325 · validation 112 · test 108; 6 repeated feature vectors beyond first occurrence, 0 missing cells. <code>SHA-256: a8ef508351b4d6e87b23a831cf316a3d53c794ed9d969c7b697a865a60a3d65f</code></p><figure><img src="figures/dataset_overview.png" alt="Group-aware splits and training-price distribution. Dashed lines show training-only price-band thresholds."><figcaption>Group-aware splits and training-price distribution. Dashed lines show training-only price-band thresholds.</figcaption></figure></section>
+<section><h2>Feature-to-target relationships (training only)</h2><figure><img src="figures/numeric_relationships.png" alt="Numerical predictors compared to the continuous target; fitted lines describe bivariate associations."><figcaption>Numerical predictors compared to the continuous target; fitted lines describe bivariate associations.</figcaption></figure><figure><img src="figures/correlation_heatmap.png" alt="Pearson correlations on train-only numerical fields."><figcaption>Pearson correlations on train-only numerical fields.</figcaption></figure><figure><img src="figures/categorical_relationships.png" alt="Recorded prices by amenity and furnishing class; association is not causation."><figcaption>Recorded prices by amenity and furnishing class; association is not causation.</figcaption></figure><figure><img src="figures/validation_feature_importance.png" alt="Permutation importance measured only on validation; positive MAE increase indicates useful signal for the selected model."><figcaption>Permutation importance measured only on validation; positive MAE increase indicates useful signal for the selected model.</figcaption></figure></section>
+<section><h2>Regression: actual model performance</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Validation MAE</th>
+      <th>Test MAE</th>
+      <th>Test RMSE</th>
+      <th>Test R²</th>
+      <th>MAPE (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>dummy_median</td>
+      <td>1,260,121.8750</td>
+      <td>1,410,786.4815</td>
+      <td>1,901,338.0196</td>
+      <td>-0.0101</td>
+      <td>31.5653</td>
+    </tr>
+    <tr>
+      <td>linear_5_features</td>
+      <td>836,079.8755</td>
+      <td>907,052.4651</td>
+      <td>1,262,447.7364</td>
+      <td>0.5547</td>
+      <td>21.1610</td>
+    </tr>
+    <tr>
+      <td>linear_all_features</td>
+      <td>743,059.9200</td>
+      <td>795,914.6635</td>
+      <td>1,097,584.4888</td>
+      <td>0.6634</td>
+      <td>17.7498</td>
+    </tr>
+    <tr>
+      <td>ridge</td>
+      <td>740,993.1420</td>
+      <td>793,995.3009</td>
+      <td>1,096,430.9531</td>
+      <td>0.6641</td>
+      <td>17.7413</td>
+    </tr>
+    <tr>
+      <td>elastic_net</td>
+      <td>739,883.2770</td>
+      <td>792,988.6045</td>
+      <td>1,100,494.1885</td>
+      <td>0.6616</td>
+      <td>17.7624</td>
+    </tr>
+    <tr>
+      <td>random_forest</td>
+      <td>724,799.7040</td>
+      <td>755,246.8190</td>
+      <td>1,075,277.1750</td>
+      <td>0.6769</td>
+      <td>17.2619</td>
+    </tr>
+    <tr>
+      <td>gradient_boosting</td>
+      <td>729,293.3938</td>
+      <td>788,914.5075</td>
+      <td>1,124,566.6600</td>
+      <td>0.6466</td>
+      <td>17.2541</td>
+    </tr>
+    <tr>
+      <td>svr_rbf</td>
+      <td>793,533.0251</td>
+      <td>866,816.2338</td>
+      <td>1,166,297.2927</td>
+      <td>0.6199</td>
+      <td>18.9971</td>
+    </tr>
+    <tr>
+      <td>mlp</td>
+      <td>946,414.4044</td>
+      <td>866,008.0486</td>
+      <td>1,199,859.4235</td>
+      <td>0.5977</td>
+      <td>20.6047</td>
+    </tr>
+    <tr>
+      <td>cyclic_sgd</td>
+      <td>729,319.3861</td>
+      <td>791,681.5436</td>
+      <td>1,101,788.3903</td>
+      <td>0.6608</td>
+      <td>17.4426</td>
+    </tr>
+  </tbody>
+</table></div><figure><img src="figures/regression_generalization.png" alt="MAE across train, validation and test. Lower is better; large gaps indicate possible overfitting."><figcaption>MAE across train, validation and test. Lower is better; large gaps indicate possible overfitting.</figcaption></figure><figure><img src="figures/regression_test_comparison.png" alt="Test MAE, RMSE and R² of all frozen regressors."><figcaption>Test MAE, RMSE and R² of all frozen regressors.</figcaption></figure><figure><img src="figures/cyclic_learning.png" alt="Real cyclic SGD epochs: training and validation errors, selected epoch and triangular learning rate."><figcaption>Real cyclic SGD epochs: training and validation errors, selected epoch and triangular learning rate.</figcaption></figure><figure><img src="figures/reg_random_forest_diagnostics.png" alt="Actual versus predicted price, residuals and error distribution for the validation-selected model."><figcaption>Actual versus predicted price, residuals and error distribution for the validation-selected model.</figcaption></figure><figure><img src="figures/regression_error_by_band.png" alt="Absolute error by actual price band, using only the held-out rows."><figcaption>Absolute error by actual price band, using only the held-out rows.</figcaption></figure>
+<p><a href="best_regression_error_analysis.csv">Inspect actual and predicted test records with their full feature values and residuals.</a></p></section>
+<section><h2>Separate classifier: lower / middle / upper recorded price</h2><p>Confusion matrices and ROC curves apply to classification, not to continuous regression. Lower ≤ 3,710,000; middle &gt; 3,710,000 and ≤ 5,320,000; upper &gt; 5,320,000. Cutoffs are the training-price terciles, not externally defined housing-market categories.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Validation F1</th>
+      <th>Test accuracy</th>
+      <th>Test macro F1</th>
+      <th>Test macro ROC AUC</th>
+      <th>Test log loss</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>dummy_prior</td>
+      <td>0.1689</td>
+      <td>0.3519</td>
+      <td>0.1735</td>
+      <td>0.5000</td>
+      <td>1.0986</td>
+    </tr>
+    <tr>
+      <td>logistic_regression</td>
+      <td>0.6880</td>
+      <td>0.7593</td>
+      <td>0.7578</td>
+      <td>0.8840</td>
+      <td>0.6277</td>
+    </tr>
+    <tr>
+      <td>random_forest</td>
+      <td>0.7206</td>
+      <td>0.7037</td>
+      <td>0.7049</td>
+      <td>0.8661</td>
+      <td>0.6855</td>
+    </tr>
+    <tr>
+      <td>gradient_boosting</td>
+      <td>0.7256</td>
+      <td>0.6574</td>
+      <td>0.6597</td>
+      <td>0.8460</td>
+      <td>0.7165</td>
+    </tr>
+  </tbody>
+</table></div><figure><img src="figures/classification_test_comparison.png" alt="Accuracy, macro F1, macro one-vs-rest ROC AUC."><figcaption>Accuracy, macro F1, macro one-vs-rest ROC AUC.</figcaption></figure><figure><img src="figures/band_gradient_boosting_cm.png" alt="Confusion matrix: rows actual, columns predicted."><figcaption>Confusion matrix: rows actual, columns predicted.</figcaption></figure><figure><img src="figures/band_gradient_boosting_cm_norm.png" alt="Row-normalized matrix: diagonal is recall."><figcaption>Row-normalized matrix: diagonal is recall.</figcaption></figure><figure><img src="figures/band_gradient_boosting_roc_pr.png" alt="ROC and precision–recall use class probabilities, not predicted labels."><figcaption>ROC and precision–recall use class probabilities, not predicted labels.</figcaption></figure><figure><img src="figures/band_best_per_class.png" alt="Per-class precision, recall, F1 and AUC."><figcaption>Per-class precision, recall, F1 and AUC.</figcaption></figure></section>
+<section><h2>All generated diagnostics</h2><h3>dummy_median</h3><p><a href='reg_dummy_median_test_predictions.csv'>Test prediction CSV</a></p><figure><img src="figures/reg_dummy_median_diagnostics.png" alt="Regression holdout diagnostics"><figcaption>Regression holdout diagnostics</figcaption></figure><h3>linear_5_features</h3><p><a href='reg_linear_5_features_test_predictions.csv'>Test prediction CSV</a></p><figure><img src="figures/reg_linear_5_features_diagnostics.png" alt="Regression holdout diagnostics"><figcaption>Regression holdout diagnostics</figcaption></figure><h3>linear_all_features</h3><p><a href='reg_linear_all_features_test_predictions.csv'>Test prediction CSV</a></p><figure><img src="figures/reg_linear_all_features_diagnostics.png" alt="Regression holdout diagnostics"><figcaption>Regression holdout diagnostics</figcaption></figure><h3>ridge</h3><p><a href='reg_ridge_test_predictions.csv'>Test prediction CSV</a></p><figure><img src="figures/reg_ridge_diagnostics.png" alt="Regression holdout diagnostics"><figcaption>Regression holdout diagnostics</figcaption></figure><h3>elastic_net</h3><p><a href='reg_elastic_net_test_predictions.csv'>Test prediction CSV</a></p><figure><img src="figures/reg_elastic_net_diagnostics.png" alt="Regression holdout diagnostics"><figcaption>Regression holdout diagnostics</figcaption></figure><h3>random_forest</h3><p><a href='reg_random_forest_test_predictions.csv'>Test prediction CSV</a></p><figure><img src="figures/reg_random_forest_diagnostics.png" alt="Regression holdout diagnostics"><figcaption>Regression holdout diagnostics</figcaption></figure><h3>gradient_boosting</h3><p><a href='reg_gradient_boosting_test_predictions.csv'>Test prediction CSV</a></p><figure><img src="figures/reg_gradient_boosting_diagnostics.png" alt="Regression holdout diagnostics"><figcaption>Regression holdout diagnostics</figcaption></figure><h3>svr_rbf</h3><p><a href='reg_svr_rbf_test_predictions.csv'>Test prediction CSV</a></p><figure><img src="figures/reg_svr_rbf_diagnostics.png" alt="Regression holdout diagnostics"><figcaption>Regression holdout diagnostics</figcaption></figure><h3>mlp</h3><p><a href='reg_mlp_test_predictions.csv'>Test prediction CSV</a></p><figure><img src="figures/reg_mlp_diagnostics.png" alt="Regression holdout diagnostics"><figcaption>Regression holdout diagnostics</figcaption></figure><h3>cyclic_sgd</h3><p><a href='reg_cyclic_sgd_test_predictions.csv'>Test prediction CSV</a></p><figure><img src="figures/reg_cyclic_sgd_diagnostics.png" alt="Regression holdout diagnostics"><figcaption>Regression holdout diagnostics</figcaption></figure><h3>Band classifier · dummy_prior</h3><p><a href='band_dummy_prior_test_predictions.csv'>Probabilities and predictions</a> · <a href='band_dummy_prior_class_report.csv'>Class metrics</a></p><figure><img src="figures/band_dummy_prior_cm.png" alt="Confusion counts"><figcaption>Confusion counts</figcaption></figure><figure><img src="figures/band_dummy_prior_roc_pr.png" alt="One-vs-rest ROC and PR"><figcaption>One-vs-rest ROC and PR</figcaption></figure><h3>Band classifier · logistic_regression</h3><p><a href='band_logistic_regression_test_predictions.csv'>Probabilities and predictions</a> · <a href='band_logistic_regression_class_report.csv'>Class metrics</a></p><figure><img src="figures/band_logistic_regression_cm.png" alt="Confusion counts"><figcaption>Confusion counts</figcaption></figure><figure><img src="figures/band_logistic_regression_roc_pr.png" alt="One-vs-rest ROC and PR"><figcaption>One-vs-rest ROC and PR</figcaption></figure><h3>Band classifier · random_forest</h3><p><a href='band_random_forest_test_predictions.csv'>Probabilities and predictions</a> · <a href='band_random_forest_class_report.csv'>Class metrics</a></p><figure><img src="figures/band_random_forest_cm.png" alt="Confusion counts"><figcaption>Confusion counts</figcaption></figure><figure><img src="figures/band_random_forest_roc_pr.png" alt="One-vs-rest ROC and PR"><figcaption>One-vs-rest ROC and PR</figcaption></figure><h3>Band classifier · gradient_boosting</h3><p><a href='band_gradient_boosting_test_predictions.csv'>Probabilities and predictions</a> · <a href='band_gradient_boosting_class_report.csv'>Class metrics</a></p><figure><img src="figures/band_gradient_boosting_cm.png" alt="Confusion counts"><figcaption>Confusion counts</figcaption></figure><figure><img src="figures/band_gradient_boosting_roc_pr.png" alt="One-vs-rest ROC and PR"><figcaption>One-vs-rest ROC and PR</figcaption></figure><p><a href='run_summary.json'>Run summary</a> · <a href='split_manifest.csv'>Split manifest</a> · <a href='regression_comparison.csv'>Regression metrics</a> · <a href='classification_comparison.csv'>Classification metrics</a></p><p>Small, single-source dataset with unknown location, date, currency and area units; results do not imply real-world property appraisal accuracy.</p></section></html>

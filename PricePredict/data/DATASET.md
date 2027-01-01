@@ -10,8 +10,8 @@ The file has no age, exact location or property ID. Each row describes a residen
 |---|---|
 | Records | 545 |
 | Columns | 13 including target |
-| Baseline inputs | 5 source fields |
-| Predictors | `area`, `bedrooms`, `bathrooms`, `stories`, `parking` |
+| Model inputs | All 12 source fields; five-input comparator retained |
+| Predictors | 5 numeric field counts/area and 7 categorical amenity/furnishing fields |
 | Target | `price` |
 | Labels | Continuous price. No discrete target categories. |
 
@@ -34,7 +34,7 @@ The file has no age, exact location or property ID. Each row describes a residen
 
 ## Coverage and quality
 
-No blank cells. Several amenities are categorical and do not enter the baseline. A high price may reflect location or amenities omitted from the five inputs. The model can extrapolate to implausible values and cannot establish the market price of a particular home.
+No blank cells. The original five-input baseline excludes amenities; all other learned models encode the seven categorical fields. A high price may reflect location or amenities not represented by the available inputs. The model can extrapolate to implausible values and cannot establish the market price of a particular home.
 
 ## Exploration
 
@@ -47,3 +47,7 @@ Check units and investigate unusual area values before encoding amenities. Prese
 ## Attribution
 
 Credit M Yasser H, Kaggle for [Housing Prices Dataset](https://www.kaggle.com/datasets/yasserh/housing-prices-dataset). The transformations for this copy are described above. Retain source and licence information with redistributed copies. A model estimate in source units, not a property valuation.
+
+## Updated experiment
+
+The unchanged source table is split by exact predictor groups before fitting. The delivered run uses 325 training, 112 validation and 108 test rows; see processed/split_manifest.csv. All 12 source predictors entered the main model. Regression remains the primary continuous task; an optional separate classification experiment bins prices using training-only terciles. See the project guide for real measured results.

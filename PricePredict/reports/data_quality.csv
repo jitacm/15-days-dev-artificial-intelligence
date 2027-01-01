@@ -1,0 +1,14 @@
+field,dtype,missing,unique
+price,int64,0,219
+area,int64,0,284
+bedrooms,int64,0,6
+bathrooms,int64,0,4
+stories,int64,0,4
+parking,int64,0,4
+mainroad,object,0,2
+guestroom,object,0,2
+basement,object,0,2
+hotwaterheating,object,0,2
+airconditioning,object,0,2
+prefarea,object,0,2
+furnishingstatus,object,0,3

@@ -10,3 +10,5 @@ data/processed/*
 reports/figures/*
 !reports/figures/.gitkeep
 .DS_Store
+.pytest_cache/
+notebook_run/

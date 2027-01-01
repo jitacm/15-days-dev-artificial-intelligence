@@ -1,0 +1,139 @@
+{
+  "metrics": {
+    "n": 108,
+    "accuracy": 0.35185185185185186,
+    "balanced_accuracy": 0.3333333333333333,
+    "macro_f1": 0.1735159817351598,
+    "macro_precision": 0.11728395061728396,
+    "macro_recall": 0.3333333333333333,
+    "roc_auc_macro_ovr": 0.5,
+    "roc_auc_weighted_ovr": 0.5,
+    "average_precision_macro": 0.3333333333333333,
+    "log_loss": 1.0985969741355064
+  },
+  "cm": [
+    [
+      38,
+      0,
+      0
+    ],
+    [
+      39,
+      0,
+      0
+    ],
+    [
+      31,
+      0,
+      0
+    ]
+  ],
+  "normalized_cm": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "per_class": [
+    {
+      "band": "Lower",
+      "precision": 0.35185185185185186,
+      "recall": 1.0,
+      "f1-score": 0.5205479452054794,
+      "support": 38.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.35185185185185186
+    },
+    {
+      "band": "Middle",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 39.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.3611111111111111
+    },
+    {
+      "band": "Upper",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 31.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.28703703703703703
+    }
+  ],
+  "curves": {
+    "Lower": {
+      "fpr": [
+        0.0,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        1.0
+      ],
+      "precision": [
+        0.35185185185185186,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        0.0
+      ],
+      "roc_auc": 0.5,
+      "average_precision": 0.35185185185185186
+    },
+    "Middle": {
+      "fpr": [
+        0.0,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        1.0
+      ],
+      "precision": [
+        0.3611111111111111,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        0.0
+      ],
+      "roc_auc": 0.5,
+      "average_precision": 0.3611111111111111
+    },
+    "Upper": {
+      "fpr": [
+        0.0,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        1.0
+      ],
+      "precision": [
+        0.28703703703703703,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        0.0
+      ],
+      "roc_auc": 0.5,
+      "average_precision": 0.28703703703703703
+    }
+  }
+}
