@@ -153,3 +153,7 @@ Explore richer search filters, a local watchlist, explanations of shared keyword
 2. Work on a focused branch. Keep console input separate from data and ranking logic.
 3. Test a normal case and an edge case. Confirm the original menu still works.
 4. Open a pull request linking the issue. Include the commands you ran and a short before-and-after example. Document the source and redistribution terms of any new data.
+## Quick Start
+
+1. Open a terminal inside the MovieMate folder.
+2. Install dependencies from requirements.txt if needed, then run python main.py.   

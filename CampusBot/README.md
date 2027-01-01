@@ -155,3 +155,9 @@ Potential directions include clarification prompts for tied matches, Marathi and
 ## Data Privacy and Ethical Usage
 
 CampusBot does not save chat logs, modify the dataset or send queries over the network. Keep examples fictional. Never include real student records, credentials, contact information or private conversations in the dataset, issues or screenshots. For real decisions about admissions, fees or academic deadlines, consult the relevant institution.
+## Quick Start
+
+1. Open a terminal inside the CampusBot folder.
+2. Run python main.py (no extra third-party packages required).
+  
+
