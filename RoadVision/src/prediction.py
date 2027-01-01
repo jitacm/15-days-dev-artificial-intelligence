@@ -1,6 +1,8 @@
-"""Infer scores from a local training run."""
+"""Infer and validate scores from a local training run."""
 
-from .data_loader import MODEL
+import numpy as np
+
+from .data_loader import MODEL, NAMES
 from .preprocessing import normalize
 
 
@@ -11,4 +13,14 @@ def restore():
 
 
 def scores(model, x):
-    return model(normalize(x[None]), training=False).numpy()[0]
+    output = model(normalize(x[None]), training=False).numpy()
+
+    if output.shape != (1, len(NAMES)):
+        raise ValueError("Model must return scores for all 12 traffic sign classes.")
+
+    result = output[0]
+
+    if not np.isfinite(result).all():
+        raise ValueError("Model returned non-finite prediction scores.")
+
+    return result
