@@ -268,3 +268,58 @@ The [contribution guide](CONTRIBUTING.md) lists 25 proposals and review criteria
 ## Acknowledgements
 
 [Iris](https://archive.ics.uci.edu/dataset/53/iris) · R. A. Fisher, UCI Machine Learning Repository, via scikit-learn · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Thanks to the maintainers of Python, pandas, scikit-learn, Matplotlib and Jupyter, and to the JIT ACM Student Chapter for hosting the 15 Days Dev Challenge 2026.
+
+
+
+# FlowerSense 🌸
+
+FlowerSense is a Machine Learning project that classifies Iris flowers into three species using the K-Nearest Neighbors (KNN) algorithm.
+
+## Features
+- Loads the Iris dataset from a local CSV file.
+- Trains a KNN classification model.
+- Evaluates model accuracy.
+- Generates a confusion matrix.
+- Generates a classification report.
+- Saves and loads the trained model using Joblib.
+
+## Technologies
+- Python
+- Pandas
+- Scikit-learn
+- Joblib
+
+## Dataset
+150 samples and 4 input features:
+- Sepal Length
+- Sepal Width
+- Petal Length
+- Petal Width
+
+Target classes:
+- Iris Setosa
+- Iris Versicolor
+- Iris Virginica
+
+## Run the Project
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run:
+
+```bash
+python main.py
+```
+
+## Model
+Algorithm: K-Nearest Neighbors (KNN)
+
+Number of Neighbors: 5
+
+Train-Test Split: 80:20
+
+Random State: 42
