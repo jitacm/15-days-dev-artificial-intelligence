@@ -29,3 +29,5 @@ def test_shape():
 
 def test_split():
     assert not set(pairs.issue_a) & set(pairs.issue_b)
+ def test_unknown_exclude():
+    assert not search(df, q, exclude=9999).empty
