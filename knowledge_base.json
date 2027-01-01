@@ -1,0 +1,1883 @@
+{
+  "knowledge_base": [
+    {
+      "id": 1,
+      "category": "General College Information",
+      "question": "What are the college timings?",
+      "keywords": [
+        "college",
+        "timings",
+        "hours",
+        "opening"
+      ],
+      "response": "Classes run from 9 AM to 4 PM, Monday to Friday. Saturday is reserved for clubs and workshops."
+    },
+    {
+      "id": 2,
+      "category": "General College Information",
+      "question": "What is the college called?",
+      "keywords": [
+        "college",
+        "name",
+        "called",
+        "larkfern"
+      ],
+      "response": "This fictional campus is Larkfern College of Engineering."
+    },
+    {
+      "id": 3,
+      "category": "General College Information",
+      "question": "Where is the college located?",
+      "keywords": [
+        "college",
+        "location",
+        "located",
+        "address"
+      ],
+      "response": "Larkfern stands on Willow Road in the fictional town of Brookvale, opposite Lake Park."
+    },
+    {
+      "id": 4,
+      "category": "General College Information",
+      "question": "Can visitors tour the campus?",
+      "keywords": [
+        "campus",
+        "visit",
+        "tour",
+        "visitors"
+      ],
+      "response": "Book a Saturday tour at reception. Tours leave the main gate at 10 AM."
+    },
+    {
+      "id": 5,
+      "category": "General College Information",
+      "question": "How do I find reception?",
+      "keywords": [
+        "reception",
+        "directions",
+        "entrance"
+      ],
+      "response": "Enter through the main gate and look left for the blue desk in Cedar Hall."
+    },
+    {
+      "id": 6,
+      "category": "Admissions",
+      "question": "How can I apply for admission?",
+      "keywords": [
+        "admission",
+        "admissions",
+        "apply",
+        "application",
+        "enrollment"
+      ],
+      "response": "Complete the application on the admission portal or collect a form at the admissions desk in Cedar Hall."
+    },
+    {
+      "id": 7,
+      "category": "Admissions",
+      "question": "Which documents do I need for admission?",
+      "keywords": [
+        "admission",
+        "documents",
+        "certificates",
+        "paperwork"
+      ],
+      "response": "Bring your school marksheets, leaving certificate, identity proof and two photographs for verification."
+    },
+    {
+      "id": 8,
+      "category": "Admissions",
+      "question": "Who is eligible for first-year admission?",
+      "keywords": [
+        "admission",
+        "eligibility",
+        "eligible",
+        "qualifications"
+      ],
+      "response": "Applicants need higher secondary mathematics and physics plus a qualifying entrance score."
+    },
+    {
+      "id": 9,
+      "category": "Admissions",
+      "question": "When do applications close?",
+      "keywords": [
+        "admission",
+        "deadline",
+        "dates",
+        "closing"
+      ],
+      "response": "The regular admission round closes on 30 June. Check the admissions board for any additional rounds."
+    },
+    {
+      "id": 10,
+      "category": "Admissions",
+      "question": "How do I track my application status?",
+      "keywords": [
+        "admission",
+        "status",
+        "tracking",
+        "application"
+      ],
+      "response": "Open My Applications on the admission portal and select the current intake to see your status."
+    },
+    {
+      "id": 11,
+      "category": "Courses and Programs",
+      "question": "What courses are available?",
+      "keywords": [
+        "courses",
+        "programs",
+        "programmes",
+        "degrees",
+        "branches"
+      ],
+      "response": "We offer BTech degrees in Computer Science, Mechanical, Civil, Electrical and Electronics Engineering."
+    },
+    {
+      "id": 12,
+      "category": "Courses and Programs",
+      "question": "How long is a BTech course?",
+      "keywords": [
+        "course",
+        "duration",
+        "years",
+        "semesters"
+      ],
+      "response": "The regular course takes four years across eight semesters."
+    },
+    {
+      "id": 13,
+      "category": "Courses and Programs",
+      "question": "Can I change my branch?",
+      "keywords": [
+        "branch",
+        "change",
+        "transfer",
+        "switch"
+      ],
+      "response": "Request a transfer after the first year. Approval depends on grades and vacant seats."
+    },
+    {
+      "id": 14,
+      "category": "Courses and Programs",
+      "question": "When can I choose electives?",
+      "keywords": [
+        "elective",
+        "electives",
+        "choice",
+        "subjects"
+      ],
+      "response": "You can choose your first elective during registration for semester five."
+    },
+    {
+      "id": 15,
+      "category": "Courses and Programs",
+      "question": "Is lateral entry available for diploma holders?",
+      "keywords": [
+        "entry",
+        "lateral",
+        "diploma"
+      ],
+      "response": "Yes. Eligible diploma graduates may apply for direct entry to the second year."
+    },
+    {
+      "id": 16,
+      "category": "Computer Science Department",
+      "question": "What does the Computer Science department teach?",
+      "keywords": [
+        "computer",
+        "science",
+        "department",
+        "programming"
+      ],
+      "response": "Core topics include programming, data structures, operating systems, databases and networks."
+    },
+    {
+      "id": 17,
+      "category": "Computer Science Department",
+      "question": "Where is the Computer Science department?",
+      "keywords": [
+        "computer",
+        "science",
+        "location",
+        "block"
+      ],
+      "response": "Find the department office on the second floor of Maple Block."
+    },
+    {
+      "id": 18,
+      "category": "Computer Science Department",
+      "question": "Which programming languages will I learn?",
+      "keywords": [
+        "computer",
+        "science",
+        "languages",
+        "python"
+      ],
+      "response": "Students start with Python, then use C++ for data structures and Java for application design."
+    },
+    {
+      "id": 19,
+      "category": "Computer Science Department",
+      "question": "Can students practise computer networking?",
+      "keywords": [
+        "computer",
+        "science",
+        "networks",
+        "networking"
+      ],
+      "response": "The networks lab offers supervised router and network simulation exercises on Thursdays."
+    },
+    {
+      "id": 20,
+      "category": "Computer Science Department",
+      "question": "Where can I practise database queries?",
+      "keywords": [
+        "computer",
+        "science",
+        "database",
+        "databases"
+      ],
+      "response": "Use the sample databases in Maple Lab 2 during scheduled database practice."
+    },
+    {
+      "id": 21,
+      "category": "Mechanical Engineering Department",
+      "question": "What do mechanical students study?",
+      "keywords": [
+        "mechanical",
+        "department",
+        "machines",
+        "engineering"
+      ],
+      "response": "Mechanical students study machines, manufacturing, thermodynamics and design."
+    },
+    {
+      "id": 22,
+      "category": "Mechanical Engineering Department",
+      "question": "Where is the mechanical workshop?",
+      "keywords": [
+        "mechanical",
+        "location",
+        "workshop",
+        "block"
+      ],
+      "response": "The workshop is in Forge Hall beside the west gate."
+    },
+    {
+      "id": 23,
+      "category": "Mechanical Engineering Department",
+      "question": "What should I wear in the workshop?",
+      "keywords": [
+        "mechanical",
+        "workshop",
+        "safety",
+        "clothing"
+      ],
+      "response": "Wear closed shoes, fitted overalls and the protective equipment specified by your instructor."
+    },
+    {
+      "id": 24,
+      "category": "Mechanical Engineering Department",
+      "question": "Can I use a lathe?",
+      "keywords": [
+        "mechanical",
+        "manufacturing",
+        "lathe",
+        "machining"
+      ],
+      "response": "Complete the workshop induction first. A supervisor must be present during machining."
+    },
+    {
+      "id": 25,
+      "category": "Mechanical Engineering Department",
+      "question": "Where can I work on mechanical designs?",
+      "keywords": [
+        "mechanical",
+        "design",
+        "drafting",
+        "modelling"
+      ],
+      "response": "Forge Hall has a drafting studio with modelling workstations on the first floor."
+    },
+    {
+      "id": 26,
+      "category": "Civil Engineering Department",
+      "question": "What does Civil Engineering cover?",
+      "keywords": [
+        "civil",
+        "department",
+        "structures",
+        "engineering"
+      ],
+      "response": "The course covers structures, surveying, construction materials and water systems."
+    },
+    {
+      "id": 27,
+      "category": "Civil Engineering Department",
+      "question": "Where is the Civil department?",
+      "keywords": [
+        "civil",
+        "location",
+        "block",
+        "office"
+      ],
+      "response": "Visit the ground floor of Stone Block, opposite the practice field."
+    },
+    {
+      "id": 28,
+      "category": "Civil Engineering Department",
+      "question": "Can I borrow surveying instruments?",
+      "keywords": [
+        "civil",
+        "survey",
+        "surveying",
+        "instruments"
+      ],
+      "response": "A team leader can sign out a level and tripod for supervised fieldwork."
+    },
+    {
+      "id": 29,
+      "category": "Civil Engineering Department",
+      "question": "Where are concrete samples tested?",
+      "keywords": [
+        "civil",
+        "concrete",
+        "materials",
+        "testing"
+      ],
+      "response": "The materials lab behind Stone Block has a compression testing bay."
+    },
+    {
+      "id": 30,
+      "category": "Civil Engineering Department",
+      "question": "Are construction site visits arranged?",
+      "keywords": [
+        "civil",
+        "fieldwork",
+        "site",
+        "visits"
+      ],
+      "response": "Third-year students visit an active construction site with their field instructor each spring."
+    },
+    {
+      "id": 31,
+      "category": "Electrical Engineering Department",
+      "question": "What does Electrical Engineering cover?",
+      "keywords": [
+        "electrical",
+        "department",
+        "power",
+        "engineering"
+      ],
+      "response": "Students study power systems, electrical machines, control and energy conversion."
+    },
+    {
+      "id": 32,
+      "category": "Electrical Engineering Department",
+      "question": "Where is the Electrical department?",
+      "keywords": [
+        "electrical",
+        "location",
+        "block",
+        "office"
+      ],
+      "response": "The department occupies the ground floor of Spark Block."
+    },
+    {
+      "id": 33,
+      "category": "Electrical Engineering Department",
+      "question": "Where can I study motors and generators?",
+      "keywords": [
+        "electrical",
+        "machines",
+        "motors",
+        "generators"
+      ],
+      "response": "The machines lab in Spark Block runs supervised practical sessions for registered groups."
+    },
+    {
+      "id": 34,
+      "category": "Electrical Engineering Department",
+      "question": "Can I work on solar energy systems?",
+      "keywords": [
+        "electrical",
+        "solar",
+        "renewable",
+        "energy"
+      ],
+      "response": "The energy lab maintains a small solar array for approved semester projects."
+    },
+    {
+      "id": 35,
+      "category": "Electrical Engineering Department",
+      "question": "Does Electrical offer automation practice?",
+      "keywords": [
+        "electrical",
+        "control",
+        "systems",
+        "automation"
+      ],
+      "response": "The control lab offers practical exercises using sensors and programmable controllers."
+    },
+    {
+      "id": 36,
+      "category": "Electronics Engineering Department",
+      "question": "What do electronics students learn?",
+      "keywords": [
+        "electronics",
+        "department",
+        "circuits",
+        "engineering"
+      ],
+      "response": "Topics include circuits, digital logic, communications and embedded systems."
+    },
+    {
+      "id": 37,
+      "category": "Electronics Engineering Department",
+      "question": "Where is the Electronics department?",
+      "keywords": [
+        "electronics",
+        "location",
+        "block",
+        "office"
+      ],
+      "response": "Go to the first floor of Spark Block, above Electrical Engineering."
+    },
+    {
+      "id": 38,
+      "category": "Electronics Engineering Department",
+      "question": "Can I borrow microcontroller boards?",
+      "keywords": [
+        "electronics",
+        "embedded",
+        "microcontrollers",
+        "boards"
+      ],
+      "response": "Reserve a development kit at the embedded lab counter and return it within seven days."
+    },
+    {
+      "id": 39,
+      "category": "Electronics Engineering Department",
+      "question": "Where can I practise soldering?",
+      "keywords": [
+        "electronics",
+        "soldering",
+        "assembly",
+        "benches"
+      ],
+      "response": "Use the supervised assembly benches in Spark Lab 3 after induction."
+    },
+    {
+      "id": 40,
+      "category": "Electronics Engineering Department",
+      "question": "Is there a communications lab?",
+      "keywords": [
+        "electronics",
+        "communications",
+        "antenna",
+        "signals"
+      ],
+      "response": "Yes. Spark Lab 4 has signal generators and antenna demonstration kits."
+    },
+    {
+      "id": 41,
+      "category": "Academic Calendar",
+      "question": "Where can I find the academic calendar?",
+      "keywords": [
+        "academic",
+        "calendar",
+        "schedule",
+        "semester"
+      ],
+      "response": "Open Academics on the student portal for teaching weeks, holidays and exam periods."
+    },
+    {
+      "id": 42,
+      "category": "Academic Calendar",
+      "question": "When does the first semester start?",
+      "keywords": [
+        "semester",
+        "start",
+        "begins",
+        "classes"
+      ],
+      "response": "First-year classes begin on the first Monday in August."
+    },
+    {
+      "id": 43,
+      "category": "Academic Calendar",
+      "question": "When is the winter break?",
+      "keywords": [
+        "winter",
+        "holidays",
+        "vacation",
+        "break"
+      ],
+      "response": "Winter break runs from 24 December through 1 January."
+    },
+    {
+      "id": 44,
+      "category": "Academic Calendar",
+      "question": "When is orientation for new students?",
+      "keywords": [
+        "orientation",
+        "induction",
+        "freshers"
+      ],
+      "response": "Orientation starts at 9 AM in Lake Auditorium on the first day of classes."
+    },
+    {
+      "id": 45,
+      "category": "Academic Calendar",
+      "question": "How do I check my class timetable?",
+      "keywords": [
+        "timetable",
+        "schedule",
+        "lectures",
+        "class"
+      ],
+      "response": "Select your branch, semester and division under Timetables on the student portal."
+    },
+    {
+      "id": 46,
+      "category": "Examination and Results",
+      "question": "Where is the exam timetable?",
+      "keywords": [
+        "exam",
+        "exams",
+        "examination",
+        "timetable",
+        "schedule"
+      ],
+      "response": "The exam cell posts the final timetable under Examinations on the portal three weeks before exams."
+    },
+    {
+      "id": 47,
+      "category": "Examination and Results",
+      "question": "How do I check my results?",
+      "keywords": [
+        "results",
+        "marks",
+        "grades",
+        "result"
+      ],
+      "response": "Open Results on the student portal and select the semester to view your grades."
+    },
+    {
+      "id": 48,
+      "category": "Examination and Results",
+      "question": "How can I download my hall ticket?",
+      "keywords": [
+        "exam",
+        "admit",
+        "card",
+        "ticket",
+        "hall"
+      ],
+      "response": "After exam registration, choose Hall Ticket in the exam portal and print a copy."
+    },
+    {
+      "id": 49,
+      "category": "Examination and Results",
+      "question": "How do I request revaluation?",
+      "keywords": [
+        "revaluation",
+        "rechecking",
+        "marks",
+        "review"
+      ],
+      "response": "Submit a revaluation form to the exam cell within seven working days of results."
+    },
+    {
+      "id": 50,
+      "category": "Examination and Results",
+      "question": "Can I register for a backlog exam?",
+      "keywords": [
+        "backlog",
+        "supplementary",
+        "repeat",
+        "exams"
+      ],
+      "response": "Select outstanding subjects during the supplementary registration window and confirm the exam form."
+    },
+    {
+      "id": 51,
+      "category": "Attendance",
+      "question": "What is the minimum attendance requirement?",
+      "keywords": [
+        "attendance",
+        "minimum",
+        "percentage",
+        "required"
+      ],
+      "response": "Students need 75% attendance in each subject."
+    },
+    {
+      "id": 52,
+      "category": "Attendance",
+      "question": "How can I check my attendance?",
+      "keywords": [
+        "attendance",
+        "check",
+        "record",
+        "track"
+      ],
+      "response": "The Attendance tab shows classes held and attended for each subject."
+    },
+    {
+      "id": 53,
+      "category": "Attendance",
+      "question": "My attendance is incorrect. Who can fix it?",
+      "keywords": [
+        "attendance",
+        "correction",
+        "incorrect",
+        "missing"
+      ],
+      "response": "Contact the course instructor within three working days with the lecture date and period."
+    },
+    {
+      "id": 54,
+      "category": "Attendance",
+      "question": "How do I report medical leave?",
+      "keywords": [
+        "attendance",
+        "medical",
+        "leave",
+        "illness"
+      ],
+      "response": "Submit a leave form and supporting certificate to your department office for review."
+    },
+    {
+      "id": 55,
+      "category": "Attendance",
+      "question": "What happens if my attendance is low?",
+      "keywords": [
+        "attendance",
+        "shortage",
+        "warning",
+        "low"
+      ],
+      "response": "Your mentor will review the shortage with you and explain the exam eligibility process."
+    },
+    {
+      "id": 56,
+      "category": "Library",
+      "question": "What are the library timings?",
+      "keywords": [
+        "library",
+        "timings",
+        "hours",
+        "opening",
+        "closes"
+      ],
+      "response": "The library is open from 9 AM to 5 PM, Monday to Saturday."
+    },
+    {
+      "id": 57,
+      "category": "Library",
+      "question": "Where is the library?",
+      "keywords": [
+        "library",
+        "location",
+        "directions",
+        "located"
+      ],
+      "response": "The library is in Oak Hall, across the courtyard from Cedar Hall."
+    },
+    {
+      "id": 58,
+      "category": "Library",
+      "question": "How many books can I borrow?",
+      "keywords": [
+        "library",
+        "books",
+        "borrow",
+        "loan",
+        "limit"
+      ],
+      "response": "Borrow up to three books for 14 days with a student card."
+    },
+    {
+      "id": 59,
+      "category": "Library",
+      "question": "Can I renew a library book?",
+      "keywords": [
+        "library",
+        "renewal",
+        "renew",
+        "books"
+      ],
+      "response": "Renew once for another 14 days at the issue desk unless another reader has reserved it."
+    },
+    {
+      "id": 60,
+      "category": "Library",
+      "question": "How can I access digital journals?",
+      "keywords": [
+        "library",
+        "digital",
+        "journals",
+        "ebooks"
+      ],
+      "response": "Choose Digital Library on a campus computer and sign in with your student account."
+    },
+    {
+      "id": 61,
+      "category": "Hostel",
+      "question": "Is hostel accommodation available?",
+      "keywords": [
+        "hostel",
+        "accommodation",
+        "rooms",
+        "housing"
+      ],
+      "response": "Yes. Rooms in Pine House and Birch House are allocated subject to availability."
+    },
+    {
+      "id": 62,
+      "category": "Hostel",
+      "question": "How do I apply for a hostel room?",
+      "keywords": [
+        "hostel",
+        "apply",
+        "application",
+        "allocation"
+      ],
+      "response": "After admission, submit the housing form at the residence desk with your admission receipt."
+    },
+    {
+      "id": 63,
+      "category": "Hostel",
+      "question": "Are meals included in hostel accommodation?",
+      "keywords": [
+        "hostel",
+        "mess",
+        "meals",
+        "food"
+      ],
+      "response": "Residents can opt into a separate mess plan covering breakfast, lunch and dinner."
+    },
+    {
+      "id": 64,
+      "category": "Hostel",
+      "question": "What is the hostel return time?",
+      "keywords": [
+        "hostel",
+        "timings",
+        "curfew",
+        "entry"
+      ],
+      "response": "Residents should return by 9 PM or arrange late entry with the warden in advance."
+    },
+    {
+      "id": 65,
+      "category": "Hostel",
+      "question": "Can my family visit the hostel?",
+      "keywords": [
+        "hostel",
+        "visitors",
+        "visiting",
+        "guests"
+      ],
+      "response": "Registered visitors may meet residents in the common lounge from 4 to 6 PM on Sundays."
+    },
+    {
+      "id": 66,
+      "category": "Transportation",
+      "question": "Does the college provide transportation?",
+      "keywords": [
+        "transportation",
+        "transport",
+        "bus",
+        "buses"
+      ],
+      "response": "Yes. Weekday buses connect the campus with Brookvale Station, Market Square and Hill Road."
+    },
+    {
+      "id": 67,
+      "category": "Transportation",
+      "question": "Where can I check bus routes?",
+      "keywords": [
+        "bus",
+        "routes",
+        "stops",
+        "route"
+      ],
+      "response": "The transport desk in Cedar Hall displays stop lists and pickup maps for all three routes."
+    },
+    {
+      "id": 68,
+      "category": "Transportation",
+      "question": "How do I get a bus pass?",
+      "keywords": [
+        "bus",
+        "pass",
+        "apply",
+        "renewal"
+      ],
+      "response": "Take your student card and route preference to the transport desk before the semester begins."
+    },
+    {
+      "id": 69,
+      "category": "Transportation",
+      "question": "When do buses leave campus?",
+      "keywords": [
+        "bus",
+        "timing",
+        "timings",
+        "departure"
+      ],
+      "response": "Return buses leave the main gate at 4:20 PM on teaching days."
+    },
+    {
+      "id": 70,
+      "category": "Transportation",
+      "question": "I left something on the bus. What should I do?",
+      "keywords": [
+        "bus",
+        "missed",
+        "lost",
+        "property"
+      ],
+      "response": "Report the route, travel time and item description to the transport desk."
+    },
+    {
+      "id": 71,
+      "category": "Scholarships",
+      "question": "How can I apply for scholarships?",
+      "keywords": [
+        "scholarships",
+        "scholarship",
+        "apply",
+        "application"
+      ],
+      "response": "Choose Financial Aid on the student portal, select a scheme and submit its application form."
+    },
+    {
+      "id": 72,
+      "category": "Scholarships",
+      "question": "Are merit scholarships available?",
+      "keywords": [
+        "scholarships",
+        "scholarship",
+        "merit",
+        "grades"
+      ],
+      "response": "The merit award covers part of tuition for students in the top tenth of their class."
+    },
+    {
+      "id": 73,
+      "category": "Scholarships",
+      "question": "Which documents are needed for a scholarship?",
+      "keywords": [
+        "scholarship",
+        "documents",
+        "income",
+        "certificates"
+      ],
+      "response": "Prepare a marksheet and fee receipt. Need-based schemes also request an income certificate."
+    },
+    {
+      "id": 74,
+      "category": "Scholarships",
+      "question": "When is the scholarship deadline?",
+      "keywords": [
+        "scholarship",
+        "deadline",
+        "closing",
+        "dates"
+      ],
+      "response": "Applications for campus awards close on 15 September."
+    },
+    {
+      "id": 75,
+      "category": "Scholarships",
+      "question": "How can I check my scholarship status?",
+      "keywords": [
+        "scholarship",
+        "status",
+        "tracking",
+        "payment"
+      ],
+      "response": "Open My Awards under Financial Aid to see review and payment updates."
+    },
+    {
+      "id": 76,
+      "category": "Placement and Training",
+      "question": "What placement facilities are available?",
+      "keywords": [
+        "placement",
+        "placements",
+        "recruitment"
+      ],
+      "response": "The career centre runs recruitment drives, practice interviews and resume clinics in Cedar Hall."
+    },
+    {
+      "id": 77,
+      "category": "Placement and Training",
+      "question": "How do I register for placement drives?",
+      "keywords": [
+        "placement",
+        "registration",
+        "register",
+        "drives"
+      ],
+      "response": "Create a profile in the career portal and opt into each eligible drive before its deadline."
+    },
+    {
+      "id": 78,
+      "category": "Placement and Training",
+      "question": "Can someone review my resume?",
+      "keywords": [
+        "resume",
+        "cv",
+        "review",
+        "clinic"
+      ],
+      "response": "Book a Wednesday resume clinic and bring a one-page draft."
+    },
+    {
+      "id": 79,
+      "category": "Placement and Training",
+      "question": "Are mock interviews available?",
+      "keywords": [
+        "interview",
+        "interviews",
+        "mock",
+        "practice"
+      ],
+      "response": "Final-year students can book a technical or HR practice interview each Friday."
+    },
+    {
+      "id": 80,
+      "category": "Placement and Training",
+      "question": "When does aptitude training begin?",
+      "keywords": [
+        "training",
+        "aptitude",
+        "preparation",
+        "workshops"
+      ],
+      "response": "Weekly aptitude workshops begin in semester five and include numerical and verbal exercises."
+    },
+    {
+      "id": 81,
+      "category": "Internship Opportunities",
+      "question": "Where can I find internship opportunities?",
+      "keywords": [
+        "internship",
+        "internships",
+        "opportunities",
+        "openings"
+      ],
+      "response": "The career portal lists internships by field, duration and application deadline."
+    },
+    {
+      "id": 82,
+      "category": "Internship Opportunities",
+      "question": "How do I get an internship permission letter?",
+      "keywords": [
+        "internship",
+        "approval",
+        "permission",
+        "letter"
+      ],
+      "response": "Submit your offer and dates to the department coordinator before joining."
+    },
+    {
+      "id": 83,
+      "category": "Internship Opportunities",
+      "question": "How long is the summer internship?",
+      "keywords": [
+        "internship",
+        "duration",
+        "weeks",
+        "summer"
+      ],
+      "response": "The summer placement after semester six normally lasts six weeks."
+    },
+    {
+      "id": 84,
+      "category": "Internship Opportunities",
+      "question": "What should I submit after my internship?",
+      "keywords": [
+        "internship",
+        "report",
+        "completion",
+        "certificate"
+      ],
+      "response": "Submit a completion certificate, a work diary and a short report to your supervisor."
+    },
+    {
+      "id": 85,
+      "category": "Internship Opportunities",
+      "question": "Do all internships pay a stipend?",
+      "keywords": [
+        "internship",
+        "stipend",
+        "paid",
+        "unpaid"
+      ],
+      "response": "Payment varies by host. Check the stipend field in each listing before applying."
+    },
+    {
+      "id": 86,
+      "category": "Sports Facilities",
+      "question": "What sports facilities are available?",
+      "keywords": [
+        "sports",
+        "facilities",
+        "games",
+        "playground"
+      ],
+      "response": "The sports ground has a cricket pitch, a running track and two volleyball courts."
+    },
+    {
+      "id": 87,
+      "category": "Sports Facilities",
+      "question": "Can I borrow sports equipment?",
+      "keywords": [
+        "sports",
+        "equipment",
+        "borrow",
+        "rackets"
+      ],
+      "response": "Show your student card at the sports store and return borrowed items before 5 PM."
+    },
+    {
+      "id": 88,
+      "category": "Sports Facilities",
+      "question": "How can I join a college sports team?",
+      "keywords": [
+        "sports",
+        "team",
+        "trials",
+        "selection"
+      ],
+      "response": "Sign up at the sports office for selection trials in August."
+    },
+    {
+      "id": 89,
+      "category": "Sports Facilities",
+      "question": "When is the gym open?",
+      "keywords": [
+        "gym",
+        "fitness",
+        "workout",
+        "hours"
+      ],
+      "response": "The gym opens weekdays from 7 to 9 AM and 4 to 6 PM."
+    },
+    {
+      "id": 90,
+      "category": "Sports Facilities",
+      "question": "Which indoor games can I play?",
+      "keywords": [
+        "indoor",
+        "chess",
+        "carrom",
+        "tennis"
+      ],
+      "response": "The recreation room has chess, carrom and table tennis."
+    },
+    {
+      "id": 91,
+      "category": "Cultural Events",
+      "question": "What is the annual cultural festival?",
+      "keywords": [
+        "cultural",
+        "fest",
+        "festival",
+        "events"
+      ],
+      "response": "Lantern Week is a February festival featuring theatre, music, dance and art."
+    },
+    {
+      "id": 92,
+      "category": "Cultural Events",
+      "question": "How can I perform at the cultural fest?",
+      "keywords": [
+        "cultural",
+        "participate",
+        "performance",
+        "register"
+      ],
+      "response": "Submit your act title, group size and duration to the cultural committee in January."
+    },
+    {
+      "id": 93,
+      "category": "Cultural Events",
+      "question": "When are music and dance auditions?",
+      "keywords": [
+        "dance",
+        "music",
+        "auditions",
+        "singing"
+      ],
+      "response": "Auditions take place in Lake Auditorium on the last Saturday of January."
+    },
+    {
+      "id": 94,
+      "category": "Cultural Events",
+      "question": "Can I volunteer backstage?",
+      "keywords": [
+        "cultural",
+        "volunteers",
+        "volunteering",
+        "backstage"
+      ],
+      "response": "Choose lighting, stage setup or guest support on the Lantern Week volunteer form."
+    },
+    {
+      "id": 95,
+      "category": "Cultural Events",
+      "question": "Where can I display my artwork?",
+      "keywords": [
+        "art",
+        "exhibition",
+        "artwork",
+        "paintings"
+      ],
+      "response": "Submit a photograph of your work to the exhibition team for the Oak Hall gallery."
+    },
+    {
+      "id": 96,
+      "category": "Technical Events",
+      "question": "Which technical events are held on campus?",
+      "keywords": [
+        "technical",
+        "events",
+        "fest",
+        "festival"
+      ],
+      "response": "Circuit Square in March includes a hackathon, robot races and a design exhibition."
+    },
+    {
+      "id": 97,
+      "category": "Technical Events",
+      "question": "How many people can enter a hackathon team?",
+      "keywords": [
+        "hackathon",
+        "teams",
+        "size",
+        "coding"
+      ],
+      "response": "Teams of two to four students can enter the campus hackathon."
+    },
+    {
+      "id": 98,
+      "category": "Technical Events",
+      "question": "How do I enter the robot race?",
+      "keywords": [
+        "robot",
+        "robotics",
+        "race",
+        "competition"
+      ],
+      "response": "Register your team with the robotics club and bring your robot for a safety check before the race."
+    },
+    {
+      "id": 99,
+      "category": "Technical Events",
+      "question": "How do I register for technical workshops?",
+      "keywords": [
+        "technical",
+        "workshops",
+        "registration",
+        "signup"
+      ],
+      "response": "Choose an open workshop on the events board and reserve a seat with your campus account."
+    },
+    {
+      "id": 100,
+      "category": "Technical Events",
+      "question": "Can I demonstrate a prototype?",
+      "keywords": [
+        "technical",
+        "exhibition",
+        "prototype",
+        "demo"
+      ],
+      "response": "Submit a short abstract and list your power and table requirements to the exhibition coordinator."
+    },
+    {
+      "id": 101,
+      "category": "Student Clubs",
+      "question": "How can I join a student club?",
+      "keywords": [
+        "club",
+        "clubs",
+        "join",
+        "membership"
+      ],
+      "response": "Visit a club stall during the August activities fair or attend its next open meeting."
+    },
+    {
+      "id": 102,
+      "category": "Student Clubs",
+      "question": "Which student clubs are available?",
+      "keywords": [
+        "clubs",
+        "list",
+        "societies"
+      ],
+      "response": "Students run coding, robotics, photography, drama and nature clubs."
+    },
+    {
+      "id": 103,
+      "category": "Student Clubs",
+      "question": "When does the coding club meet?",
+      "keywords": [
+        "coding",
+        "club",
+        "programming",
+        "meetings"
+      ],
+      "response": "The coding club meets on Saturdays at 10 AM in Maple Lab 1."
+    },
+    {
+      "id": 104,
+      "category": "Student Clubs",
+      "question": "Can I start a new club?",
+      "keywords": [
+        "club",
+        "start",
+        "create",
+        "proposal"
+      ],
+      "response": "Bring a proposal, five founding members and a faculty adviser to the student activities office."
+    },
+    {
+      "id": 105,
+      "category": "Student Clubs",
+      "question": "Do clubs charge membership fees?",
+      "keywords": [
+        "club",
+        "membership",
+        "fees",
+        "charges"
+      ],
+      "response": "Joining a club is free. Some activities have separate material costs."
+    },
+    {
+      "id": 106,
+      "category": "Computer Laboratories",
+      "question": "When are the computer labs open?",
+      "keywords": [
+        "computer",
+        "lab",
+        "labs",
+        "laboratories",
+        "timings",
+        "hours"
+      ],
+      "response": "Maple Labs 1 and 2 open weekdays from 9 AM to 5 PM and Saturdays from 9 AM to noon."
+    },
+    {
+      "id": 107,
+      "category": "Computer Laboratories",
+      "question": "I forgot my lab password. What should I do?",
+      "keywords": [
+        "lab",
+        "login",
+        "password",
+        "account"
+      ],
+      "response": "Take your student card to the Maple Block help desk to request a reset."
+    },
+    {
+      "id": 108,
+      "category": "Computer Laboratories",
+      "question": "What software is installed in the computer labs?",
+      "keywords": [
+        "computer",
+        "lab",
+        "software",
+        "installed"
+      ],
+      "response": "Lab computers include Python, a C++ compiler, a code editor and a database client."
+    },
+    {
+      "id": 109,
+      "category": "Computer Laboratories",
+      "question": "Can I reserve a computer lab?",
+      "keywords": [
+        "lab",
+        "booking",
+        "reserve",
+        "slot"
+      ],
+      "response": "Ask your faculty adviser to submit a group booking to the lab supervisor."
+    },
+    {
+      "id": 110,
+      "category": "Computer Laboratories",
+      "question": "How do I report a faulty computer?",
+      "keywords": [
+        "lab",
+        "computer",
+        "broken",
+        "fault"
+      ],
+      "response": "Tell the lab assistant the workstation number and describe the fault."
+    },
+    {
+      "id": 111,
+      "category": "College Canteen",
+      "question": "What are the canteen hours?",
+      "keywords": [
+        "canteen",
+        "hours",
+        "timings",
+        "opening"
+      ],
+      "response": "The canteen serves students Monday to Saturday from 8 AM to 5 PM."
+    },
+    {
+      "id": 112,
+      "category": "College Canteen",
+      "question": "Where is the canteen?",
+      "keywords": [
+        "canteen",
+        "location",
+        "directions",
+        "located"
+      ],
+      "response": "Walk past Oak Hall towards the sports ground. The canteen faces the garden."
+    },
+    {
+      "id": 113,
+      "category": "College Canteen",
+      "question": "Does the canteen serve vegetarian food?",
+      "keywords": [
+        "canteen",
+        "menu",
+        "food",
+        "vegetarian"
+      ],
+      "response": "Yes. The daily menu includes vegetarian meals, sandwiches, fruit and snacks."
+    },
+    {
+      "id": 114,
+      "category": "College Canteen",
+      "question": "Can I pay digitally at the canteen?",
+      "keywords": [
+        "canteen",
+        "payment",
+        "cash",
+        "digital"
+      ],
+      "response": "Both cash and digital payments are accepted at the counter."
+    },
+    {
+      "id": 115,
+      "category": "College Canteen",
+      "question": "How much is a standard lunch?",
+      "keywords": [
+        "canteen",
+        "lunch",
+        "meals",
+        "price"
+      ],
+      "response": "A standard canteen lunch costs 60 rupees."
+    },
+    {
+      "id": 116,
+      "category": "Campus Facilities",
+      "question": "What facilities are on campus?",
+      "keywords": [
+        "campus",
+        "facilities",
+        "amenities",
+        "services"
+      ],
+      "response": "The campus has a library, clinic, canteen, sports ground, residences and study spaces."
+    },
+    {
+      "id": 117,
+      "category": "Campus Facilities",
+      "question": "How do I connect to campus Wi-Fi?",
+      "keywords": [
+        "wifi",
+        "wireless",
+        "internet",
+        "network",
+        "wi",
+        "fi"
+      ],
+      "response": "Select Larkfern Student in your wireless settings and sign in using your campus account."
+    },
+    {
+      "id": 118,
+      "category": "Campus Facilities",
+      "question": "Where can I park my bicycle?",
+      "keywords": [
+        "parking",
+        "bicycle",
+        "vehicles",
+        "bikes"
+      ],
+      "response": "Covered cycle racks are beside the west gate. Use the marked lot for motor vehicles."
+    },
+    {
+      "id": 119,
+      "category": "Campus Facilities",
+      "question": "Are the teaching blocks wheelchair accessible?",
+      "keywords": [
+        "accessible",
+        "accessibility",
+        "ramps",
+        "lifts"
+      ],
+      "response": "All teaching blocks have ramp access. Reception can provide a map showing lifts and accessible entrances."
+    },
+    {
+      "id": 120,
+      "category": "Campus Facilities",
+      "question": "Where is the campus clinic?",
+      "keywords": [
+        "clinic",
+        "health",
+        "medical",
+        "nurse"
+      ],
+      "response": "The clinic is beside Cedar Hall and is staffed from 9 AM to 4 PM on teaching days."
+    },
+    {
+      "id": 121,
+      "category": "Administrative Office",
+      "question": "When is the administrative office open?",
+      "keywords": [
+        "administrative",
+        "administration",
+        "office",
+        "timings",
+        "hours",
+        "admin"
+      ],
+      "response": "Cedar Hall handles student enquiries from 10 AM to 4 PM on weekdays."
+    },
+    {
+      "id": 122,
+      "category": "Administrative Office",
+      "question": "How do I get a bonafide certificate?",
+      "keywords": [
+        "bonafide",
+        "certificate",
+        "proof",
+        "enrollment"
+      ],
+      "response": "Submit the certificate request form at counter 2 in Cedar Hall. Allow three working days."
+    },
+    {
+      "id": 123,
+      "category": "Administrative Office",
+      "question": "How do I replace a lost student ID card?",
+      "keywords": [
+        "card",
+        "identity",
+        "replacement",
+        "lost"
+      ],
+      "response": "Report the missing card at reception and submit a replacement form at counter 1."
+    },
+    {
+      "id": 124,
+      "category": "Administrative Office",
+      "question": "How do I request a transcript?",
+      "keywords": [
+        "transcript",
+        "transcripts",
+        "copies",
+        "academic"
+      ],
+      "response": "Submit a transcript request at counter 2 with the semesters and number of copies required."
+    },
+    {
+      "id": 125,
+      "category": "Administrative Office",
+      "question": "How can I update my address?",
+      "keywords": [
+        "address",
+        "update",
+        "records",
+        "correction"
+      ],
+      "response": "Bring proof of the new address and a records update form to counter 1."
+    },
+    {
+      "id": 126,
+      "category": "Student Support",
+      "question": "What student support is available?",
+      "keywords": [
+        "support",
+        "guidance",
+        "assistance"
+      ],
+      "response": "The support centre in Oak Hall offers counselling, peer tutoring and academic mentoring."
+    },
+    {
+      "id": 127,
+      "category": "Student Support",
+      "question": "How do I book a counselling session?",
+      "keywords": [
+        "counselling",
+        "counselor",
+        "therapy",
+        "counsellor"
+      ],
+      "response": "Request a private appointment at the Oak Hall support desk on a weekday."
+    },
+    {
+      "id": 128,
+      "category": "Student Support",
+      "question": "How can I find my assigned mentor?",
+      "keywords": [
+        "mentor",
+        "mentoring",
+        "adviser"
+      ],
+      "response": "Open My Department on the student portal to see your mentor and consultation hours."
+    },
+    {
+      "id": 129,
+      "category": "Student Support",
+      "question": "Is peer tutoring available?",
+      "keywords": [
+        "tutoring",
+        "tutor",
+        "peer",
+        "study"
+      ],
+      "response": "Senior students offer free mathematics and programming sessions on Tuesday afternoons."
+    },
+    {
+      "id": 130,
+      "category": "Student Support",
+      "question": "How can I raise a grievance?",
+      "keywords": [
+        "grievance",
+        "complaint",
+        "complaints",
+        "concerns"
+      ],
+      "response": "Use the grievance form on the student portal or request a private meeting with the support coordinator."
+    },
+    {
+      "id": 131,
+      "category": "Project and Research Activities",
+      "question": "Can undergraduates join research projects?",
+      "keywords": [
+        "research",
+        "projects",
+        "project",
+        "opportunities"
+      ],
+      "response": "Yes. Departments publish open projects on their noticeboards at the start of each semester."
+    },
+    {
+      "id": 132,
+      "category": "Project and Research Activities",
+      "question": "How do I choose a project guide?",
+      "keywords": [
+        "project",
+        "guide",
+        "supervisor",
+        "choose"
+      ],
+      "response": "Discuss a one-page proposal with a faculty member whose research area matches your topic."
+    },
+    {
+      "id": 133,
+      "category": "Project and Research Activities",
+      "question": "Can I get funding for a project?",
+      "keywords": [
+        "project",
+        "funding",
+        "grants",
+        "budget"
+      ],
+      "response": "Apply to the student innovation fund with a budget and approval from your project guide."
+    },
+    {
+      "id": 134,
+      "category": "Project and Research Activities",
+      "question": "Can students publish research papers?",
+      "keywords": [
+        "research",
+        "paper",
+        "publication",
+        "publish"
+      ],
+      "response": "Students can submit original work with their supervisor after checking authorship and permission requirements."
+    },
+    {
+      "id": 135,
+      "category": "Project and Research Activities",
+      "question": "Where is the final project report format?",
+      "keywords": [
+        "project",
+        "submission",
+        "report",
+        "format"
+      ],
+      "response": "Download the report template from the Projects section of your department portal."
+    },
+    {
+      "id": 136,
+      "category": "College Fees",
+      "question": "What are the annual tuition fees?",
+      "keywords": [
+        "fees",
+        "fee",
+        "tuition",
+        "annual",
+        "cost",
+        "college"
+      ],
+      "response": "Standard tuition is 80,000 rupees per year. Housing and transport are billed separately."
+    },
+    {
+      "id": 137,
+      "category": "College Fees",
+      "question": "How can I pay my college fees?",
+      "keywords": [
+        "fees",
+        "fee",
+        "payment",
+        "pay",
+        "online"
+      ],
+      "response": "Select Fees on the student portal, check the invoice and complete payment through the listed options."
+    },
+    {
+      "id": 138,
+      "category": "College Fees",
+      "question": "Can I pay tuition in instalments?",
+      "keywords": [
+        "fees",
+        "installments",
+        "instalments",
+        "split"
+      ],
+      "response": "Yes. Apply to the accounts desk before the due date to split tuition into two payments."
+    },
+    {
+      "id": 139,
+      "category": "College Fees",
+      "question": "Where can I download my fee receipt?",
+      "keywords": [
+        "fees",
+        "receipt",
+        "download",
+        "invoice"
+      ],
+      "response": "Open Payment History under Fees and select the completed transaction to download its receipt."
+    },
+    {
+      "id": 140,
+      "category": "College Fees",
+      "question": "When are tuition fees due?",
+      "keywords": [
+        "fees",
+        "deadline",
+        "due",
+        "date"
+      ],
+      "response": "Continuing students should pay by 31 July. New students follow the date on their admission offer."
+    },
+    {
+      "id": 141,
+      "category": "Greetings",
+      "question": "Hello",
+      "keywords": [
+        "hello",
+        "hey",
+        "greetings"
+      ],
+      "response": "Hello! What would you like to know about Larkfern?"
+    },
+    {
+      "id": 142,
+      "category": "Greetings",
+      "question": "Hi",
+      "keywords": [
+        "hi",
+        "hiya",
+        "howdy"
+      ],
+      "response": "Hi! Ask me about courses, facilities or student life."
+    },
+    {
+      "id": 143,
+      "category": "Greetings",
+      "question": "Good morning",
+      "keywords": [
+        "morning",
+        "sunrise",
+        "daybreak"
+      ],
+      "response": "Good morning! How can I help with your college enquiry?"
+    },
+    {
+      "id": 144,
+      "category": "Greetings",
+      "question": "Good afternoon",
+      "keywords": [
+        "afternoon",
+        "midday",
+        "noon"
+      ],
+      "response": "Good afternoon! What would you like to ask about campus?"
+    },
+    {
+      "id": 145,
+      "category": "Greetings",
+      "question": "Good evening",
+      "keywords": [
+        "evening",
+        "dusk",
+        "sundown"
+      ],
+      "response": "Good evening! I can help you find college information."
+    },
+    {
+      "id": 146,
+      "category": "General Conversations",
+      "question": "How are you?",
+      "keywords": [
+        "wellbeing",
+        "doing",
+        "feeling"
+      ],
+      "response": "I'm ready to help. How are your enquiries going?"
+    },
+    {
+      "id": 147,
+      "category": "General Conversations",
+      "question": "Who are you?",
+      "keywords": [
+        "campusbot",
+        "identity",
+        "introduce"
+      ],
+      "response": "I'm CampusBot, a rule-based assistant for the fictional Larkfern College of Engineering."
+    },
+    {
+      "id": 148,
+      "category": "General Conversations",
+      "question": "What can you do?",
+      "keywords": [
+        "help",
+        "capabilities",
+        "topics"
+      ],
+      "response": "I answer questions about college life. Type menu and choose 3 for examples."
+    },
+    {
+      "id": 149,
+      "category": "General Conversations",
+      "question": "Thank you",
+      "keywords": [
+        "thank",
+        "thanks",
+        "grateful"
+      ],
+      "response": "You're welcome! Is there anything else I can help you with?"
+    },
+    {
+      "id": 150,
+      "category": "General Conversations",
+      "question": "Goodbye",
+      "keywords": [
+        "goodbye",
+        "farewell",
+        "cheers"
+      ],
+      "response": "Goodbye! Type exit to close the application."
+    },
+    {
+      "id": 151,
+      "category": "General Conversations",
+      "question": "Bye",
+      "keywords": [
+        "bye",
+        "cya",
+        "later"
+      ],
+      "response": "See you later! Type menu to return or quit to close CampusBot."
+    },
+    {
+      "id": 152,
+      "category": "Library",
+      "question": "Where can I return borrowed library books?",
+      "keywords": [
+        "library",
+        "return",
+        "returning",
+        "returned",
+        "books",
+        "drop"
+      ],
+      "response": "Drop off books at the return desk inside Oak Hall or use the book return slot beside the entrance after hours."
+    },
+    {
+      "id": 153,
+      "category": "Library",
+      "question": "Is there a fine for overdue library books?",
+      "keywords": [
+        "library",
+        "fine",
+        "fines",
+        "overdue",
+        "late",
+        "books"
+      ],
+      "response": "Late returns incur a fine of 5 rupees per book per day, payable at the library counter in Oak Hall."
+    },
+    {
+      "id": 154,
+      "category": "Library",
+      "question": "Can I reserve a book that is already issued?",
+      "keywords": [
+        "library",
+        "reserve",
+        "reservation",
+        "hold",
+        "issued",
+        "book"
+      ],
+      "response": "Yes. Place a hold at the Oak Hall issue desk using your student card, and the staff will notify you when it is returned."
+    },
+    {
+      "id": 155,
+      "category": "Library",
+      "question": "Does the library have a quiet study room?",
+      "keywords": [
+        "library",
+        "quiet",
+        "silent",
+        "study",
+        "reading",
+        "room"
+      ],
+      "response": "Yes. The first floor of Oak Hall has a silent reading room and quiet study tables for individual work."
+    },
+    {
+      "id": 156,
+      "category": "Library",
+      "question": "Can I photocopy or print notes in the library?",
+      "keywords": [
+        "library",
+        "photocopy",
+        "printing",
+        "print",
+        "printer",
+        "scanning"
+      ],
+      "response": "A self-service photocopy and printing desk sits beside the ground-floor entrance in Oak Hall. Standard black-and-white copies cost 2 rupees per page."
+    }
+  ]
+}

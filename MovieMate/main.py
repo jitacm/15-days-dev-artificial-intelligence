@@ -1,100 +1,132 @@
-"""MovieMate console interface."""
-from data_loader import load_movies
+"""Interactive menu-driven console interface for MovieMate."""
+
+from __future__ import annotations
+
+import pandas as pd
+
 from recommender import (
-    available_genres, create_feature_matrix, recommend_movies, search_movie,
+    DEFAULT_DATA_PATH,
+    build_similarity_matrix,
+    get_available_genres,
+    get_first_movies,
+    load_movies,
+    recommend_movies,
+    search_movie,
 )
 
-LINE = "=" * 76
 
-
-def heading(title):
-    print(f"\n{LINE}\n{title.center(len(LINE))}\n{LINE}")
-
-
-def display_menu():
-    heading("MOVIEMATE  /  Movie Recommendation System")
-    print("1. Display Movies\n2. Search Movie\n3. Get Movie Recommendations")
-    print("4. Display Available Genres\n5. Exit Application")
-
-
-def display_movies(movies):
-    """Print the supplied rows, keeping blank ratings readable."""
-    print(f"{'ID':<5} {'Title':<26} {'Year':<5} {'Genres':<30} Rating")
-    print("-" * len(LINE))
-    for movie in movies.itertuples():
-        genres = ", ".join(g.strip().title() for g in movie.genres.split("|"))
-        print(f"{movie.movie_id:<5} {movie.title.strip():<26} "
-              f"{movie.release_year or '-':<5} {genres:<30} "
-              f"{movie.rating.strip() or '-':>6}")
-
-
-def display_genres(movies):
-    genres = available_genres(movies)
-    heading(f"AVAILABLE GENRES ({len(genres)})")
-    for start in range(0, len(genres), 3):
-        print("".join(f"{name:<24}" for name in genres[start:start + 3]))
-
-
-def select_movie(movies):
-    """Only accept an ID from the current set of results."""
-    while True:
-        choice = input("Movie ID for recommendations (Enter to return): ").strip()
-        if not choice:
-            return None
-        if choice in movies["movie_id"].values:
-            return choice
-        print("Please enter an ID from the matching movies.")
-
-
-def main():
-    try:
-        movies = load_movies()
-    except (OSError, ValueError) as error:
-        print(f"Cannot load movies.csv: {error}")
+def print_movies_table(movies: pd.DataFrame, show_score: bool = False) -> None:
+    """Print movies in a clean, readable console table."""
+    if movies.empty:
+        print("  (No movies to display.)")
         return
 
-    print(f"Available movies: {len(movies)}")
-    matrix = None
+    header = f"{'ID':>4}  {'Title':<32}  {'Year':>4}  {'Genres':<24}"
+    if show_score and "similarity_score" in movies.columns:
+        header += f"  {'Score':>6}"
+    print(header)
+    print("-" * len(header))
+
+    for _, row in movies.iterrows():
+        movie_id = int(row["movie_id"])
+        title = str(row["title"])
+        if len(title) > 30:
+            title = title[:29] + "…"
+        year = str(row["year"]) if "year" in movies.columns else "-"
+        genres = str(row["genres"]).replace("|", ", ")
+        if len(genres) > 22:
+            genres = genres[:21] + "…"
+
+        line = f"{movie_id:>4}  {title:<32}  {year:>4}  {genres:<24}"
+        if show_score and "similarity_score" in movies.columns:
+            line += f"  {float(row['similarity_score']):>6.4f}"
+        print(line)
+
+
+def show_menu() -> None:
+    """Display the main MovieMate console menu."""
+    print("\n=== MovieMate Console ===")
+    print("1. Show first 20 movies")
+    print("2. Search movies by title")
+    print("3. Recommend similar movies by movie ID")
+    print("4. Display available genres")
+    print("5. Quit")
+
+
+def main() -> None:
+    """Run the interactive MovieMate console loop."""
+    try:
+        movies = load_movies(DEFAULT_DATA_PATH)
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"Error loading movie catalogue: {exc}")
+        return
+
+    print(f"Loaded {len(movies)} movies from {DEFAULT_DATA_PATH.name}.")
+    similarity_matrix = build_similarity_matrix(movies)
+
     while True:
-        display_menu()
-        choice = input("Enter your choice: ").strip()
-        if choice == "5":
-            break
+        show_menu()
+        choice = input("Choose an option (1-5): ").strip()
+
         if choice == "1":
-            heading("FIRST 20 MOVIES")
-            display_movies(movies.head(20))
-        elif choice == "4":
-            display_genres(movies)
-        elif choice in ("2", "3"):
-            matches = movies
-            if choice == "2":
-                query = input("Enter all or part of a title: ")
-                matches = search_movie(movies, query)
-                if matches.empty:
-                    print("No movies found. Try another title.")
-                    continue
-                display_movies(matches)
-            movie_id = select_movie(matches)
-            if movie_id is None:
+            print("\nFirst 20 Movies:")
+            print_movies_table(get_first_movies(movies, count=20))
+
+        elif choice == "2":
+            query = input("Enter a movie title (or part of a title): ")
+            results = search_movie(movies, query)
+            if results.empty:
+                print("\nNo matching movies found.")
+            else:
+                print(f"\nFound {len(results)} matching movie(s):")
+                print_movies_table(results)
+
+        elif choice == "3":
+            raw_id = input("Enter the movie ID: ").strip()
+            try:
+                movie_id = int(raw_id)
+            except ValueError:
+                print("\nInvalid input. Please enter a whole number for the movie ID.")
                 continue
-            # Build the matrix only on the first valid request in this session.
-            if matrix is None:
-                matrix = create_feature_matrix(movies)
-            picks = recommend_movies(movies, movie_id, matrix)
-            heading("MOVIE RECOMMENDATIONS")
-            selected = matches.loc[matches["movie_id"] == movie_id, "title"]
-            print("Selected movie:", selected.iloc[0].strip())
-            if picks.empty:
-                print("No similar movies found.")
-            for rank, title in enumerate(picks["title"], 1):
-                print(f"{rank}. {title.strip()}")
+
+            raw_count = input("How many recommendations? (default 5): ").strip()
+            top_n = 5
+            if raw_count:
+                try:
+                    top_n = int(raw_count)
+                except ValueError:
+                    print("\nInvalid count. Using default of 5 recommendations.")
+                    top_n = 5
+
+            try:
+                selected = movies.loc[movies["movie_id"] == movie_id].iloc[0]
+                recommendations = recommend_movies(
+                    movies,
+                    movie_id=movie_id,
+                    top_n=top_n,
+                    similarity_matrix=similarity_matrix,
+                )
+            except (IndexError, ValueError) as exc:
+                print(f"\nCould not generate recommendations: {exc}")
+                continue
+
+            print(f"\nSelected Movie: [{movie_id}] {selected['title']} ({selected['genres'].replace('|', ', ')})")
+            print(f"Top {len(recommendations)} Similar Movies:")
+            print_movies_table(recommendations, show_score=True)
+
+        elif choice == "4":
+            genres = get_available_genres(movies)
+            print(f"\nAvailable Genres ({len(genres)}):")
+            for index, genre in enumerate(genres, start=1):
+                print(f"  {index:>2}. {genre}")
+
+        elif choice == "5":
+            print("\nGoodbye! Thanks for using MovieMate.")
+            break
+
         else:
-            print("Invalid choice. Enter a number from 1 to 5.")
+            print("\nInvalid choice. Please enter a number from 1 to 5.")
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (KeyboardInterrupt, EOFError):
-        print()
-    print("Thanks for using MovieMate. Goodbye!")
+    main()
