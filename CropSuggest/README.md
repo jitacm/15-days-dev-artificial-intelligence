@@ -275,3 +275,12 @@ The [contribution guide](CONTRIBUTING.md) lists 30 proposals and review criteria
 ## Acknowledgements
 
 [Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset) · Atharva Ingle, Kaggle · [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) with a copy in `data/Apache-2.0.txt`. Thanks to the maintainers of Python, pandas, scikit-learn, Matplotlib and Jupyter, and to the JIT ACM Student Chapter for hosting the 15 Days Dev Challenge 2026.
+
+
+## Optional reproducible model benchmark
+
+Run `python train_model.py --seed 42 --artifact models/benchmark.joblib` to compare candidate models on five training folds, select by macro F1 (higher is better), and evaluate the selected fitted model on the unchanged seed-42 holdout. Results go to `reports/figures/training_metrics.json` by default; both the artifact and report are local outputs. Only load joblib artifacts you trust. The original terminal demo remains unchanged. Reported holdout accuracy is not proof of real-world generalization.
+
+### Training notebook
+
+Open `notebooks/CropSuggest.ipynb` after installing requirements, then restart the kernel and run all cells. It reuses `train_model.benchmark` for CV/model selection, plots training-fold scores, reports final holdout metrics and verifies model export/reload in a temporary directory. Launch Jupyter from CropSuggest/ or its notebooks/ folder.
