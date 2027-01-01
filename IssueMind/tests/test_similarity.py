@@ -29,3 +29,14 @@ def test_shape():
 
 def test_split():
     assert not set(pairs.issue_a) & set(pairs.issue_b)
+
+
+@pytest.mark.parametrize("threshold", [-0.1, 1.1, float("nan"), float("inf"), float("-inf")])
+def test_invalid_threshold(threshold):
+    with pytest.raises(ValueError, match="Threshold must be a finite number between 0 and 1"):
+        search(df, q, threshold)
+
+
+@pytest.mark.parametrize("threshold", [0, 0.2, 1])
+def test_valid_threshold_boundaries(threshold):
+    search(df, q, threshold)
