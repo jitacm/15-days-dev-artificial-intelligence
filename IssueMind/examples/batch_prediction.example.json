@@ -1,0 +1,495 @@
+{
+  "schema_version": "2.0",
+  "status": "ok",
+  "total": 3,
+  "invalid": 0,
+  "results": [
+    {
+      "status": "possible_duplicates",
+      "issue_id": "4",
+      "query": {
+        "title": "Invoice draft regression",
+        "repository": "demo/invoice-editor"
+      },
+      "retrieval": {
+        "method": "category_aware",
+        "threshold": 0.9498536715757099,
+        "threshold_origin": "validation_fold",
+        "candidate_count": 49,
+        "returned": 5,
+        "possible_duplicate_count": 1,
+        "same_repository_only": true,
+        "filters": {},
+        "candidates": [
+          {
+            "issue_id": "2",
+            "repository": "demo/invoice-editor",
+            "title": "Problem with my invoice draft",
+            "status": "open",
+            "created_at": "2025-01-02",
+            "score": 0.972343524288442,
+            "review_flag": "possible_duplicate",
+            "explanation": {
+              "shared_terms": [
+                "behind",
+                "floating",
+                "reach",
+                "cannot",
+                "draft",
+                "menu",
+                "save",
+                "address",
+                "billing",
+                "editor",
+                "invoice",
+                "change"
+              ],
+              "shared_error_indicators": []
+            },
+            "feature_scores": {
+              "word_cosine": 0.6798456825328419,
+              "char_cosine": 0.7134224156978913,
+              "title_cosine": 0.519464996545228,
+              "bm25_normalized": 0.28019603668155446,
+              "token_jaccard": 0.4375,
+              "query_coverage": 0.6086956521739131,
+              "code_overlap": 0.0,
+              "category_distribution_similarity": 0.5181386207631475,
+              "category_top_match": 1.0
+            }
+          },
+          {
+            "issue_id": "1",
+            "repository": "demo/invoice-editor",
+            "title": "invoice editor · overlapping controls",
+            "status": "open",
+            "created_at": "2025-01-01",
+            "score": 0.9309050510428472,
+            "review_flag": "related_review",
+            "explanation": {
+              "shared_terms": [
+                "save",
+                "address",
+                "billing",
+                "editor",
+                "invoice",
+                "change",
+                "i",
+                "the"
+              ],
+              "shared_error_indicators": []
+            },
+            "feature_scores": {
+              "word_cosine": 0.21284769225882058,
+              "char_cosine": 0.3054431525574164,
+              "title_cosine": 0.1006547871874573,
+              "bm25_normalized": 0.1357108452858254,
+              "token_jaccard": 0.24242424242424243,
+              "query_coverage": 0.34782608695652173,
+              "code_overlap": 0.0,
+              "category_distribution_similarity": 0.5567623809927934,
+              "category_top_match": 1.0
+            }
+          },
+          {
+            "issue_id": "5",
+            "repository": "demo/invoice-editor",
+            "title": "invoice editor report",
+            "status": "open",
+            "created_at": "2025-01-03",
+            "score": 0.8655332278962846,
+            "review_flag": "related_review",
+            "explanation": {
+              "shared_terms": [
+                "draft",
+                "address",
+                "billing",
+                "editor",
+                "invoice",
+                "change",
+                "i",
+                "the"
+              ],
+              "shared_error_indicators": []
+            },
+            "feature_scores": {
+              "word_cosine": 0.2620861169715971,
+              "char_cosine": 0.41384696109245145,
+              "title_cosine": 0.14872344218071615,
+              "bm25_normalized": 0.12816569242568418,
+              "token_jaccard": 0.20512820512820512,
+              "query_coverage": 0.34782608695652173,
+              "code_overlap": 0.0,
+              "category_distribution_similarity": 0.3803106420650642,
+              "category_top_match": 1.0
+            }
+          },
+          {
+            "issue_id": "3",
+            "repository": "demo/invoice-editor",
+            "title": "The toolbar covers the save button in invoice editor",
+            "status": "open",
+            "created_at": "2025-01-02",
+            "score": 0.8608812739236882,
+            "review_flag": "related_review",
+            "explanation": {
+              "shared_terms": [
+                "draft",
+                "save",
+                "address",
+                "billing",
+                "editor",
+                "invoice",
+                "change",
+                "on",
+                "the"
+              ],
+              "shared_error_indicators": []
+            },
+            "feature_scores": {
+              "word_cosine": 0.2818844980908969,
+              "char_cosine": 0.39123318621155784,
+              "title_cosine": 0.06882938559767768,
+              "bm25_normalized": 0.15265496044510565,
+              "token_jaccard": 0.23684210526315788,
+              "query_coverage": 0.391304347826087,
+              "code_overlap": 0.0,
+              "category_distribution_similarity": 0.4421883638931279,
+              "category_top_match": 1.0
+            }
+          },
+          {
+            "issue_id": "14",
+            "repository": "demo/invoice-editor",
+            "title": "Invoice draft regression",
+            "status": "open",
+            "created_at": "2025-01-08",
+            "score": 0.04037942860858079,
+            "review_flag": "related_review",
+            "explanation": {
+              "shared_terms": [
+                "draft",
+                "address",
+                "billing",
+                "editor",
+                "invoice",
+                "build",
+                "change",
+                "could",
+                "of",
+                "regression",
+                "trouble",
+                "yesterday"
+              ],
+              "shared_error_indicators": []
+            },
+            "feature_scores": {
+              "word_cosine": 0.543207183454786,
+              "char_cosine": 0.6603777175249279,
+              "title_cosine": 1.0000000000000002,
+              "bm25_normalized": 0.23937069172798583,
+              "token_jaccard": 0.5483870967741935,
+              "query_coverage": 0.7391304347826086,
+              "code_overlap": 0.0,
+              "category_distribution_similarity": 0.048380180125154534,
+              "category_top_match": 0.0
+            }
+          }
+        ],
+        "note": "Scores are method-specific, not probabilities; above-threshold results are manual review suggestions, never automatic merges."
+      },
+      "triage": {
+        "status": "suggestion",
+        "suggested_category": "User interface",
+        "ranked_categories": [
+          {
+            "category": "User interface",
+            "model_score": 0.7034781950585651
+          },
+          {
+            "category": "Accessibility",
+            "model_score": 0.03859721110327798
+          },
+          {
+            "category": "Documentation",
+            "model_score": 0.0378193299550312
+          }
+        ],
+        "note": "Synthetic-domain category classifier unless retrained on verified labels; model scores are not calibrated."
+      },
+      "impact_review": {
+        "status": "requires_input",
+        "message": "Supply verified impact flags to produce a rule-based triage suggestion."
+      },
+      "extracted_indicators": {
+        "error_indicators": [],
+        "versions": [],
+        "mentions_reproduction": false,
+        "mentions_expected_result": false,
+        "mentions_actual_result": false,
+        "note": "Text pattern extraction only; no diagnosis or verification."
+      },
+      "issue_draft": {
+        "title": "Invoice draft regression",
+        "description": "On the latest build of the invoice editor, I cannot reach Save behind the floating menu. Yesterday I could change the billing address without trouble.",
+        "steps_to_reproduce": null,
+        "expected_behavior": null,
+        "actual_behavior": null,
+        "environment": null,
+        "missing_fields": [
+          "steps_to_reproduce",
+          "expected_behavior",
+          "actual_behavior",
+          "environment"
+        ],
+        "note": "Review the draft and fill missing details. No inferred reproduction or root cause."
+      },
+      "semantic_search": {
+        "status": "not_requested"
+      },
+      "model_scope": "original synthetic benchmark"
+    },
+    {
+      "status": "possible_duplicates",
+      "issue_id": null,
+      "query": {
+        "title": "File manager freezes",
+        "repository": "demo/file-manager"
+      },
+      "retrieval": {
+        "method": "category_aware",
+        "threshold": 0.9498536715757099,
+        "threshold_origin": "validation_fold",
+        "candidate_count": 50,
+        "returned": 3,
+        "possible_duplicate_count": 3,
+        "same_repository_only": true,
+        "filters": {},
+        "candidates": [
+          {
+            "issue_id": "218",
+            "repository": "demo/file-manager",
+            "title": "The page freezes for ten seconds in file manager",
+            "status": "open",
+            "created_at": "2025-04-20",
+            "score": 0.9992342447919872,
+            "review_flag": "possible_duplicate",
+            "explanation": {
+              "shared_terms": [
+                "freezes",
+                "seconds",
+                "ten",
+                "page",
+                "file",
+                "folder",
+                "manager",
+                "to",
+                "a",
+                "the"
+              ],
+              "shared_error_indicators": []
+            },
+            "feature_scores": {
+              "word_cosine": 0.5060281527752007,
+              "char_cosine": 0.6581094819153006,
+              "title_cosine": 0.44737598206560647,
+              "bm25_normalized": 0.32691021949615784,
+              "token_jaccard": 0.3448275862068966,
+              "query_coverage": 0.7142857142857143,
+              "code_overlap": 0.0,
+              "category_distribution_similarity": 0.4781407503273543,
+              "category_top_match": 1.0
+            }
+          },
+          {
+            "issue_id": "220",
+            "repository": "demo/file-manager",
+            "title": "file manager report",
+            "status": "closed",
+            "created_at": "2025-04-21",
+            "score": 0.9992138693367347,
+            "review_flag": "possible_duplicate",
+            "explanation": {
+              "shared_terms": [
+                "file",
+                "folder",
+                "manager",
+                "while",
+                "to",
+                "a",
+                "the"
+              ],
+              "shared_error_indicators": []
+            },
+            "feature_scores": {
+              "word_cosine": 0.2220915227962068,
+              "char_cosine": 0.3076543791104565,
+              "title_cosine": 0.6181000916549653,
+              "bm25_normalized": 0.1633748273228202,
+              "token_jaccard": 0.21875,
+              "query_coverage": 0.5,
+              "code_overlap": 0.0,
+              "category_distribution_similarity": 0.4390654599494848,
+              "category_top_match": 1.0
+            }
+          },
+          {
+            "issue_id": "216",
+            "repository": "demo/file-manager",
+            "title": "file manager · slow response",
+            "status": "closed",
+            "created_at": "2025-04-19",
+            "score": 0.9990539427684428,
+            "review_flag": "possible_duplicate",
+            "explanation": {
+              "shared_terms": [
+                "freezes",
+                "seconds",
+                "ten",
+                "page",
+                "file",
+                "folder",
+                "manager",
+                "a",
+                "the"
+              ],
+              "shared_error_indicators": []
+            },
+            "feature_scores": {
+              "word_cosine": 0.5127948534197615,
+              "char_cosine": 0.6694013298285285,
+              "title_cosine": 0.4237378811782093,
+              "bm25_normalized": 0.35411892778093484,
+              "token_jaccard": 0.375,
+              "query_coverage": 0.6428571428571429,
+              "code_overlap": 0.0,
+              "category_distribution_similarity": 0.6288066095758348,
+              "category_top_match": 1.0
+            }
+          }
+        ],
+        "note": "Scores are method-specific, not probabilities; above-threshold results are manual review suggestions, never automatic merges."
+      },
+      "triage": {
+        "status": "suggestion",
+        "suggested_category": "Performance",
+        "ranked_categories": [
+          {
+            "category": "Performance",
+            "model_score": 0.779933056737316
+          },
+          {
+            "category": "Documentation",
+            "model_score": 0.029497651861371814
+          },
+          {
+            "category": "Navigation",
+            "model_score": 0.027751993988370974
+          }
+        ],
+        "note": "Synthetic-domain category classifier unless retrained on verified labels; model scores are not calibrated."
+      },
+      "impact_review": {
+        "status": "requires_input",
+        "message": "Supply verified impact flags to produce a rule-based triage suggestion."
+      },
+      "extracted_indicators": {
+        "error_indicators": [],
+        "versions": [],
+        "mentions_reproduction": false,
+        "mentions_expected_result": false,
+        "mentions_actual_result": false,
+        "note": "Text pattern extraction only; no diagnosis or verification."
+      },
+      "issue_draft": {
+        "title": "File manager freezes",
+        "description": "The page takes ten seconds to respond while renaming a folder.",
+        "steps_to_reproduce": null,
+        "expected_behavior": null,
+        "actual_behavior": null,
+        "environment": null,
+        "missing_fields": [
+          "steps_to_reproduce",
+          "expected_behavior",
+          "actual_behavior",
+          "environment"
+        ],
+        "note": "Review the draft and fill missing details. No inferred reproduction or root cause."
+      },
+      "semantic_search": {
+        "status": "not_requested"
+      },
+      "model_scope": "original synthetic benchmark"
+    },
+    {
+      "status": "no_candidates",
+      "issue_id": null,
+      "query": {
+        "title": "Nonexistent term zxqwvbyj",
+        "repository": "demo/unknown-product"
+      },
+      "retrieval": {
+        "method": "category_aware",
+        "threshold": 0.9498536715757099,
+        "threshold_origin": "validation_fold",
+        "candidate_count": 0,
+        "returned": 0,
+        "possible_duplicate_count": 0,
+        "same_repository_only": true,
+        "filters": {},
+        "candidates": [],
+        "note": "Scores are method-specific, not probabilities; above-threshold results are manual review suggestions, never automatic merges."
+      },
+      "triage": {
+        "status": "review_required",
+        "suggested_category": null,
+        "ranked_categories": [
+          {
+            "category": "Search functionality",
+            "model_score": 0.14782842240976496
+          },
+          {
+            "category": "Performance",
+            "model_score": 0.10277782961922612
+          },
+          {
+            "category": "Navigation",
+            "model_score": 0.0991386423314259
+          }
+        ],
+        "note": "Synthetic-domain category classifier unless retrained on verified labels; model scores are not calibrated."
+      },
+      "impact_review": {
+        "status": "requires_input",
+        "message": "Supply verified impact flags to produce a rule-based triage suggestion."
+      },
+      "extracted_indicators": {
+        "error_indicators": [],
+        "versions": [],
+        "mentions_reproduction": false,
+        "mentions_expected_result": false,
+        "mentions_actual_result": false,
+        "note": "Text pattern extraction only; no diagnosis or verification."
+      },
+      "issue_draft": {
+        "title": "Nonexistent term zxqwvbyj",
+        "description": null,
+        "steps_to_reproduce": null,
+        "expected_behavior": null,
+        "actual_behavior": null,
+        "environment": null,
+        "missing_fields": [
+          "steps_to_reproduce",
+          "expected_behavior",
+          "actual_behavior",
+          "environment"
+        ],
+        "note": "Review the draft and fill missing details. No inferred reproduction or root cause."
+      },
+      "semantic_search": {
+        "status": "not_requested"
+      },
+      "model_scope": "original synthetic benchmark"
+    }
+  ]
+}

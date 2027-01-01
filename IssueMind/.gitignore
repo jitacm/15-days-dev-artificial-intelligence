@@ -11,3 +11,8 @@ Thumbs.db
 *.log
 .cache/
 
+
+models/*
+!models/.gitkeep
+reports/*
+!reports/.gitkeep

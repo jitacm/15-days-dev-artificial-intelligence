@@ -1,0 +1,550 @@
+{
+  "schema_version": "2.0",
+  "seed": 42,
+  "data_hashes": {
+    "issues.csv": "828ed7bbba704bcf1dfd778dde7fccad30ab6054f6304355064dc9c8c1442d91",
+    "duplicate_pairs.csv": "11afdb43b8954b01b7822299527c0d59a9d215ac75980722ea9c59fae490120a"
+  },
+  "records": 500,
+  "directed_pairs": 600,
+  "split_repositories": {
+    "train": [
+      "demo/course-portal",
+      "demo/file-manager",
+      "demo/invoice-editor",
+      "demo/product-catalogue",
+      "demo/team-directory",
+      "demo/travel-planner"
+    ],
+    "validation": [
+      "demo/project-board",
+      "demo/reading-list"
+    ],
+    "test": [
+      "demo/calendar",
+      "demo/support-inbox"
+    ]
+  },
+  "fold_sizes": {
+    "train": {
+      "queries": 60,
+      "candidates_per_query": 299,
+      "all_candidate_pairs": 17940,
+      "positives": 180
+    },
+    "validation": {
+      "queries": 20,
+      "candidates_per_query": 99,
+      "all_candidate_pairs": 1980,
+      "positives": 60
+    },
+    "test": {
+      "queries": 20,
+      "candidates_per_query": 99,
+      "all_candidate_pairs": 1980,
+      "positives": 60
+    }
+  },
+  "evaluation_protocol": "Every other issue in split is an eligible candidate; query excluded before fitting corpus vocabulary. Repository sets disjoint; all candidate labels from reviewed groups.",
+  "validation_ranking": {
+    "word_tfidf": {
+      "queries_with_relevant": 20,
+      "recall_at_5": 0.33333333333333326,
+      "mrr": 0.5,
+      "map": 0.20964633629596538,
+      "hit_at_5": 1.0,
+      "ndcg_at_5": 0.2960819109658653
+    },
+    "character_tfidf": {
+      "queries_with_relevant": 20,
+      "recall_at_5": 0.33333333333333326,
+      "mrr": 0.4833333333333333,
+      "map": 0.2081267999336168,
+      "hit_at_5": 1.0,
+      "ndcg_at_5": 0.28993765617041656
+    },
+    "bm25": {
+      "queries_with_relevant": 20,
+      "recall_at_5": 0.33333333333333326,
+      "mrr": 0.4833333333333333,
+      "map": 0.21065893880280262,
+      "hit_at_5": 1.0,
+      "ndcg_at_5": 0.28993765617041656
+    },
+    "hybrid": {
+      "queries_with_relevant": 20,
+      "recall_at_5": 0.09999999999999999,
+      "mrr": 0.16602272727272727,
+      "map": 0.09516207716841459,
+      "hit_at_5": 0.3,
+      "ndcg_at_5": 0.06797310500037654
+    },
+    "supervised": {
+      "queries_with_relevant": 20,
+      "recall_at_5": 0.24999999999999994,
+      "mrr": 0.26388888888888884,
+      "map": 0.16248897909032253,
+      "hit_at_5": 0.75,
+      "ndcg_at_5": 0.16784651813082602
+    },
+    "category_aware": {
+      "queries_with_relevant": 20,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "map": 0.9561111111111111,
+      "hit_at_5": 1.0,
+      "ndcg_at_5": 0.980412984029441
+    }
+  },
+  "validation_thresholds": {
+    "word_tfidf": 0.5734100564947746,
+    "character_tfidf": 0.6298419324469602,
+    "bm25": 0.24034924824221154,
+    "hybrid": 0.48567341240000406,
+    "supervised": 0.833281019461804,
+    "category_aware": 0.9498536715757099
+  },
+  "selected_method": "category_aware",
+  "test": {
+    "word_tfidf": {
+      "ranking": {
+        "queries_with_relevant": 20,
+        "recall_at_5": 0.33333333333333326,
+        "mrr": 0.5,
+        "map": 0.21344513893775557,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.2960819109658653
+      },
+      "same_repository_ranking": {
+        "queries_with_relevant": 20,
+        "recall_at_5": 0.33333333333333326,
+        "mrr": 1.0,
+        "map": 0.40720483757632875,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.4692787260227564
+      },
+      "all_candidate_pairs": {
+        "threshold": 0.5734100564947746,
+        "precision": 0.48717948717948717,
+        "recall": 0.31666666666666665,
+        "f1": 0.3838383838383838,
+        "average_precision": 0.1412924299160206,
+        "confusion_matrix": [
+          [
+            1900,
+            20
+          ],
+          [
+            41,
+            19
+          ]
+        ],
+        "pairs": 1980,
+        "positives": 60
+      },
+      "original_directed_pairs": {
+        "threshold": 0.5734100564947746,
+        "precision": 1.0,
+        "recall": 0.31666666666666665,
+        "f1": 0.4810126582278481,
+        "average_precision": 0.8555309729323863,
+        "confusion_matrix": [
+          [
+            60,
+            0
+          ],
+          [
+            41,
+            19
+          ]
+        ],
+        "pairs": 120,
+        "positives": 60
+      }
+    },
+    "character_tfidf": {
+      "ranking": {
+        "queries_with_relevant": 20,
+        "recall_at_5": 0.33333333333333326,
+        "mrr": 0.4666666666666666,
+        "map": 0.2013357411535905,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.28379340137496784
+      },
+      "same_repository_ranking": {
+        "queries_with_relevant": 20,
+        "recall_at_5": 0.33333333333333326,
+        "mrr": 0.9,
+        "map": 0.37082227668787093,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.4346393630113782
+      },
+      "all_candidate_pairs": {
+        "threshold": 0.6298419324469602,
+        "precision": 0.40540540540540543,
+        "recall": 0.25,
+        "f1": 0.30927835051546393,
+        "average_precision": 0.13627573429760165,
+        "confusion_matrix": [
+          [
+            1898,
+            22
+          ],
+          [
+            45,
+            15
+          ]
+        ],
+        "pairs": 1980,
+        "positives": 60
+      },
+      "original_directed_pairs": {
+        "threshold": 0.6298419324469602,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "average_precision": 0.8573230541038617,
+        "confusion_matrix": [
+          [
+            60,
+            0
+          ],
+          [
+            45,
+            15
+          ]
+        ],
+        "pairs": 120,
+        "positives": 60
+      }
+    },
+    "bm25": {
+      "ranking": {
+        "queries_with_relevant": 20,
+        "recall_at_5": 0.33333333333333326,
+        "mrr": 0.475,
+        "map": 0.2095455461943664,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.28686552877269217
+      },
+      "same_repository_ranking": {
+        "queries_with_relevant": 20,
+        "recall_at_5": 0.33333333333333326,
+        "mrr": 0.925,
+        "map": 0.3931313491477141,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.44329920376422277
+      },
+      "all_candidate_pairs": {
+        "threshold": 0.24034924824221154,
+        "precision": 0.42105263157894735,
+        "recall": 0.26666666666666666,
+        "f1": 0.32653061224489793,
+        "average_precision": 0.13950753982260627,
+        "confusion_matrix": [
+          [
+            1898,
+            22
+          ],
+          [
+            44,
+            16
+          ]
+        ],
+        "pairs": 1980,
+        "positives": 60
+      },
+      "original_directed_pairs": {
+        "threshold": 0.24034924824221154,
+        "precision": 1.0,
+        "recall": 0.26666666666666666,
+        "f1": 0.42105263157894735,
+        "average_precision": 0.8884942721634139,
+        "confusion_matrix": [
+          [
+            60,
+            0
+          ],
+          [
+            44,
+            16
+          ]
+        ],
+        "pairs": 120,
+        "positives": 60
+      }
+    },
+    "hybrid": {
+      "ranking": {
+        "queries_with_relevant": 20,
+        "recall_at_5": 0.0,
+        "mrr": 0.09521103896103895,
+        "map": 0.07411057227969924,
+        "hit_at_5": 0.0,
+        "ndcg_at_5": 0.0
+      },
+      "same_repository_ranking": {
+        "queries_with_relevant": 20,
+        "recall_at_5": 0.0,
+        "mrr": 0.1054761904761905,
+        "map": 0.0964180140593618,
+        "hit_at_5": 0.0,
+        "ndcg_at_5": 0.0
+      },
+      "all_candidate_pairs": {
+        "threshold": 0.48567341240000406,
+        "precision": 0.024630541871921183,
+        "recall": 0.08333333333333333,
+        "f1": 0.03802281368821293,
+        "average_precision": 0.04938285700839194,
+        "confusion_matrix": [
+          [
+            1722,
+            198
+          ],
+          [
+            55,
+            5
+          ]
+        ],
+        "pairs": 1980,
+        "positives": 60
+      },
+      "original_directed_pairs": {
+        "threshold": 0.48567341240000406,
+        "precision": 1.0,
+        "recall": 0.08333333333333333,
+        "f1": 0.15384615384615385,
+        "average_precision": 0.8597874288445352,
+        "confusion_matrix": [
+          [
+            60,
+            0
+          ],
+          [
+            55,
+            5
+          ]
+        ],
+        "pairs": 120,
+        "positives": 60
+      }
+    },
+    "supervised": {
+      "ranking": {
+        "queries_with_relevant": 20,
+        "recall_at_5": 0.33333333333333326,
+        "mrr": 0.33333333333333326,
+        "map": 0.19285531883530022,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.2346393630113782
+      },
+      "same_repository_ranking": {
+        "queries_with_relevant": 20,
+        "recall_at_5": 0.5833333333333333,
+        "mrr": 1.0,
+        "map": 0.6119518525747072,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.6565735805413333
+      },
+      "all_candidate_pairs": {
+        "threshold": 0.833281019461804,
+        "precision": 0.32786885245901637,
+        "recall": 0.3333333333333333,
+        "f1": 0.3305785123966942,
+        "average_precision": 0.13038565941763627,
+        "confusion_matrix": [
+          [
+            1879,
+            41
+          ],
+          [
+            40,
+            20
+          ]
+        ],
+        "pairs": 1980,
+        "positives": 60
+      },
+      "original_directed_pairs": {
+        "threshold": 0.833281019461804,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "average_precision": 0.8685332371512536,
+        "confusion_matrix": [
+          [
+            60,
+            0
+          ],
+          [
+            40,
+            20
+          ]
+        ],
+        "pairs": 120,
+        "positives": 60
+      }
+    },
+    "category_aware": {
+      "ranking": {
+        "queries_with_relevant": 20,
+        "recall_at_5": 1.0,
+        "mrr": 0.7,
+        "map": 0.6833333333333335,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.7930890218377742
+      },
+      "same_repository_ranking": {
+        "queries_with_relevant": 20,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "map": 0.9361111111111111,
+        "hit_at_5": 1.0,
+        "ndcg_at_5": 0.9714454821536872
+      },
+      "all_candidate_pairs": {
+        "threshold": 0.9498536715757099,
+        "precision": 0.6216216216216216,
+        "recall": 0.7666666666666667,
+        "f1": 0.6865671641791045,
+        "average_precision": 0.5457288552279582,
+        "confusion_matrix": [
+          [
+            1892,
+            28
+          ],
+          [
+            14,
+            46
+          ]
+        ],
+        "pairs": 1980,
+        "positives": 60
+      },
+      "original_directed_pairs": {
+        "threshold": 0.9498536715757099,
+        "precision": 0.8518518518518519,
+        "recall": 0.7666666666666667,
+        "f1": 0.8070175438596491,
+        "average_precision": 0.9169837422230276,
+        "confusion_matrix": [
+          [
+            52,
+            8
+          ],
+          [
+            14,
+            46
+          ]
+        ],
+        "pairs": 120,
+        "positives": 60
+      }
+    }
+  },
+  "original_baseline": {
+    "metrics": {
+      "Precision": 0.5762331838565022,
+      "Recall": 0.8566666666666667,
+      "F1": 0.6890080428954424,
+      "Recall@5": 0.3400000000000001
+    },
+    "confusion_matrix": [
+      [
+        111,
+        189
+      ],
+      [
+        43,
+        257
+      ]
+    ],
+    "scope": "Original full-pool evaluation; not comparable to repository holdout."
+  },
+  "triage": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "report": {
+      "Accessibility": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "Application crashes": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "Data storage": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "Data validation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "Documentation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "Navigation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "Performance": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "Responsive design": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "Search functionality": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "User interface": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 100.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 100.0
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic repeated templates in provided dataset; repository holdout does not remove all template overlap.",
+    "Group labels assumed complete within each repository. Real exports need independently reviewed duplicate and category annotations.",
+    "Threshold and score are dataset-specific and not calibrated duplicate probabilities.",
+    "No production error rate or automatic closure claim; model not evaluated on unseen real reports."
+  ]
+}

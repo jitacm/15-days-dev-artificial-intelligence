@@ -1,0 +1,250 @@
+{
+  "schema_version": "2.0",
+  "status": "possible_duplicates",
+  "issue_id": "4",
+  "query": {
+    "title": "Invoice draft regression",
+    "repository": "demo/invoice-editor"
+  },
+  "retrieval": {
+    "method": "category_aware",
+    "threshold": 0.9498536715757099,
+    "threshold_origin": "validation_fold",
+    "candidate_count": 49,
+    "returned": 5,
+    "possible_duplicate_count": 1,
+    "same_repository_only": true,
+    "filters": {},
+    "candidates": [
+      {
+        "issue_id": "2",
+        "repository": "demo/invoice-editor",
+        "title": "Problem with my invoice draft",
+        "status": "open",
+        "created_at": "2025-01-02",
+        "score": 0.972343524288442,
+        "review_flag": "possible_duplicate",
+        "explanation": {
+          "shared_terms": [
+            "behind",
+            "floating",
+            "reach",
+            "cannot",
+            "draft",
+            "menu",
+            "save",
+            "address",
+            "billing",
+            "editor",
+            "invoice",
+            "change"
+          ],
+          "shared_error_indicators": []
+        },
+        "feature_scores": {
+          "word_cosine": 0.6798456825328419,
+          "char_cosine": 0.7134224156978913,
+          "title_cosine": 0.519464996545228,
+          "bm25_normalized": 0.28019603668155446,
+          "token_jaccard": 0.4375,
+          "query_coverage": 0.6086956521739131,
+          "code_overlap": 0.0,
+          "category_distribution_similarity": 0.5181386207631475,
+          "category_top_match": 1.0
+        }
+      },
+      {
+        "issue_id": "1",
+        "repository": "demo/invoice-editor",
+        "title": "invoice editor · overlapping controls",
+        "status": "open",
+        "created_at": "2025-01-01",
+        "score": 0.9309050510428472,
+        "review_flag": "related_review",
+        "explanation": {
+          "shared_terms": [
+            "save",
+            "address",
+            "billing",
+            "editor",
+            "invoice",
+            "change",
+            "i",
+            "the"
+          ],
+          "shared_error_indicators": []
+        },
+        "feature_scores": {
+          "word_cosine": 0.21284769225882058,
+          "char_cosine": 0.3054431525574164,
+          "title_cosine": 0.1006547871874573,
+          "bm25_normalized": 0.1357108452858254,
+          "token_jaccard": 0.24242424242424243,
+          "query_coverage": 0.34782608695652173,
+          "code_overlap": 0.0,
+          "category_distribution_similarity": 0.5567623809927934,
+          "category_top_match": 1.0
+        }
+      },
+      {
+        "issue_id": "5",
+        "repository": "demo/invoice-editor",
+        "title": "invoice editor report",
+        "status": "open",
+        "created_at": "2025-01-03",
+        "score": 0.8655332278962846,
+        "review_flag": "related_review",
+        "explanation": {
+          "shared_terms": [
+            "draft",
+            "address",
+            "billing",
+            "editor",
+            "invoice",
+            "change",
+            "i",
+            "the"
+          ],
+          "shared_error_indicators": []
+        },
+        "feature_scores": {
+          "word_cosine": 0.2620861169715971,
+          "char_cosine": 0.41384696109245145,
+          "title_cosine": 0.14872344218071615,
+          "bm25_normalized": 0.12816569242568418,
+          "token_jaccard": 0.20512820512820512,
+          "query_coverage": 0.34782608695652173,
+          "code_overlap": 0.0,
+          "category_distribution_similarity": 0.3803106420650642,
+          "category_top_match": 1.0
+        }
+      },
+      {
+        "issue_id": "3",
+        "repository": "demo/invoice-editor",
+        "title": "The toolbar covers the save button in invoice editor",
+        "status": "open",
+        "created_at": "2025-01-02",
+        "score": 0.8608812739236882,
+        "review_flag": "related_review",
+        "explanation": {
+          "shared_terms": [
+            "draft",
+            "save",
+            "address",
+            "billing",
+            "editor",
+            "invoice",
+            "change",
+            "on",
+            "the"
+          ],
+          "shared_error_indicators": []
+        },
+        "feature_scores": {
+          "word_cosine": 0.2818844980908969,
+          "char_cosine": 0.39123318621155784,
+          "title_cosine": 0.06882938559767768,
+          "bm25_normalized": 0.15265496044510568,
+          "token_jaccard": 0.23684210526315788,
+          "query_coverage": 0.391304347826087,
+          "code_overlap": 0.0,
+          "category_distribution_similarity": 0.4421883638931279,
+          "category_top_match": 1.0
+        }
+      },
+      {
+        "issue_id": "14",
+        "repository": "demo/invoice-editor",
+        "title": "Invoice draft regression",
+        "status": "open",
+        "created_at": "2025-01-08",
+        "score": 0.04037942860858079,
+        "review_flag": "related_review",
+        "explanation": {
+          "shared_terms": [
+            "draft",
+            "address",
+            "billing",
+            "editor",
+            "invoice",
+            "build",
+            "change",
+            "could",
+            "of",
+            "regression",
+            "trouble",
+            "yesterday"
+          ],
+          "shared_error_indicators": []
+        },
+        "feature_scores": {
+          "word_cosine": 0.543207183454786,
+          "char_cosine": 0.6603777175249279,
+          "title_cosine": 1.0000000000000002,
+          "bm25_normalized": 0.23937069172798595,
+          "token_jaccard": 0.5483870967741935,
+          "query_coverage": 0.7391304347826086,
+          "code_overlap": 0.0,
+          "category_distribution_similarity": 0.048380180125154534,
+          "category_top_match": 0.0
+        }
+      }
+    ],
+    "note": "Scores are method-specific, not probabilities; above-threshold results are manual review suggestions, never automatic merges."
+  },
+  "triage": {
+    "status": "suggestion",
+    "suggested_category": "User interface",
+    "ranked_categories": [
+      {
+        "category": "User interface",
+        "model_score": 0.7034781950585651
+      },
+      {
+        "category": "Accessibility",
+        "model_score": 0.03859721110327798
+      },
+      {
+        "category": "Documentation",
+        "model_score": 0.0378193299550312
+      }
+    ],
+    "note": "Synthetic-domain category classifier unless retrained on verified labels; model scores are not calibrated."
+  },
+  "impact_review": {
+    "status": "rule_based_suggestion",
+    "priority": "high_review",
+    "provided_flags": {
+      "blocks_workflow": true,
+      "workaround_available": false
+    },
+    "note": "Based only on reporter-supplied flags; maintainer approval required."
+  },
+  "extracted_indicators": {
+    "error_indicators": [],
+    "versions": [],
+    "mentions_reproduction": false,
+    "mentions_expected_result": false,
+    "mentions_actual_result": false,
+    "note": "Text pattern extraction only; no diagnosis or verification."
+  },
+  "issue_draft": {
+    "title": "Invoice draft regression",
+    "description": "On the latest build of the invoice editor, I cannot reach save behind the floating menu. Yesterday I could change the billing address without trouble.",
+    "steps_to_reproduce": null,
+    "expected_behavior": null,
+    "actual_behavior": null,
+    "environment": "Latest build (version not specified)",
+    "missing_fields": [
+      "steps_to_reproduce",
+      "expected_behavior",
+      "actual_behavior"
+    ],
+    "note": "Review the draft and fill missing details. No inferred reproduction or root cause."
+  },
+  "semantic_search": {
+    "status": "not_requested"
+  },
+  "model_scope": "original synthetic benchmark"
+}

@@ -1,0 +1,3 @@
+# Optional legacy MiniLM or advanced local semantic encoder.
+sentence-transformers==3.4.1
+transformers==4.49.0

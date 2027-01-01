@@ -1,0 +1,22 @@
+[
+  {
+    "issue_id": "example/project#101",
+    "repository": "example/project",
+    "title": "Save button hidden behind toolbar",
+    "description": "Synthetic import example for schema verification.",
+    "category": "",
+    "status": "open",
+    "created_at": "2025-01-01T00:00:00Z",
+    "duplicate_group": ""
+  },
+  {
+    "issue_id": "example/project#102",
+    "repository": "example/project",
+    "title": "Search ignores upper-case query",
+    "description": "Synthetic import example for schema verification.",
+    "category": "",
+    "status": "closed",
+    "created_at": "2025-01-02T00:00:00Z",
+    "duplicate_group": ""
+  }
+]

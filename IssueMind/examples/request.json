@@ -1,0 +1,12 @@
+{
+  "issue_id": "4",
+  "repository": "demo/invoice-editor",
+  "title": "Invoice draft regression",
+  "description": "On the latest build of the invoice editor, I cannot reach save behind the floating menu. Yesterday I could change the billing address without trouble.",
+  "same_repository_only": true,
+  "top_k": 5,
+  "filters": {},
+  "include_description": false,
+  "impact": {"blocks_workflow": true, "workaround_available": false},
+  "environment": "Latest build (version not specified)"
+}
