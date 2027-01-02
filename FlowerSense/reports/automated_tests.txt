@@ -1,0 +1,12 @@
+test_bad_data_rejected (test_ml.FlowerSenseTests.test_bad_data_rejected) ... ok
+test_inputs (test_ml.FlowerSenseTests.test_inputs) ... ok
+test_model_roundtrip_and_predictions (test_ml.FlowerSenseTests.test_model_roundtrip_and_predictions) ... ok
+test_raw_unchanged (test_ml.FlowerSenseTests.test_raw_unchanged) ... ok
+test_report_consistency (test_ml.FlowerSenseTests.test_report_consistency) ... ok
+test_scaling_fitted_on_training (test_ml.FlowerSenseTests.test_scaling_fitted_on_training) ... ok
+test_split_integrity (test_ml.FlowerSenseTests.test_split_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 7.294s
+
+OK

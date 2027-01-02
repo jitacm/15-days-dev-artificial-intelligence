@@ -1,0 +1,77 @@
+{
+  "dataset_sha256": "72c58e849a02367e8eed8b26f4932e6b7621273d31edf17bef0337a2aede3374",
+  "raw_rows": 150,
+  "duplicates_removed": 1,
+  "clean_rows": 149,
+  "train_rows": 119,
+  "test_rows": 30,
+  "random_state": 42,
+  "test_fraction_requested": 0.2,
+  "cv_folds": 5,
+  "selected_model": "SVM",
+  "best_parameters": {
+    "model__C": 1,
+    "model__gamma": "scale"
+  },
+  "selection_metric": "mean CV macro F1",
+  "cv_macro_f1": 0.962962962962963,
+  "cv_macro_f1_std": 0.07407407407407408,
+  "train_accuracy": 0.9747899159663865,
+  "test_accuracy": 0.9666666666666667,
+  "test_macro_precision": 0.9696969696969697,
+  "test_macro_recall": 0.9666666666666667,
+  "test_macro_f1": 0.9665831244778612,
+  "test_correct": 29,
+  "labels": [
+    "Iris Setosa",
+    "Iris Versicolor",
+    "Iris Virginica"
+  ],
+  "features": [
+    "sepal_length",
+    "sepal_width",
+    "petal_length",
+    "petal_width"
+  ],
+  "confusion_matrix": [
+    [
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      9,
+      1
+    ],
+    [
+      0,
+      0,
+      10
+    ]
+  ],
+  "class_distribution": {
+    "Iris Setosa": {
+      "train": 40,
+      "test": 10,
+      "total": 50
+    },
+    "Iris Versicolor": {
+      "train": 40,
+      "test": 10,
+      "total": 50
+    },
+    "Iris Virginica": {
+      "train": 39,
+      "test": 10,
+      "total": 49
+    }
+  },
+  "versions": {
+    "python": "3.12.16",
+    "scikit-learn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "joblib": "1.5.3"
+  }
+}

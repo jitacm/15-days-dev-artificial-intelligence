@@ -39,3 +39,7 @@ Verify measurements and fit any future scaler on training rows only. Preserve th
 ## Attribution
 
 Credit R. A. Fisher, UCI Machine Learning Repository, via scikit-learn for [Iris](https://archive.ics.uci.edu/dataset/53/iris). The transformations for this copy are described above. Retain source and licence information with redistributed copies. 
+
+## Current training policy
+
+The original CSV retains all 150 rows. The training workflow verifies input quality and drops a single exact repeat, then splits 149 unique rows into 119 training and 30 testing rows using stratification (seed 42). The generated split CSVs contain original zero-based row IDs for auditing, not model features. Five-fold model selection and all fitted preprocessing use the training partition only.

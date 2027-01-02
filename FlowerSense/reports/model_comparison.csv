@@ -1,0 +1,6 @@
+model,cv_macro_f1_mean,cv_macro_f1_std,cv_accuracy_mean,parameters
+SVM,0.962962962962963,0.07407407407407408,0.9652173913043478,"{""model__C"": 1, ""model__gamma"": ""scale""}"
+Logistic regression,0.9629258529568128,0.05564389701650992,0.9655797101449275,"{""model__C"": 1}"
+KNN,0.956118652589241,0.04959594058885063,0.9572463768115943,"{""model__n_neighbors"": 3, ""model__weights"": ""uniform""}"
+Random forest,0.9347027699968876,0.07429369530031406,0.9402173913043479,"{""model__max_depth"": 3, ""model__min_samples_leaf"": 2}"
+Dummy baseline,0.16774193548387095,0.0021505376344086004,0.336231884057971,{}
