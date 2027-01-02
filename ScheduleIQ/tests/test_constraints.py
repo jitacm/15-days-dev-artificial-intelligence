@@ -1,3 +1,4 @@
+
 from src.data_loader import College
 from src.chromosome import Gene
 from src.constraints import assess
@@ -36,3 +37,11 @@ def test_lab():
 
 def test_lunch():
     assert "Break or boundary" in c.errors(c.events["S05A-0"], Gene(2, "R10"))
+
+
+def test_unknown_room():
+    assert "Unknown room" in c.errors(c.events["S00A-0"], Gene(1, "UNKNOWN"))
+
+
+def test_unknown_slot():
+    assert "Unknown slot" in c.errors(c.events["S00A-0"], Gene(99, "R2"))
